@@ -1,0 +1,131 @@
+/* Homepage additions to the shared Public Sans, navigation, and footer styles. */
+.home-page {
+    -hr-navy-900: #21334d;
+    -hr-neutral-50: #f5f7f9;
+    -hr-neutral-200: #d8dee5;
+    -hr-neutral-800: #24313d;
+    -hr-green-600: #7c9144;
+    -fx-background-color: -hr-neutral-50;
+}
+.home-page .brand-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #637184;
+}
+.home-page .nav-link {
+    -fx-font-size: 14px;
+    -fx-min-height: 80px;
+    -fx-pref-height: 80px;
+    -fx-border-width: 0 0 2 0;
+}
+.home-page .account-button {
+    -fx-font-family: "Public Sans Medium";
+    -fx-font-size: 14px;
+    -fx-min-width: 146px;
+    -fx-pref-height: 44px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+.home-page .nav-link:focused { -fx-background-color: #edf2f6; }
+.home-page .account-button:focused { -fx-border-color: #2e5e8c; -fx-border-width: 2px; }
+
+.home-hero { -fx-background-color: #2a4160; }
+.hero-divider { -fx-fill: #9cae68; -fx-stroke: #21334d; -fx-stroke-width: 1px; }
+.home-page .hero-title {
+    -fx-font-family: "Public Sans";
+    -fx-font-weight: bold;
+    -fx-font-size: 48px;
+    -fx-text-fill: white;
+    -fx-line-spacing: 0;
+}
+.home-page .hero-description {
+    -fx-font-size: 18px;
+    -fx-text-fill: #ffffff;
+    -fx-line-spacing: 6px;
+}
+.home-page .hero-primary, .home-page .hero-secondary {
+    -fx-font-family: "Public Sans Medium";
+    -fx-font-size: 14px;
+    -fx-padding: 13px 24px;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+}
+.home-page .hero-primary {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ffffff;
+    -fx-text-fill: -hr-navy-900;
+}
+.home-page .hero-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: #ffffff;
+    -fx-text-fill: #ffffff;
+}
+.home-page .hero-primary:hover, .home-page .hero-primary:focused {
+    -fx-background-color: #e9f1f8;
+    -fx-border-color: #e9f1f8;
+}
+.home-page .hero-secondary:hover, .home-page .hero-secondary:focused {
+    -fx-background-color: #405979;
+}
+.home-page .how-heading {
+    -fx-font-family: "Public Sans";
+    -fx-font-weight: bold;
+    -fx-font-size: 36px;
+    -fx-text-fill: -hr-navy-900;
+}
+.home-heading-accent { -fx-background-color: -hr-green-600; }
+.home-main { -fx-background-color: -hr-neutral-50; }
+.home-page .how-description { -fx-font-size: 18px; }
+.step-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 28px;
+    -fx-min-height: 196px;
+}
+.home-page .step-number {
+    -fx-background-color: -hr-green-600;
+    -fx-background-radius: 5px;
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 24px;
+    -fx-text-fill: #ffffff;
+    -fx-min-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-height: 40px;
+}
+.home-page .step-title {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 18px;
+    -fx-text-fill: -hr-navy-900;
+}
+.home-page .step-description { -fx-font-size: 16px; -fx-line-spacing: 5px; }
+.home-emergency {
+    -fx-background-color: #fff5e1;
+    -fx-background-radius: 4px;
+    -fx-border-color: transparent transparent transparent #c77700;
+    -fx-border-width: 0 0 0 3px;
+    -fx-border-radius: 4px;
+    -fx-padding: 24px;
+    -fx-min-height: 92px;
+}
+.home-page .emergency-title {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-navy-900;
+}
+.home-page .emergency-body { -fx-font-size: 16px; -fx-text-fill: -hr-navy-900; }
+.home-page .site-footer { -fx-min-height: 98px; }
+.home-page .home-scroll { -fx-focus-color: transparent; -fx-faint-focus-color: transparent; }
+.home-page .scroll-bar:vertical { -fx-background-color: -hr-neutral-50; -fx-pref-width: 12px; }
+.home-page .scroll-bar:vertical .thumb {
+    -fx-background-color: #a4afbb;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 3px;
+}
+.home-page .scroll-bar:vertical .increment-button,
+.home-page .scroll-bar:vertical .decrement-button { -fx-padding: 0; }

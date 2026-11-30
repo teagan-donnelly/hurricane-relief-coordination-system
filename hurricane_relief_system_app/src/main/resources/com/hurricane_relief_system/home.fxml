@@ -1,20 +1,190 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Polygon?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" 
-   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeController" 
-   stylesheets="@styles.css">
-   <children>
-      <Label text="Primary View" />
-      <Button fx:id="primaryButton" text="Switch to Login View" onAction="#switchToSecondary"/>
-      <Button fx:id="resourcesButton" text="Resources" onAction="#switchToResources"/>
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-   
-</VBox>
+<BorderPane styleClass="resources-page,home-page" minWidth="0.0" prefWidth="1440.0" prefHeight="1280.0"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.HomeController">
+   <stylesheets>
+      <URL value="@resources.css" />
+      <URL value="@home.css" />
+   </stylesheets>
+   <center>
+      <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll,home-scroll">
+         <content>
+            <VBox fx:id="pageContent" fillWidth="true" minWidth="0.0">
+               <children>
+                  <GridPane fx:id="navBar" alignment="CENTER" styleClass="nav-bar" minWidth="0.0" prefHeight="80.0">
+                     <padding><Insets left="64.0" right="64.0" /></padding>
+                     <columnConstraints>
+                        <ColumnConstraints percentWidth="32.0" />
+                        <ColumnConstraints percentWidth="36.0" />
+                        <ColumnConstraints percentWidth="32.0" />
+                     </columnConstraints>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <ImageView fx:id="brandLogo" fitWidth="48.0" fitHeight="34.0" preserveRatio="true">
+                                 <image><Image url="@images/resources/logo-wave@2x.png" /></image>
+                              </ImageView>
+                              <VBox alignment="CENTER_LEFT" spacing="1.0">
+                                 <children>
+                                    <Label fx:id="brandTitle" styleClass="nav-brand-name" text="Hurricane Relief" />
+                                    <Label fx:id="brandSubtitle" styleClass="brand-subtitle" text="Coordination System" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox fx:id="navLinks" alignment="CENTER" spacing="32.0" GridPane.columnIndex="1">
+                           <children>
+                              <Button id="homeLink" text="Home" onAction="#goHome" styleClass="nav-link,nav-link-active" />
+                              <Button id="requestHelpLink" text="Request Help" onAction="#goRequestHelp" styleClass="nav-link" />
+                              <Button id="myRequestsLink" text="My Requests" onAction="#goMyRequests" styleClass="nav-link" />
+                              <Button id="resourcesLink" text="Resources" onAction="#switchToResources" styleClass="nav-link" />
+                           </children>
+                        </HBox>
+                        <Button fx:id="loginButton" text="Log In" onAction="#switchToSecondary"
+                                styleClass="account-button" graphicTextGap="10.0" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+                           <graphic>
+                              <ImageView fitWidth="20.0" fitHeight="20.0" preserveRatio="true">
+                                 <image><Image url="@images/resources/user@2x.png" /></image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </GridPane>
+
+                  <Pane fx:id="hero" styleClass="home-hero" minWidth="0.0" prefHeight="480.0" minHeight="480.0" maxHeight="480.0">
+                     <children>
+                        <ImageView fx:id="heroPhoto" accessibleText="Storm damage and fallen trees on a residential street">
+                           <image><Image url="@images/home-hero.png" /></image>
+                        </ImageView>
+                        <Polygon fx:id="heroDivider" styleClass="hero-divider" />
+                        <VBox fx:id="heroCopy" alignment="CENTER_LEFT" maxWidth="540.0">
+                           <children>
+                              <Label fx:id="heroHeading" styleClass="hero-title" text="Hurricane Relief Coordination" wrapText="true" />
+                              <Label fx:id="heroDescription" styleClass="hero-description" wrapText="true"
+                                     text="Request assistance, connect with volunteers, and stay informed throughout the recovery process.">
+                                 <VBox.margin><Insets top="24.0" /></VBox.margin>
+                              </Label>
+                              <HBox fx:id="heroActions" spacing="16.0">
+                                 <VBox.margin><Insets top="32.0" /></VBox.margin>
+                                 <children>
+                                    <Button id="requestAssistanceButton" text="Request Assistance" onAction="#goRequestHelp" styleClass="hero-primary" />
+                                    <Button id="trackRequestButton" text="Track My Request" onAction="#goMyRequests" styleClass="hero-secondary" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </Pane>
+
+                  <VBox fx:id="mainContent" styleClass="home-main">
+                     <padding><Insets top="80.0" right="120.0" bottom="80.0" left="120.0" /></padding>
+                     <children>
+                        <Label styleClass="how-heading" text="How It Works" />
+                        <Region styleClass="home-heading-accent" minWidth="44.0" prefWidth="44.0" maxWidth="44.0" minHeight="4.0" maxHeight="4.0">
+                           <VBox.margin><Insets top="8.0" /></VBox.margin>
+                        </Region>
+                        <Label styleClass="how-description" text="Three steps from submitting a request to getting support." wrapText="true">
+                           <VBox.margin><Insets top="16.0" /></VBox.margin>
+                        </Label>
+                        <GridPane fx:id="steps" hgap="24.0" vgap="20.0">
+                           <VBox.margin><Insets top="40.0" /></VBox.margin>
+                           <columnConstraints>
+                              <ColumnConstraints percentWidth="33.333" />
+                              <ColumnConstraints percentWidth="33.333" />
+                              <ColumnConstraints percentWidth="33.333" />
+                           </columnConstraints>
+                           <children>
+                              <VBox styleClass="step-card" fillWidth="true" GridPane.columnIndex="0">
+                                 <children>
+                                    <Label styleClass="step-number" text="1" alignment="CENTER" />
+                                    <Label styleClass="step-title" text="Tell Us What You Need" wrapText="true">
+                                       <VBox.margin><Insets top="16.0" /></VBox.margin>
+                                    </Label>
+                                    <Label styleClass="step-description" text="Submit a relief request with details about your household, location, and needs." wrapText="true">
+                                       <VBox.margin><Insets top="12.0" /></VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox styleClass="step-card" fillWidth="true" GridPane.columnIndex="1">
+                                 <children>
+                                    <Label styleClass="step-number" text="2" alignment="CENTER" />
+                                    <Label styleClass="step-title" text="We Coordinate Support" wrapText="true">
+                                       <VBox.margin><Insets top="16.0" /></VBox.margin>
+                                    </Label>
+                                    <Label styleClass="step-description" text="Relief coordinators review your request and assign available volunteers and resources." wrapText="true">
+                                       <VBox.margin><Insets top="12.0" /></VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                              <VBox styleClass="step-card" fillWidth="true" GridPane.columnIndex="2">
+                                 <children>
+                                    <Label styleClass="step-number" text="3" alignment="CENTER" />
+                                    <Label styleClass="step-title" text="Stay Updated" wrapText="true">
+                                       <VBox.margin><Insets top="16.0" /></VBox.margin>
+                                    </Label>
+                                    <Label styleClass="step-description" text="Track the status of your request from submission to completion." wrapText="true">
+                                       <VBox.margin><Insets top="12.0" /></VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+                        <HBox fx:id="emergencyNotice" styleClass="home-emergency" alignment="CENTER_LEFT" spacing="20.0">
+                           <VBox.margin><Insets top="40.0" /></VBox.margin>
+                           <children>
+                              <ImageView fitWidth="28.0" fitHeight="28.0" preserveRatio="true">
+                                 <image><Image url="@images/resources/alert@2x.png" /></image>
+                              </ImageView>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="emergency-title" text="In an emergency, call 911." wrapText="true" />
+                                    <Label styleClass="emergency-body" text="This platform is for coordinating hurricane relief and recovery assistance." wrapText="true" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <HBox fx:id="footer" styleClass="site-footer" alignment="CENTER_LEFT" spacing="24.0">
+                     <padding><Insets top="28.0" right="64.0" bottom="28.0" left="64.0" /></padding>
+                     <children>
+                        <VBox spacing="2.0" minWidth="0.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="footer-title" text="Hurricane Relief Coordination System" wrapText="true" />
+                              <Label text="In a life-threatening emergency, always call 911." wrapText="true" />
+                           </children>
+                        </VBox>
+                        <Region fx:id="footerSpacer" HBox.hgrow="ALWAYS" />
+                        <HBox fx:id="footerLinks" spacing="28.0" alignment="CENTER_LEFT">
+                           <children>
+                              <Label text="Accessibility" />
+                              <Label text="Privacy" />
+                              <Label text="Contact Us" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

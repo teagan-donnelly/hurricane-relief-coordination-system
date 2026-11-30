@@ -21,8 +21,19 @@
     },
     {
         "type": "java",
+        "name": "Hurricane Relief Homepage",
+        "request": "launch",
+        "cwd": "${workspaceFolder}",
+        "mainClass": "com.hurricane_relief_system/com.hurricane_relief_system.App",
+        "projectName": "hurricane_relief_system_app",
+        "envFile": "${workspaceFolder}/.env"
+    },
+    {
+        "type": "java",
         "name": "Run Map App",
         "request": "launch",
+        "args": "--map-demo",
+        "cwd": "${workspaceFolder}",
         "mainClass": "com.hurricane_relief_system/com.hurricane_relief_system.App",
         "projectName": "hurricane_relief_system_app",
         "envFile": "${workspaceFolder}/.env"
