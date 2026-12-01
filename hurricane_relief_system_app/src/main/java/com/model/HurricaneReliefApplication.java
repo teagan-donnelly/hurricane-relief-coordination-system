@@ -243,4 +243,12 @@ public class HurricaneReliefApplication {
         }
     }
 
+    /**
+     * Gets the signed-in user so screens can display that user's information.
+     * @return the current user, or null if nobody is signed in
+     */
+    public User getCurrentUser() {
+        return accountManager.getCurrentUser();
+    }
+
 }

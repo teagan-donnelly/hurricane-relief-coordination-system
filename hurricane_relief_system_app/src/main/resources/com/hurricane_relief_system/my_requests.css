@@ -1,0 +1,141 @@
+/* My Requests uses the shared Resources typography, navigation, and footer. */
+.requests-page {
+    -hr-blue-50: #e8f1f8;
+}
+.requests-content {
+    -fx-background-color: -hr-neutral-50;
+}
+.requests-page .nav-bar {
+    -fx-padding: 0 64;
+    -fx-min-height: 72px;
+    -fx-pref-height: 72px;
+    -fx-max-height: 72px;
+}
+.requests-page .nav-link {
+    -fx-min-height: 72px;
+    -fx-pref-height: 72px;
+}
+.requests-page .account-button {
+    -fx-min-width: 148px;
+    -fx-pref-height: 44px;
+}
+.requests-page .requests-photo-tint {
+    -fx-background-color: rgba(232, 241, 248, 0.55);
+}
+.requests-page .photo-fade {
+    -fx-background-color: linear-gradient(to right, #e8f1f8, rgba(232, 241, 248, 0));
+}
+.requests-page .requests-primary {
+    -fx-background-color: -hr-navy-900;
+    -fx-text-fill: white;
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-padding: 14 28;
+    -fx-background-radius: 8;
+    -fx-min-height: 48px;
+    -fx-cursor: hand;
+}
+.requests-page .requests-primary:hover {
+    -fx-background-color: #264969;
+}
+.requests-page .requests-primary:focused {
+    -fx-border-color: -hr-blue-700;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-border-insets: -3;
+}
+.requests-plus {
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+}
+.request-row {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 12;
+    -fx-padding: 24 32;
+    -fx-min-height: 130px;
+    -fx-hgap: 32;
+    -fx-vgap: 18;
+    -fx-alignment: center-left;
+}
+.request-summary {
+    -fx-border-color: transparent -hr-neutral-200 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 0 32 0 0;
+}
+.requests-page .request-id {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -hr-navy-900;
+}
+.request-badge {
+    -fx-background-radius: 999;
+    -fx-padding: 6 12;
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+.requests-page .request-badge .label {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 14px;
+}
+.request-badge.status-blue { -fx-background-color: #e8f1f8; }
+.requests-page .status-blue .label { -fx-text-fill: #2e5e8c; }
+.status-blue .request-dot { -fx-fill: #2e5e8c; }
+.request-badge.status-amber { -fx-background-color: #fff4e0; }
+.requests-page .status-amber .label { -fx-text-fill: #8a5300; }
+.status-amber .request-dot { -fx-fill: #b57300; }
+.request-badge.status-green { -fx-background-color: #edf3e2; }
+.requests-page .status-green .label { -fx-text-fill: #4f6a1c; }
+.status-green .request-dot { -fx-fill: #6b8a2f; }
+.request-badge.status-gray { -fx-background-color: #edf0f3; }
+.requests-page .status-gray .label { -fx-text-fill: #4e5d70; }
+.status-gray .request-dot { -fx-fill: #4e5d70; }
+.requests-page .request-details-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -hr-navy-900;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-navy-900;
+    -fx-min-width: 170px;
+    -fx-pref-height: 48px;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+}
+.requests-page .request-details-button:hover,
+.requests-page .request-details-button:focused {
+    -fx-background-color: -hr-blue-50;
+    -fx-border-color: -hr-blue-700;
+}
+.requests-page .requests-empty {
+    -fx-padding: 28 32;
+    -fx-background-color: white;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: -hr-neutral-500;
+}
+.requests-page.requests-compact .nav-bar {
+    -fx-padding: 16 24 0 24;
+    -fx-min-height: 112px;
+    -fx-pref-height: 112px;
+    -fx-max-height: 112px;
+}
+.requests-page.requests-compact .nav-link {
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-font-size: 14px;
+}
+.requests-page.requests-mobile .nav-link { -fx-font-size: 12px; }
+.requests-page.requests-mobile .request-row { -fx-padding: 24; }
+.requests-page.requests-stacked .request-summary {
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+.resources-page .request-information {
+    -fx-font-family: "Public Sans";
+    -fx-font-size: 16px;
+}

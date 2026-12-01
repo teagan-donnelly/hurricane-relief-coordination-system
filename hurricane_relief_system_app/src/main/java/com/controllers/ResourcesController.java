@@ -426,7 +426,11 @@ public class ResourcesController {
 
     @FXML
     private void goMyRequests() throws IOException {
-        App.setRoot("login");
+        if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+            App.setRoot("login");
+        } else {
+            App.setRoot("my_requests");
+        }
     }
 
     @FXML

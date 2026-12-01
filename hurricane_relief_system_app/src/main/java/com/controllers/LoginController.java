@@ -66,7 +66,7 @@ public class LoginController {
             return;
         }
 
-        App.setRoot("user_home");
+        App.setRoot("my_requests");
     }
 
     /**
