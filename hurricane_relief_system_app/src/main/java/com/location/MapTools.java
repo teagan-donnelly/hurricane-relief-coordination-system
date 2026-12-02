@@ -11,6 +11,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Arrays;
 
 /**
  * 
@@ -155,16 +156,18 @@ public class MapTools {
         Coordinates end = getCoordinates(endingAddress);
 
         JsonNode route = getRoute(start, end);
+        return readDrivingDirections(route);
+    }
+
+    private String[] readDrivingDirections(JsonNode route) throws IOException {
         JsonNode steps = route.path("segments").path(0).path("steps");
-
-        String[] directions = new String[steps.size()];
-
-        for (int i = 0; i < steps.size(); i++) {
-            directions[i] = steps.get(i)
-                    .path("instruction")
-                    .asText();
+        if (!steps.isArray() || steps.isEmpty()) {
+            throw new IOException("No driving directions were returned.");
         }
-
+        String[] directions = new String[steps.size()];
+        for (int i = 0; i < steps.size(); i++) {
+            directions[i] = steps.get(i).path("instruction").asText();
+        }
         return directions;
     }
 
@@ -285,6 +288,9 @@ public class MapTools {
                 startCoordinates,
                 endCoordinates
         );
+        String[] routeDirections = readDrivingDirections(
+                getRoute(startCoordinates, endCoordinates)
+        );
 
         MapLocation startingLocation = new MapLocation(
                 startingAddress,
@@ -299,7 +305,8 @@ public class MapTools {
         return new DrivingRoute(
                 startingLocation,
                 endingLocation,
-                routePoints
+                routePoints,
+                Arrays.asList(routeDirections)
         );
     }
 

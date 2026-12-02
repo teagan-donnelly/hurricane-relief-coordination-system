@@ -16,4 +16,5 @@ module com.hurricane_relief_system {
 
     opens com.model to javafx.fxml;
     exports com.model;
+    exports com.location;
 }

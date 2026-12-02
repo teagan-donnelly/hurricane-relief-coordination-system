@@ -1,8 +1,6 @@
 package com.controllers;
 
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -10,8 +8,10 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import com.hurricane_relief_system.App;
+import com.location.Address;
 import com.model.HurricaneReliefApplication;
 import com.model.Location;
 import com.model.Shelter;
@@ -27,6 +27,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.web.WebView;
@@ -351,6 +352,69 @@ public class ResourcesController {
                 .append(l.getState()).append(' ').append(l.getZipcode()).toString();
     }
 
+    private void promptForStartingAddress(Shelter shelter) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Get directions");
+        dialog.setHeaderText("Directions to " + shelter.getName());
+        dialog.setContentText("Starting address (street, city, state ZIP):");
+        if (scroll.getScene() != null && scroll.getScene().getWindow() != null) {
+            dialog.initOwner(scroll.getScene().getWindow());
+        }
+
+        Optional<String> result = dialog.showAndWait();
+        if (!result.isPresent()) {
+            return;
+        }
+
+        Address startingAddress;
+        try {
+            startingAddress = parseAddress(result.get());
+        } catch (IllegalArgumentException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, exception.getMessage());
+            alert.setHeaderText("Enter a complete starting address");
+            alert.showAndWait();
+            return;
+        }
+
+        Location location = shelter.getLocation();
+        String street = location.getStreetAddress();
+        if (location.getApartmentNum() > 0) {
+            street += " #" + location.getApartmentNum();
+        }
+        Address destination = new Address(
+                street,
+                location.getCity(),
+                location.getState(),
+                location.getZipcode()
+        );
+        App.showShelterDirections(startingAddress, destination);
+    }
+
+    private static Address parseAddress(String addressText) {
+        String[] parts = addressText.trim().split(",", 3);
+        if (parts.length != 3 || parts[0].trim().isEmpty()
+                || parts[1].trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Use the format street, city, state ZIP."
+            );
+        }
+
+        String[] stateAndZip = parts[2].trim().split("\\s+", 2);
+        if (stateAndZip.length != 2 || stateAndZip[0].isEmpty()
+                || stateAndZip[1].isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Include both the state and ZIP code."
+            );
+        }
+
+        return new Address(
+                parts[0].trim(),
+                parts[1].trim(),
+                stateAndZip[0],
+                stateAndZip[1]
+        );
+    }
+
     /** Builds a shelter card with the same structure and style classes as the samples in resources.fxml. */
     private Node buildShelterCard(Shelter shelter) {
         int capacity = Math.max(0, shelter.getCapacity());
@@ -407,8 +471,7 @@ public class ResourcesController {
         track.add(fill, 0, 0);
 
         Button directions = textLink("Get directions");
-        directions.setOnAction(e -> App.openWebPage("https://www.google.com/maps/dir/?api=1&destination="
-                + URLEncoder.encode(address, StandardCharsets.UTF_8)));
+        directions.setOnAction(e -> promptForStartingAddress(shelter));
 
         VBox card = new VBox(14, heading);
         if (!features.getChildren().isEmpty()) {

@@ -6,6 +6,9 @@ import javafx.animation.PauseTransition;
 import javafx.concurrent.Task;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
@@ -13,6 +16,10 @@ public class MapController {
 
     @FXML
     private WebView webView;
+    @FXML
+    private Label closestShelterLabel;
+    @FXML
+    private ListView<String> directionsList;
     private MapLocation[] locationsToShow;
     private ArrayList<Coordinates> routePointsToShow;
 
@@ -79,7 +86,8 @@ public class MapController {
         });
 
         task.setOnFailed(event -> {
-            task.getException().printStackTrace();
+            showMapError("Could not load the requested locations.",
+                    "Map unavailable", task.getException());
         });
 
         Thread backgroundThread = new Thread(task);
@@ -154,6 +162,11 @@ public class MapController {
         task.setOnSucceeded(event -> {
             DrivingRoute route = task.getValue();
 
+            closestShelterLabel.setText(
+                    "Route from " + route.getStartingLocation().getAddress().getCity()
+                            + " to " + route.getEndingLocation().getAddress().getCity()
+            );
+            directionsList.getItems().setAll(route.getDirections());
             locationsToShow = new MapLocation[]{
                     route.getStartingLocation(),
                     route.getEndingLocation()
@@ -165,12 +178,25 @@ public class MapController {
         });
 
         task.setOnFailed(event -> {
-            task.getException().printStackTrace();
+            showMapError("Could not load the route.",
+                    "Directions unavailable", task.getException());
         });
 
         Thread backgroundThread = new Thread(task);
         backgroundThread.setDaemon(true);
         backgroundThread.start();
+    }
+
+    private void showMapError(String message, String header, Throwable exception) {
+        Alert alert = new Alert(
+                Alert.AlertType.ERROR,
+                message + "\n" + exception.getMessage()
+        );
+        alert.setHeaderText(header);
+        if (webView.getScene() != null && webView.getScene().getWindow() != null) {
+            alert.initOwner(webView.getScene().getWindow());
+        }
+        alert.show();
     }
 
     private void drawRouteOnMap() {
