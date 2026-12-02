@@ -35,12 +35,15 @@ public class LoginController {
     @FXML
     private Label lbl_error;
 
+    @FXML private SharedNavigationController navigationController;
+
     /**
      * Runs when the screen is loaded.
      * Links the hidden and visible password boxes so they always have the same text.
      */
     @FXML
     private void initialize() {
+        navigationController.setActivePage("login");
         txt_password_visible.textProperty().bindBidirectional(txt_password.textProperty());
     }
 
@@ -104,6 +107,15 @@ public class LoginController {
     @FXML
     private void switchToRequestHelp() throws IOException {
         App.setRoot("relief-request");
+    }
+
+    @FXML
+    private void switchToMyRequests() throws IOException {
+        if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+            showError("Please sign in to view your requests.");
+            return;
+        }
+        App.showMyRequests();
     }
 
     /**

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
@@ -7,91 +7,367 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.SVGPath?>
 <BorderPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
- fx:controller="com.controllers.SignupController" prefWidth="1220" prefHeight="900"
- styleClass="resources-page,signup-page">
- <stylesheets><URL value="@resources.css"/><URL value="@signup.css"/></stylesheets>
- <top>
-  <HBox alignment="CENTER_LEFT" minHeight="72" prefHeight="72" styleClass="nav-bar">
-   <padding><Insets left="64" right="64"/></padding>
-   <children>
-    <HBox alignment="CENTER_LEFT" spacing="12">
-     <children>
-      <ImageView fitWidth="48" fitHeight="34" preserveRatio="true"><image><Image url="@images/resources/logo-wave.png"/></image></ImageView>
-      <VBox alignment="CENTER_LEFT" spacing="1"><children><Label text="Hurricane Relief" styleClass="nav-brand-name"/><Label text="Coordination System" styleClass="brand-subtitle"/></children></VBox>
-     </children>
-    </HBox>
-    <Region HBox.hgrow="ALWAYS"/>
-    
-    <Region HBox.hgrow="ALWAYS"/>
-    <Button text="Log In" userData="login" onAction="#navigate" styleClass="account-button" prefWidth="148" graphicTextGap="8">
-     <graphic><ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/resources/user.png"/></image></ImageView></graphic>
-    </Button>
-   </children>
-  </HBox>
- </top>
- <center>
-  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="signup-scroll">
-   <content>
-    <VBox fillWidth="true" minWidth="1040">
-     <children>
-    <GridPane minWidth="1040"><columnConstraints><ColumnConstraints percentWidth="62"/><ColumnConstraints percentWidth="38"/></columnConstraints>
-
- <VBox spacing="17" styleClass="form" GridPane.columnIndex="0"><Label text="Create Your Account" styleClass="page-title"/>
-<Label text="Register to request assistance, track your requests, and receive updates." wrapText="true"/>
-<Label text="* Required field" styleClass="muted"/>
-<VBox spacing="8" styleClass="section-title"><Label text="Personal Information" styleClass="section-heading"/><Separator/></VBox>
-<HBox spacing="20"><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="First Name *" styleClass="field-label"/><TextField fx:id="firstName" promptText="First name"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Last Name *" styleClass="field-label"/><TextField fx:id="lastName" promptText="Last name"/></VBox></HBox>
-<HBox spacing="20"><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Date of Birth *" styleClass="field-label"/><DatePicker fx:id="birthDate" editable="false" maxWidth="Infinity"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Phone Number *" styleClass="field-label"/><TextField fx:id="phone" promptText="(555) 555-5555"/></VBox></HBox>
-<VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Email Address *" styleClass="field-label"/><TextField fx:id="email" promptText="name@example.com"/></VBox>
-<VBox spacing="8" styleClass="section-title"><Label text="Account Information" styleClass="section-heading"/><Separator/></VBox>
-<VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Username *" styleClass="field-label"/><TextField fx:id="username" promptText="Choose a username"/></VBox>
-<HBox spacing="20"><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Password *" styleClass="field-label"/><StackPane><PasswordField fx:id="password" promptText="At least 8 characters"/><TextField fx:id="passwordVisible" visible="false" managed="false" promptText="At least 8 characters"/></StackPane></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Confirm Password *" styleClass="field-label"/><StackPane><PasswordField fx:id="confirmPassword" promptText="Re-enter password"/><TextField fx:id="confirmPasswordVisible" visible="false" managed="false" promptText="Re-enter password"/></StackPane></VBox></HBox>
-<CheckBox fx:id="showPassword" text="Show passwords"/>
-<VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Notification Preference *" styleClass="field-label"/><ComboBox fx:id="notificationPreference" maxWidth="Infinity"/></VBox>
-<VBox spacing="8" styleClass="section-title"><Label text="Emergency Contact" styleClass="section-heading"/><Separator/></VBox>
-<Label text="Someone we can contact about your safety." styleClass="muted" wrapText="true"/>
-<HBox spacing="20"><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Contact Name *" styleClass="field-label"/><TextField fx:id="contactName" promptText="Full name"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Contact Phone Number *" styleClass="field-label"/><TextField fx:id="contactPhone" promptText="(555) 555-5555"/></VBox></HBox>
-<VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="280"><Label text="Contact Email (optional)" styleClass="field-label"/><TextField fx:id="contactEmail" promptText="name@example.com"/></VBox>
-<CheckBox fx:id="acceptTerms" text="I agree to the Terms of Use and Privacy Policy." wrapText="true"/>
-<FlowPane hgap="16"><Hyperlink text="Terms of Use" onAction="#navigate" userData="terms"/><Hyperlink text="Privacy Policy" onAction="#navigate" userData="privacy"/></FlowPane>
-<Label fx:id="feedback" wrapText="true" managed="false" visible="false" styleClass="feedback"/>
-<HBox spacing="7" alignment="CENTER_LEFT"><Label text="Already have an account?"/><Hyperlink text="Sign In" onAction="#navigate" userData="login"/><Region HBox.hgrow="ALWAYS"/><Button text="Create Account" defaultButton="true" onAction="#createAccount" styleClass="primary-button"/></HBox></VBox>
- <VBox styleClass="sidebar" GridPane.columnIndex="1">
-  <StackPane fx:id="photoContainer" minHeight="290" prefHeight="290" maxHeight="290" styleClass="photo-placeholder">
-   <Label fx:id="photoFallback" text="Here through the storm.&#10;Together through recovery." wrapText="true" styleClass="photo-fallback"/>
-   <ImageView fx:id="stormPhoto" managed="false" preserveRatio="false"/>
-  </StackPane>
-  <Region minHeight="6" prefHeight="6" styleClass="olive-bar"/>
-  <VBox spacing="22" styleClass="sidebar-copy">
-   <Label text="Join the Relief Effort" wrapText="true" styleClass="sidebar-title"/>
-   <Region minHeight="4" prefHeight="4" maxWidth="58" styleClass="olive-bar"/>
-   <Label text="Connect with the support you need throughout the recovery process." wrapText="true"/>
-   <Label text="✓  Request help in a few minutes" wrapText="true"/>
-   <Label text="✓  Track every request in one place" wrapText="true"/>
-   <Label text="✓  Get updates by email or text" wrapText="true"/>
-   <Separator/><Label text="Before you start, have ready:" styleClass="sidebar-subheading"/>
-   <Label text="•  Your current address" wrapText="true"/>
-   <Label text="•  Household information" wrapText="true"/>
-   <Label text="•  Any medical, mobility, or pet needs" wrapText="true"/>
-  </VBox>
-  <Region minHeight="35" VBox.vgrow="ALWAYS"/>
-  <Pane fx:id="waveContainer" minHeight="100" prefHeight="100" maxHeight="100">
-   <SVGPath fx:id="blueWave" fill="#244e70" content="M0,32 Q110,-12 220,30 T440,32 L440,100 L0,100 Z"/>
-   <SVGPath fx:id="sageWave" fill="#4c6e70" content="M0,58 Q110,20 220,56 T440,58 L440,100 L0,100 Z"/>
-  </Pane>
- </VBox>
- </GridPane>
-    <HBox spacing="24" alignment="CENTER_LEFT" styleClass="site-footer">
-     <padding><Insets top="28" right="64" bottom="28" left="64"/></padding>
-     <children>
-      <VBox spacing="2"><children><Label styleClass="footer-title" text="Hurricane Relief Coordination System"/><Label text="In a life-threatening emergency, always call 911."/></children></VBox>
-      <Region HBox.hgrow="ALWAYS"/>
-      <HBox spacing="28"><children><Label text="Accessibility"/><Label text="Privacy"/><Label text="Contact Us"/></children></HBox>
-     </children>
-    </HBox>
-     </children>
-    </VBox>
-   </content>
-  </ScrollPane>
- </center>
+  fx:controller="com.controllers.SignupController"
+  prefWidth="1220"
+  prefHeight="900"
+  styleClass="resources-page,signup-page">
+  <stylesheets>
+    <URL
+      value="@resources.css" />
+    <URL
+      value="@signup.css" />
+  </stylesheets>
+  <top>
+    <fx:include
+      fx:id="navigation"
+      source="navigation.fxml" />
+  </top>
+  <center>
+    <ScrollPane
+      fitToWidth="true"
+      hbarPolicy="NEVER"
+      styleClass="signup-scroll">
+      <content>
+        <VBox
+          fillWidth="true"
+          minWidth="1040">
+          <children>
+            <GridPane
+              minWidth="1040">
+              <columnConstraints>
+                <ColumnConstraints
+                  percentWidth="62" />
+                <ColumnConstraints
+                  percentWidth="38" />
+              </columnConstraints>
+              <VBox
+                spacing="17"
+                styleClass="form"
+                GridPane.columnIndex="0">
+                <Label
+                  text="Create Your Account"
+                  styleClass="page-title" />
+                <Label
+                  text="Register to request assistance, track your requests, and receive updates."
+                  wrapText="true" />
+                <Label
+                  text="* Required field"
+                  styleClass="muted" />
+                <VBox
+                  spacing="8"
+                  styleClass="section-title">
+                  <Label
+                    text="Personal Information"
+                    styleClass="section-heading" />
+                  <Separator />
+                </VBox>
+                <HBox
+                  spacing="20">
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="First Name *"
+                      styleClass="field-label" />
+                    <TextField
+                      fx:id="firstName"
+                      promptText="First name" />
+                  </VBox>
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="Last Name *"
+                      styleClass="field-label" />
+                    <TextField
+                      fx:id="lastName"
+                      promptText="Last name" />
+                  </VBox>
+                </HBox>
+                <HBox
+                  spacing="20">
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="Date of Birth *"
+                      styleClass="field-label" />
+                    <DatePicker
+                      fx:id="birthDate"
+                      editable="false"
+                      maxWidth="Infinity" />
+                  </VBox>
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="Phone Number *"
+                      styleClass="field-label" />
+                    <TextField
+                      fx:id="phone"
+                      promptText="(555) 555-5555" />
+                  </VBox>
+                </HBox>
+                <VBox
+                  spacing="7"
+                  HBox.hgrow="ALWAYS"
+                  prefWidth="280">
+                  <Label
+                    text="Email Address *"
+                    styleClass="field-label" />
+                  <TextField
+                    fx:id="email"
+                    promptText="name@example.com" />
+                </VBox>
+                <VBox
+                  spacing="8"
+                  styleClass="section-title">
+                  <Label
+                    text="Account Information"
+                    styleClass="section-heading" />
+                  <Separator />
+                </VBox>
+                <VBox
+                  spacing="7"
+                  HBox.hgrow="ALWAYS"
+                  prefWidth="280">
+                  <Label
+                    text="Username *"
+                    styleClass="field-label" />
+                  <TextField
+                    fx:id="username"
+                    promptText="Choose a username" />
+                </VBox>
+                <HBox
+                  spacing="20">
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="Password *"
+                      styleClass="field-label" />
+                    <StackPane>
+                      <PasswordField
+                        fx:id="password"
+                        promptText="At least 8 characters" />
+                      <TextField
+                        fx:id="passwordVisible"
+                        visible="false"
+                        managed="false"
+                        promptText="At least 8 characters" />
+                    </StackPane>
+                  </VBox>
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="Confirm Password *"
+                      styleClass="field-label" />
+                    <StackPane>
+                      <PasswordField
+                        fx:id="confirmPassword"
+                        promptText="Re-enter password" />
+                      <TextField
+                        fx:id="confirmPasswordVisible"
+                        visible="false"
+                        managed="false"
+                        promptText="Re-enter password" />
+                    </StackPane>
+                  </VBox>
+                </HBox>
+                <CheckBox
+                  fx:id="showPassword"
+                  text="Show passwords" />
+                <VBox
+                  spacing="7"
+                  HBox.hgrow="ALWAYS"
+                  prefWidth="280">
+                  <Label
+                    text="Notification Preference *"
+                    styleClass="field-label" />
+                  <ComboBox
+                    fx:id="notificationPreference"
+                    maxWidth="Infinity" />
+                </VBox>
+                <VBox
+                  spacing="8"
+                  styleClass="section-title">
+                  <Label
+                    text="Emergency Contact"
+                    styleClass="section-heading" />
+                  <Separator />
+                </VBox>
+                <Label
+                  text="Someone we can contact about your safety."
+                  styleClass="muted"
+                  wrapText="true" />
+                <HBox
+                  spacing="20">
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="Contact Name *"
+                      styleClass="field-label" />
+                    <TextField
+                      fx:id="contactName"
+                      promptText="Full name" />
+                  </VBox>
+                  <VBox
+                    spacing="7"
+                    HBox.hgrow="ALWAYS"
+                    prefWidth="280">
+                    <Label
+                      text="Contact Phone Number *"
+                      styleClass="field-label" />
+                    <TextField
+                      fx:id="contactPhone"
+                      promptText="(555) 555-5555" />
+                  </VBox>
+                </HBox>
+                <VBox
+                  spacing="7"
+                  HBox.hgrow="ALWAYS"
+                  prefWidth="280">
+                  <Label
+                    text="Contact Email (optional)"
+                    styleClass="field-label" />
+                  <TextField
+                    fx:id="contactEmail"
+                    promptText="name@example.com" />
+                </VBox>
+                <CheckBox
+                  fx:id="acceptTerms"
+                  text="I agree to the Terms of Use and Privacy Policy."
+                  wrapText="true" />
+                <FlowPane
+                  hgap="16">
+                  <Hyperlink
+                    text="Terms of Use"
+                    onAction="#navigate"
+                    userData="terms" />
+                  <Hyperlink
+                    text="Privacy Policy"
+                    onAction="#navigate"
+                    userData="privacy" />
+                </FlowPane>
+                <Label
+                  fx:id="feedback"
+                  wrapText="true"
+                  managed="false"
+                  visible="false"
+                  styleClass="feedback" />
+                <HBox
+                  spacing="7"
+                  alignment="CENTER_LEFT">
+                  <Label
+                    text="Already have an account?" />
+                  <Hyperlink
+                    text="Sign In"
+                    onAction="#navigate"
+                    userData="login" />
+                  <Region
+                    HBox.hgrow="ALWAYS" />
+                  <Button
+                    text="Create Account"
+                    defaultButton="true"
+                    onAction="#createAccount"
+                    styleClass="primary-button" />
+                </HBox>
+              </VBox>
+              <VBox
+                styleClass="sidebar"
+                GridPane.columnIndex="1">
+                <StackPane
+                  fx:id="photoContainer"
+                  minHeight="290"
+                  prefHeight="290"
+                  maxHeight="290"
+                  styleClass="photo-placeholder">
+                  <Label
+                    fx:id="photoFallback"
+                    text="Here through the storm.&#xA;Together through recovery."
+                    wrapText="true"
+                    styleClass="photo-fallback" />
+                  <ImageView
+                    fx:id="stormPhoto"
+                    managed="false"
+                    preserveRatio="false" />
+                </StackPane>
+                <Region
+                  minHeight="6"
+                  prefHeight="6"
+                  styleClass="olive-bar" />
+                <VBox
+                  spacing="22"
+                  styleClass="sidebar-copy">
+                  <Label
+                    text="Join the Relief Effort"
+                    wrapText="true"
+                    styleClass="sidebar-title" />
+                  <Region
+                    minHeight="4"
+                    prefHeight="4"
+                    maxWidth="58"
+                    styleClass="olive-bar" />
+                  <Label
+                    text="Connect with the support you need throughout the recovery process."
+                    wrapText="true" />
+                  <Label
+                    text="✓  Request help in a few minutes"
+                    wrapText="true" />
+                  <Label
+                    text="✓  Track every request in one place"
+                    wrapText="true" />
+                  <Label
+                    text="✓  Get updates by email or text"
+                    wrapText="true" />
+                  <Separator />
+                  <Label
+                    text="Before you start, have ready:"
+                    styleClass="sidebar-subheading" />
+                  <Label
+                    text="•  Your current address"
+                    wrapText="true" />
+                  <Label
+                    text="•  Household information"
+                    wrapText="true" />
+                  <Label
+                    text="•  Any medical, mobility, or pet needs"
+                    wrapText="true" />
+                </VBox>
+                <Region
+                  minHeight="35"
+                  VBox.vgrow="ALWAYS" />
+                <Pane
+                  fx:id="waveContainer"
+                  minHeight="100"
+                  prefHeight="100"
+                  maxHeight="100">
+                  <SVGPath
+                    fx:id="blueWave"
+                    fill="#244e70"
+                    content="M0,32 Q110,-12 220,30 T440,32 L440,100 L0,100 Z" />
+                  <SVGPath
+                    fx:id="sageWave"
+                    fill="#4c6e70"
+                    content="M0,58 Q110,20 220,56 T440,58 L440,100 L0,100 Z" />
+                </Pane>
+              </VBox>
+            </GridPane>
+            <fx:include
+              fx:id="footer"
+              source="footer.fxml" />
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
 </BorderPane>

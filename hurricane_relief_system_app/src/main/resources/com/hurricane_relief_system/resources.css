@@ -144,6 +144,51 @@
 .resources-page .account-button:hover {
     -fx-background-color: -hr-blue-50;
 }
+.resources-page .account-button.account-button-signed-in {
+    -fx-background-color: -hr-neutral-0;
+    -fx-background-radius: 5;
+    -fx-border-color: -hr-navy-900;
+    -fx-border-radius: 5;
+    -fx-padding: 8 8;
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-font-size: 12px;
+    -fx-text-fill: -hr-navy-900;
+}
+.resources-page .account-button.account-button-signed-in:hover {
+    -fx-background-color: -hr-blue-50;
+}
+
+.resources-page .scroll-bar:vertical {
+    -fx-background-color: -hr-neutral-50;
+    -fx-pref-width: 12px;
+}
+.resources-page .scroll-bar:horizontal {
+    -fx-background-color: -hr-neutral-50;
+    -fx-pref-height: 12px;
+}
+.resources-page .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+.resources-page .scroll-bar .thumb {
+    -fx-background-color: #a4afbb;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 3px;
+}
+.resources-page .scroll-bar .thumb:hover {
+    -fx-background-color: #7f8c99;
+}
+.resources-page .scroll-bar .increment-button,
+.resources-page .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+.resources-page .scroll-bar .increment-arrow,
+.resources-page .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: "";
+}
 
 /* ---------- Page header ---------- */
 

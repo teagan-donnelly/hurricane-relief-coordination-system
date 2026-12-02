@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.hurricane_relief_system.MyRequestsController"
+  prefWidth="1180"
+  prefHeight="900"
+  styleClass="resources-page,requests-page">
+  <stylesheets>
+    <URL
+      value="@resources.css" />
+    <URL
+      value="@requests.css" />
+  </stylesheets>
+  <top>
+    <fx:include
+      fx:id="navigation"
+      source="navigation.fxml" />
+  </top>
+  <center>
+    <ScrollPane
+      fitToWidth="true"
+      hbarPolicy="NEVER"
+      styleClass="resources-scroll,requests-scroll">
+      <content>
+        <VBox
+          minWidth="1000">
+          <VBox
+            spacing="10"
+            styleClass="hero">
+            <Label
+              text="Home / My Requests"
+              styleClass="muted" />
+            <Label
+              text="My Requests"
+              styleClass="page-title" />
+            <Label
+              text="View and manage your relief requests."
+              wrapText="true" />
+          </VBox>
+          <VBox
+            spacing="18"
+            styleClass="body">
+            <HBox
+              alignment="CENTER_LEFT">
+              <VBox
+                spacing="8">
+                <Label
+                  text="Active Requests"
+                  styleClass="section-title" />
+                <Region
+                  styleClass="accent"
+                  prefHeight="3"
+                  maxWidth="40" />
+              </VBox>
+              <Region
+                HBox.hgrow="ALWAYS" />
+              <Button
+                text="+  Create New Request"
+                onAction="#createRequest"
+                styleClass="primary" />
+            </HBox>
+            <VBox
+              fx:id="activeRequests"
+              spacing="16" />
+            <VBox
+              spacing="8"
+              styleClass="history-heading">
+              <Label
+                text="Request History"
+                styleClass="section-title" />
+              <Region
+                styleClass="accent"
+                prefHeight="3"
+                maxWidth="40" />
+            </VBox>
+            <VBox
+              fx:id="requestHistory"
+              spacing="16" />
+          </VBox>
+          <fx:include
+            fx:id="footer"
+            source="footer.fxml" />
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

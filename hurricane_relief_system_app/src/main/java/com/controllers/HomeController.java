@@ -8,7 +8,6 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
@@ -17,7 +16,6 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
@@ -30,24 +28,7 @@ public class HomeController {
     @FXML
     private ScrollPane scroll;
 
-    @FXML
-    private GridPane navBar;
-
-    @FXML
-    private HBox navLinks;
-
-    @FXML
-    private ImageView brandLogo;
-
-    @FXML
-    private Label brandTitle;
-
-    @FXML
-    private Label brandSubtitle;
-
-    @FXML
-    private Button loginButton;
-
+    @FXML private SharedNavigationController navigationController;
     @FXML
     private Pane hero;
 
@@ -75,15 +56,6 @@ public class HomeController {
     @FXML
     private GridPane steps;
 
-    @FXML
-    private HBox footer;
-
-    @FXML
-    private HBox footerLinks;
-
-    @FXML
-    private Region footerSpacer;
-
     private final Polygon photoClip = new Polygon();
 
     /**
@@ -92,6 +64,7 @@ public class HomeController {
      */
     @FXML
     private void initialize() {
+        navigationController.setActivePage("home");
         heroPhoto.setClip(photoClip);
 
         Rectangle heroClip = new Rectangle();
@@ -130,92 +103,8 @@ public class HomeController {
                 verticalPadding, sidePadding, verticalPadding, sidePadding
         ));
 
-        layoutNavigation(width);
         layoutSteps(width);
-        layoutFooter(width);
         layoutHero(width);
-    }
-
-    /**
-     * Adjusts the navigation links and logo for smaller windows.
-     */
-    private void layoutNavigation(double width) {
-        boolean compactNav = width < 1100;
-
-        if (compactNav) {
-            navBar.setPadding(new Insets(16, 24, 0, 24));
-            navBar.setVgap(12);
-            navBar.setPrefHeight(112);
-
-            GridPane.setColumnIndex(navLinks, 0);
-            GridPane.setColumnSpan(navLinks, 2);
-            GridPane.setRowIndex(navLinks, 1);
-            GridPane.setColumnIndex(loginButton, 1);
-
-            loginButton.setMinWidth(94);
-            loginButton.setPrefWidth(94);
-            loginButton.setStyle(
-                    "-fx-min-width: 94px; -fx-pref-width: 94px; "
-                    + "-fx-padding: 10px; -fx-font-size: 12px;"
-            );
-
-            brandLogo.setFitWidth(38);
-            brandLogo.setFitHeight(28);
-            brandTitle.setStyle("-fx-font-size: 14px;");
-            brandSubtitle.setStyle("-fx-font-size: 10px;");
-        } else {
-            navBar.setPadding(new Insets(0, 64, 0, 64));
-            navBar.setVgap(0);
-            navBar.setPrefHeight(80);
-
-            GridPane.setColumnIndex(navLinks, 1);
-            GridPane.setColumnSpan(navLinks, 1);
-            GridPane.setRowIndex(navLinks, 0);
-            GridPane.setColumnIndex(loginButton, 2);
-
-            loginButton.setMinWidth(146);
-            loginButton.setPrefWidth(146);
-            loginButton.setStyle("");
-
-            brandLogo.setFitWidth(48);
-            brandLogo.setFitHeight(34);
-            brandTitle.setStyle("-fx-font-size: 18px;");
-            brandSubtitle.setStyle("-fx-font-size: 12px;");
-        }
-
-        navBar.setMinHeight(Region.USE_PREF_SIZE);
-        navBar.setMaxHeight(Region.USE_PREF_SIZE);
-        navBar.getColumnConstraints().clear();
-
-        double[] columnWidths = {32, 36, 32};
-        if (compactNav) {
-            columnWidths = new double[]{68, 32};
-        }
-
-        for (double columnWidth : columnWidths) {
-            ColumnConstraints column = new ColumnConstraints();
-            column.setPercentWidth(columnWidth);
-            navBar.getColumnConstraints().add(column);
-        }
-
-        double linkSpacing = 32;
-        String linkStyle = "";
-
-        if (compactNav) {
-            linkSpacing = 20;
-            linkStyle = "-fx-min-height: 44px; -fx-pref-height: 44px;";
-
-            if (width < 420) {
-                linkSpacing = 10;
-                linkStyle += " -fx-font-size: 12px;";
-            }
-        }
-
-        navLinks.setSpacing(linkSpacing);
-
-        for (Node node : navLinks.getChildren()) {
-            node.setStyle(linkStyle);
-        }
     }
 
     /**
@@ -246,34 +135,6 @@ public class HomeController {
                 GridPane.setRowIndex(step, 0);
             }
         }
-    }
-
-    /**
-     * Moves the footer links below the text on smaller windows.
-     */
-    private void layoutFooter(double width) {
-        boolean narrow = width < 760;
-        double sidePadding = 64;
-
-        if (narrow) {
-            sidePadding = 24;
-        }
-
-        footer.setPadding(new Insets(28, sidePadding, 28, sidePadding));
-        footer.getChildren().remove(footerLinks);
-        VBox footerText = (VBox) footer.getChildren().get(0);
-
-        if (narrow) {
-            if (!footerText.getChildren().contains(footerLinks)) {
-                footerText.getChildren().add(footerLinks);
-                VBox.setMargin(footerLinks, new Insets(20, 0, 0, 0));
-            }
-        } else {
-            footerText.getChildren().remove(footerLinks);
-            footer.getChildren().add(footerLinks);
-        }
-
-        footerSpacer.setManaged(!narrow);
     }
 
     /**
@@ -435,7 +296,7 @@ public class HomeController {
      */
     @FXML
     private void goMyRequests() throws IOException {
-        App.setRoot("login");
+        App.showMyRequests();
     }
 
     /**

@@ -13,9 +13,9 @@
 }
 .home-page .nav-link {
     -fx-font-size: 14px;
-    -fx-min-height: 80px;
-    -fx-pref-height: 80px;
-    -fx-border-width: 0 0 2 0;
+    -fx-min-height: 72px;
+    -fx-pref-height: 72px;
+    -fx-border-width: 0 0 3 0;
 }
 .home-page .account-button {
     -fx-font-family: "Public Sans Medium";

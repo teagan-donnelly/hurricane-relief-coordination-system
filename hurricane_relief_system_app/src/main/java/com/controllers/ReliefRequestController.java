@@ -65,6 +65,7 @@ public class ReliefRequestController {
     @FXML private Button step4;
     @FXML private Button step5;
     @FXML private Button submitButton;
+    @FXML private SharedNavigationController navigationController;
     @FXML private ToggleButton personalTypeToggle;
     @FXML private ToggleButton infrastructureTypeToggle;
     @FXML private ComboBox<String> assistance;
@@ -108,6 +109,7 @@ public class ReliefRequestController {
 
     @FXML
     private void initialize() {
+        navigationController.setActivePage("request-help");
         assistance.getItems().setAll(List.of(AssistanceType.values()).stream()
                 .map(ReliefRequestController::formatAssistance).collect(Collectors.toList()));
         state.getItems().setAll("AL", "FL", "GA", "LA", "MS", "NC", "SC", "TX", "VA");
@@ -231,6 +233,8 @@ public class ReliefRequestController {
                 App.showResources();
                 break;
             case "my-requests":
+                App.showMyRequests();
+                break;
             case "account":
             case "login":
                 App.setRoot("login");
@@ -378,6 +382,7 @@ public class ReliefRequestController {
         if (!unitValue.isEmpty()) {
             streetAddress += ", " + unitValue;
         }
+        final String requestStreetAddress = streetAddress;
         String cityValue = city.getText().trim();
         String stateValue = state.getValue();
         String zipValue = zip.getText().trim();
@@ -401,7 +406,7 @@ public class ReliefRequestController {
             protected Location call() throws Exception {
                 Coordinates coordinates = MapTools.getInstance().getCoordinates(requestAddress);
                 return new Location(coordinates.getLatitude(), coordinates.getLongitude(),
-                        streetAddress, 0, cityValue, stateValue, zipValue);
+                        requestStreetAddress, 0, cityValue, stateValue, zipValue);
             }
         };
         locationTask.setOnSucceeded(event -> {

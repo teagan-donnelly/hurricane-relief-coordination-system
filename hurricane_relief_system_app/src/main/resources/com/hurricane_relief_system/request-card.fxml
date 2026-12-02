@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.hurricane_relief_system.RequestCardController"
+  fx:id="card"
+  spacing="25"
+  alignment="CENTER_LEFT"
+  styleClass="card,request-card">
+  <VBox
+    spacing="6"
+    minWidth="205"
+    prefWidth="205">
+    <Label
+      fx:id="requestId"
+      styleClass="request-id" />
+    <Label
+      fx:id="assistanceType" />
+    <Label
+      fx:id="submittedDate"
+      styleClass="muted" />
+  </VBox>
+  <Separator
+    orientation="VERTICAL"
+    prefHeight="50" />
+  <VBox
+    spacing="10"
+    HBox.hgrow="ALWAYS">
+    <Label
+      fx:id="statusBadge"
+      styleClass="badge" />
+    <Label
+      fx:id="summary"
+      wrapText="true" />
+  </VBox>
+  <Button
+    text="View Details   ›"
+    onAction="#openDetails"
+    styleClass="outline"
+    minWidth="135" />
+</HBox>
