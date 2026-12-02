@@ -57,7 +57,7 @@
             <HBox alignment="CENTER" spacing="40.0">
                <children>
                   <Button mnemonicParsing="false" onAction="#switchToPrimary" prefHeight="72.0" styleClass="nav-link" text="Home" />
-                  <Button mnemonicParsing="false" prefHeight="72.0" styleClass="nav-link" text="Request Help" />
+                  <Button mnemonicParsing="false" onAction="#switchToRequestHelp" prefHeight="72.0" styleClass="nav-link" text="Request Help" />
                   <Button mnemonicParsing="false" prefHeight="72.0" styleClass="nav-link" text="My Requests" />
                   <Button mnemonicParsing="false" onAction="#switchToResources" prefHeight="72.0" styleClass="nav-link" text="Resources" />
                </children>

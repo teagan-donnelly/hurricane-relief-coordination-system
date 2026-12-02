@@ -423,13 +423,10 @@ public class HomeController {
         App.setRoot("home");
     }
 
-    /**
-     * Switches to sign-in so the user can request help.
-     * @throws IOException if the sign-in screen cannot be loaded
-     */
+    /** Opens the help request form. */
     @FXML
     private void goRequestHelp() throws IOException {
-        App.setRoot("login");
+        App.setRoot("relief-request");
     }
 
     /**

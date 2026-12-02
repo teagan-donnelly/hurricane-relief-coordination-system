@@ -212,6 +212,8 @@ public class SignupController {
                 App.showResources();
                 break;
             case "request-help":
+                App.setRoot("relief-request");
+                break;
             case "my-requests":
             case "login":
                 App.setRoot("login");

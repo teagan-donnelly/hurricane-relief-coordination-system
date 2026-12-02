@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="com.controllers.ReliefRequestController" styleClass="resources-page,request-page" prefWidth="1180" prefHeight="900">
+ <stylesheets><URL value="@resources.css"/><URL value="@relief-request.css"/></stylesheets>
+ <top>
+  <HBox alignment="CENTER_LEFT" minHeight="72" prefHeight="72" styleClass="nav-bar">
+   <padding><Insets left="64" right="64"/></padding>
+   <children>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+     <children>
+      <ImageView fitWidth="48" fitHeight="34" preserveRatio="true"><image><Image url="@images/resources/logo-wave.png"/></image></ImageView>
+      <VBox alignment="CENTER_LEFT" spacing="1"><children><Label text="Hurricane Relief" styleClass="nav-brand-name"/><Label text="Coordination System" styleClass="brand-subtitle"/></children></VBox>
+     </children>
+    </HBox>
+    <Region HBox.hgrow="ALWAYS"/>
+    <HBox alignment="CENTER" spacing="40">
+     <children>
+      <Button text="Home" userData="home" onAction="#navigate" styleClass="nav-link"/>
+      <Button text="Request Help" userData="request-help" onAction="#navigate" styleClass="nav-link,nav-link-active"/>
+      <Button text="My Requests" userData="my-requests" onAction="#navigate" styleClass="nav-link"/>
+      <Button text="Resources" userData="resources" onAction="#navigate" styleClass="nav-link"/>
+     </children>
+    </HBox>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button text="Log In" userData="account" onAction="#navigate" styleClass="account-button" prefWidth="148" graphicTextGap="8">
+     <graphic><ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/resources/user.png"/></image></ImageView></graphic>
+    </Button>
+   </children>
+  </HBox>
+ </top>
+ <center>
+  <ScrollPane fx:id="pageScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="request-scroll">
+   <content><VBox fx:id="pageContent" minWidth="1000">
+    <children>
+ <VBox spacing="10" styleClass="hero">
+  <Label text="Home / Request Help" styleClass="muted"/>
+  <Label text="Create a Relief Request" styleClass="page-title"/>
+  <Label text="Provide details about your situation so we can connect you with the right support." wrapText="true"/>
+  <Label text="* Required field" styleClass="small"/>
+  <HBox alignment="CENTER_LEFT" spacing="10" styleClass="request-type-selector">
+   <Label text="Request type" styleClass="field-label"/>
+   <ToggleButton fx:id="personalTypeToggle" text="Personal" styleClass="request-type-toggle"/>
+   <ToggleButton fx:id="infrastructureTypeToggle" text="Infrastructure" styleClass="request-type-toggle"/>
+  </HBox>
+ </VBox>
+ <HBox spacing="26" styleClass="body">
+  <VBox fx:id="sideNavigation" spacing="10" prefWidth="185" minWidth="185"><Button fx:id="step1" text="Request Details" userData="details" onAction="#goToSection" maxWidth="Infinity" styleClass="step, selected-step"/><Button fx:id="step2" text="Location" userData="location" onAction="#goToSection" maxWidth="Infinity" styleClass="step"/><Button fx:id="step3" text="Household" userData="household" onAction="#goToSection" maxWidth="Infinity" styleClass="step"/><Button fx:id="step4" text="Additional Needs" userData="needs" onAction="#goToSection" maxWidth="Infinity" styleClass="step"/><Button fx:id="step5" text="Review &amp; Submit" userData="review" onAction="#goToSection" maxWidth="Infinity" styleClass="step"/></VBox>
+  <VBox spacing="20" HBox.hgrow="ALWAYS"><VBox fx:id="detailsSection" spacing="16" styleClass="card"><Label text="Request Details" styleClass="card-title"/><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Type of Assistance *" styleClass="field-label"/><ComboBox fx:id="assistance" maxWidth="Infinity" promptText="Select an option"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Description of Need *" styleClass="field-label"/><TextArea fx:id="description" maxWidth="Infinity" wrapText="true" prefRowCount="3" promptText="Briefly describe your situation and the assistance you need…"/></VBox><VBox spacing="4" styleClass="urgent-box"><CheckBox fx:id="urgent" text="This is an urgent request"/><Label text="Check this if anyone is injured, trapped, or without safe shelter, water, or medication." wrapText="true" styleClass="urgent-description"/></VBox></VBox><VBox fx:id="locationSection" spacing="16" styleClass="card"><Label text="Location Information" styleClass="card-title"/><HBox spacing="15"><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Street Address *" styleClass="field-label"/><TextField fx:id="street" maxWidth="Infinity" promptText="Street address"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Apartment / Unit" styleClass="field-label"/><TextField fx:id="unit" maxWidth="Infinity" promptText="Apt, suite, or unit"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="City *" styleClass="field-label"/><TextField fx:id="city" maxWidth="Infinity" promptText="City"/></VBox></HBox><HBox spacing="15"><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="State *" styleClass="field-label"/><ComboBox fx:id="state" maxWidth="Infinity" promptText="Select a state"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="ZIP Code *" styleClass="field-label"/><TextField fx:id="zip" maxWidth="Infinity" promptText="5-digit ZIP"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Access Instructions" styleClass="field-label"/><TextField fx:id="access" maxWidth="Infinity" promptText="Gate code or landmarks"/></VBox></HBox></VBox><VBox fx:id="householdSection" spacing="16" styleClass="card"><Label text="Household Information" styleClass="card-title"/><HBox spacing="15"><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Total People *" styleClass="field-label"/><ComboBox fx:id="totalPeople" maxWidth="Infinity" promptText="Select"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Adults (18–64) *" styleClass="field-label"/><ComboBox fx:id="adults" maxWidth="Infinity" promptText="Select"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Children (0–17) *" styleClass="field-label"/><ComboBox fx:id="children" maxWidth="Infinity" promptText="Select"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Seniors (65+) *" styleClass="field-label"/><ComboBox fx:id="seniors" maxWidth="Infinity" promptText="Select"/></VBox></HBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Household Members (names and ages) *" styleClass="field-label"/><TextArea fx:id="members" maxWidth="Infinity" wrapText="true" prefRowCount="3" promptText="Example: John Carter (38), Emily Carter (36), Sophie Carter (8)"/></VBox></VBox><VBox fx:id="needsSection" spacing="16" styleClass="card"><Label text="Additional Needs" styleClass="card-title"/><Label text="Select all that apply." styleClass="muted"/><GridPane hgap="16" vgap="10"><columnConstraints><ColumnConstraints percentWidth="33.333"/><ColumnConstraints percentWidth="33.333"/><ColumnConstraints percentWidth="33.333"/></columnConstraints><CheckBox fx:id="medical" text="Medical care or medication" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="0"/><CheckBox fx:id="mobility" text="Mobility or accessibility support" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0"/><CheckBox fx:id="transport" text="Transportation" wrapText="true" GridPane.columnIndex="2" GridPane.rowIndex="0"/><CheckBox fx:id="pets" text="Pet care or evacuation" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="1"/><CheckBox fx:id="food" text="Food and drinking water" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/><CheckBox fx:id="shelter" text="Temporary shelter" wrapText="true" GridPane.columnIndex="2" GridPane.rowIndex="1"/><CheckBox fx:id="power" text="Power or device charging" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="2"/><CheckBox fx:id="debris" text="Debris or tree removal" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/><CheckBox fx:id="other" text="Other" wrapText="true" GridPane.columnIndex="2" GridPane.rowIndex="2"/></GridPane><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Medical needs (specify)" styleClass="field-label"/><TextField fx:id="medicalDetails" maxWidth="Infinity" promptText="Describe any other needs"/></VBox><VBox spacing="7" HBox.hgrow="ALWAYS" prefWidth="220"><Label text="Details (optional)" styleClass="field-label"/><TextArea fx:id="extraDetails" maxWidth="Infinity" wrapText="true" prefRowCount="3" promptText="Example: Insulin that needs refrigeration, wheelchair user, two dogs"/></VBox><VBox spacing="7"><Label text="Attach a Photo (optional)" styleClass="field-label"/><VBox fx:id="uploadBox" alignment="CENTER" spacing="8" styleClass="upload-box"><Button text="↑  Choose a photo" onAction="#choosePhoto" styleClass="upload-button"/><Label text="Drag and drop a photo here, or use the button above." wrapText="true"/><Label text="JPG or PNG, up to 10 MB" styleClass="muted"/><Label fx:id="photoName" text="No photo selected" wrapText="true" styleClass="small"/><Button text="Remove photo" onAction="#removePhoto" styleClass="text-button"/></VBox></VBox></VBox>
+   <VBox fx:id="reviewSection" spacing="12">
+    <Label fx:id="feedback" managed="false" visible="false" wrapText="true" styleClass="feedback"/>
+    <HBox alignment="CENTER_RIGHT" spacing="12"><Button text="Cancel" onAction="#cancel" styleClass="outline"/><Button fx:id="submitButton" text="Submit Request" onAction="#submitRequest" styleClass="primary"/></HBox>
+   </VBox>
+  </VBox>
+ </HBox>
+ <HBox alignment="CENTER_LEFT" spacing="22" styleClass="footer">
+  <VBox spacing="5"><Label text="Hurricane Relief Coordination System"/><Label text="In a life-threatening emergency, always call 911."/></VBox>
+  <Region HBox.hgrow="ALWAYS"/><Hyperlink text="Accessibility" userData="accessibility" onAction="#navigate"/><Hyperlink text="Privacy" userData="privacy" onAction="#navigate"/><Hyperlink text="Contact Us" userData="contact" onAction="#navigate"/>
+ </HBox>
+ </children></VBox></content>
+</ScrollPane>
+ </center>
+</BorderPane>
