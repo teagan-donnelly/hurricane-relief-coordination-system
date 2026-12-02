@@ -21,14 +21,7 @@
      </children>
     </HBox>
     <Region HBox.hgrow="ALWAYS"/>
-    <HBox alignment="CENTER" spacing="40">
-     <children>
-      <Button text="Home" userData="home" onAction="#navigate" styleClass="nav-link"/>
-      <Button text="Request Help" userData="request-help" onAction="#navigate" styleClass="nav-link"/>
-      <Button text="My Requests" userData="my-requests" onAction="#navigate" styleClass="nav-link"/>
-      <Button text="Resources" userData="resources" onAction="#navigate" styleClass="nav-link"/>
-     </children>
-    </HBox>
+    
     <Region HBox.hgrow="ALWAYS"/>
     <Button text="Log In" userData="login" onAction="#navigate" styleClass="account-button" prefWidth="148" graphicTextGap="8">
      <graphic><ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/resources/user.png"/></image></ImageView></graphic>

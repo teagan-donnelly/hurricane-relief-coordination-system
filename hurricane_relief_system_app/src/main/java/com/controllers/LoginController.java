@@ -66,7 +66,7 @@ public class LoginController {
             return;
         }
 
-        App.setRoot("my_requests");
+        App.setRoot("home");
     }
 
     /**
@@ -98,6 +98,12 @@ public class LoginController {
     @FXML
     private void switchToResources() throws IOException {
         App.showResources();
+    }
+
+    /** Opens the help request form. */
+    @FXML
+    private void switchToRequestHelp() throws IOException {
+        App.setRoot("relief-request");
     }
 
     /**

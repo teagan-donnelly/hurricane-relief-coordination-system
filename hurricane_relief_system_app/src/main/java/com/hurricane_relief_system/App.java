@@ -111,7 +111,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.setTitle("Hurricane Relief Map");
         stage.show();
-        MapController controller = loader.getController();
+         MapController controller = loader.getController();
         controller.showRouteOnMap(userAddress, shelterAddress);
     }
 

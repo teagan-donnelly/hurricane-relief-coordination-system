@@ -26,7 +26,6 @@
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
 }
-.home-page .nav-link:focused { -fx-background-color: #edf2f6; }
 .home-page .account-button:focused { -fx-border-color: #2e5e8c; -fx-border-width: 2px; }
 
 .home-hero { -fx-background-color: #2a4160; }

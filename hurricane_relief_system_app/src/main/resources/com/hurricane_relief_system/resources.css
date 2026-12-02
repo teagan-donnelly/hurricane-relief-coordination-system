@@ -107,19 +107,27 @@
     -fx-background-radius: 0;
     -fx-border-color: transparent;
     -fx-border-width: 0 0 3 0;
+    -fx-min-height: 72px;
+    -fx-pref-height: 72px;
     -fx-padding: 3 0 0 0;
     -fx-font-family: "Public Sans Medium";
     -fx-font-size: 16px;
     -fx-text-fill: -hr-neutral-800;
     -fx-cursor: hand;
 }
-.resources-page .nav-link:hover,
-.resources-page .nav-link:focused {
+.resources-page .nav-link:hover {
     -fx-text-fill: -hr-blue-700;
 }
-.resources-page .nav-link-active {
+.resources-page .nav-link:focused {
+    -fx-background-color: transparent;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: none;
+}
+.resources-page .nav-link.nav-link-active {
     -fx-text-fill: -hr-blue-700;
     -fx-border-color: transparent transparent -hr-green-600 transparent;
+    -fx-border-width: 0 0 3 0;
 }
 .resources-page .account-button {
     -fx-background-color: transparent;

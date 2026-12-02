@@ -524,10 +524,10 @@ public class ResourcesController {
         App.setRoot("home");
     }
 
-    /** Submitting and tracking requests needs an account, so these go to sign-in for now. */
+    /** Opens the help request form. */
     @FXML
     private void goRequestHelp() throws IOException {
-        App.setRoot("login");
+        App.setRoot("relief-request");
     }
 
     @FXML
