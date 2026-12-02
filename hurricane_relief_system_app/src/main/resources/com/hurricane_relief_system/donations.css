@@ -1,0 +1,281 @@
+/*
+ * Donations & Equipment screen.
+ * Loaded after resources.css, so the -hr-* color tokens, fonts, type scale,
+ * .card, .guide-tab and .emergency-notice come from there.
+ */
+
+/* ---------- Layout ---------- */
+
+/* Header band and title match the shared screens (requests.css .hero / .page-title). */
+.donations-page .page-intro {
+    -fx-background-color: linear-gradient(to right, #e8f2f8, #cfdee7);
+    -fx-padding: 28 70 28 70;
+}
+
+.donations-page .breadcrumb {
+    -fx-font-size: 12px;
+    -fx-text-fill: -hr-neutral-500;
+}
+
+.donations-page .screen-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #19364d;
+}
+
+.donations-page .screen-subtitle {
+    -fx-font-size: 14px;
+}
+
+.donations-page .page-body {
+    -fx-background-color: -hr-neutral-50;
+    -fx-padding: 30 70 55 70;
+}
+
+.donations-page .tab-body {
+    -fx-padding: 20 0 0 0;
+}
+
+/* Default inner spacing for cards; more specific card types below override it. */
+.donations-page .card {
+    -fx-padding: 20 24;
+}
+
+.donations-page .emergency-notice {
+    -fx-padding: 14 18;
+}
+
+.donations-page .form-card,
+.donations-page .side-card {
+    -fx-padding: 24;
+}
+
+.donations-page .filter-bar {
+    -fx-padding: 14 18;
+}
+
+/* ---------- Stats ---------- */
+
+.donations-page .stat-card {
+    -fx-padding: 18 22;
+}
+
+.donations-page .stat-value {
+    -fx-font-weight: bold;
+    -fx-font-size: 30px;
+    -fx-text-fill: -hr-navy-900;
+}
+
+/* ---------- Section tabs (TabPane styled as pills) ---------- */
+
+.donations-page .section-tabs > .tab-header-area {
+    -fx-padding: 0;
+}
+
+.donations-page .section-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -hr-neutral-200 transparent;
+}
+
+.donations-page .section-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 10 18 10 18;
+    -fx-cursor: hand;
+}
+
+/* Same green underline as the active nav link. */
+.donations-page .section-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-border-color: transparent transparent #829849 transparent;
+}
+
+.donations-page .section-tabs .tab .tab-label {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-neutral-500;
+}
+
+.donations-page .section-tabs .tab:selected .tab-label {
+    -fx-text-fill: -hr-navy-900;
+}
+
+.donations-page .section-tabs .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.donations-page .section-tabs > .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ---------- Form controls ---------- */
+
+.donations-page .text-field,
+.donations-page .text-area,
+.donations-page .combo-box,
+.donations-page .date-picker,
+.donations-page .spinner {
+    -fx-font-family: "Public Sans";
+    -fx-font-size: 14px;
+}
+
+.donations-page .text-field,
+.donations-page .combo-box,
+.donations-page .date-picker > .text-field {
+    -fx-pref-height: 38px;
+}
+
+.donations-page .form-message {
+    -fx-background-radius: 6;
+    -fx-padding: 10 12;
+    -fx-font-size: 14px;
+}
+
+.donations-page .form-message.message-error {
+    -fx-background-color: -hr-red-50;
+    -fx-text-fill: -hr-red-600;
+}
+
+.donations-page .form-message.message-success {
+    -fx-background-color: #e6f4ec;
+    -fx-text-fill: #1f6b40;
+}
+
+.donations-page .input-error,
+.donations-page .input-error > .text-field {
+    -fx-border-color: -hr-red-600;
+    -fx-border-radius: 3;
+}
+
+/* ---------- Buttons ---------- */
+
+.donations-page .primary-button,
+.donations-page .outline-button {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 15px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.donations-page .primary-button {
+    -fx-background-color: -hr-navy-900;
+    -fx-text-fill: -hr-neutral-0;
+    -fx-padding: 11 22;
+}
+
+.donations-page .primary-button:hover {
+    -fx-background-color: -hr-blue-700;
+}
+
+.donations-page .outline-button {
+    -fx-background-color: -hr-neutral-0;
+    -fx-border-color: -hr-neutral-200;
+    -fx-text-fill: -hr-navy-900;
+    -fx-padding: 8 16;
+}
+
+.donations-page .outline-button:hover {
+    -fx-border-color: -hr-blue-700;
+    -fx-text-fill: -hr-blue-700;
+}
+
+.donations-page .outline-button:disabled,
+.donations-page .primary-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* ---------- Tables ---------- */
+
+.donations-page .table-view {
+    -fx-background-color: -hr-neutral-0;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-family: "Public Sans";
+    -fx-font-size: 14px;
+}
+
+.donations-page .table-view .column-header,
+.donations-page .table-view .column-header-background,
+.donations-page .table-view .filler {
+    -fx-background-color: -hr-neutral-50;
+}
+
+.donations-page .table-view .column-header .label {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-text-fill: -hr-navy-900;
+    -fx-alignment: center-left;
+    -fx-padding: 6 8;
+}
+
+.donations-page .table-row-cell {
+    -fx-cell-size: 40px;
+}
+
+.donations-page .table-row-cell:selected {
+    -fx-background-color: -hr-blue-50;
+}
+
+.donations-page .table-row-cell:selected .table-cell {
+    -fx-text-fill: -hr-navy-900;
+}
+
+/* ---------- Pills and chips ---------- */
+
+.donations-page .stock-pill {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 12px;
+    -fx-background-radius: 999;
+    -fx-padding: 3 10;
+}
+
+.donations-page .stock-ok {
+    -fx-background-color: #e6f4ec;
+    -fx-text-fill: #1f6b40;
+}
+
+.donations-page .stock-low {
+    -fx-background-color: #fdf3e1;
+    -fx-text-fill: #8a5300;
+}
+
+.donations-page .stock-out {
+    -fx-background-color: -hr-red-50;
+    -fx-text-fill: -hr-red-600;
+}
+
+.donations-page .stock-neutral {
+    -fx-background-color: -hr-blue-50;
+    -fx-text-fill: -hr-navy-900;
+}
+
+.donations-page .feature-chip {
+    -fx-font-size: 13px;
+    -fx-background-color: -hr-blue-50;
+    -fx-background-radius: 999;
+    -fx-padding: 4 10;
+    -fx-text-fill: -hr-navy-900;
+}
+
+.donations-page .needed-row {
+    -fx-padding: 6 0;
+    -fx-border-color: transparent transparent -hr-neutral-200 transparent;
+}
+
+.donations-page .needed-name {
+    -fx-font-family: "Public Sans Medium";
+    -fx-font-size: 14px;
+}
+
+/* ---------- Drop-off cards ---------- */
+
+.donations-page .site-card {
+    -fx-padding: 22 24;
+}
+
+.donations-page .site-card.site-paused {
+    -fx-opacity: 0.75;
+}

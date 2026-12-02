@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Shelter Search / Selection screen.
+  Lets a requester filter open shelters by pets, medical staff, available
+  beds and driving distance, then assign one to their relief request.
+  Result cards are built at runtime by ShelterSearchController; the card
+  inside resultsList is a design-time sample so the layout previews in
+  Scene Builder.
+-->
+<BorderPane fx:id="root" prefHeight="900.0" prefWidth="1440.0" styleClass="resources-page,shelter-search-page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterSearchController">
+   <stylesheets>
+      <URL value="@resources.css" />
+      <URL value="@shelter-search.css" />
+   </stylesheets>
+   <top>
+      <fx:include fx:id="navigation" source="navigation.fxml" />
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <VBox minWidth="1000.0">
+               <children>
+                  <!-- Page header -->
+                  <VBox spacing="10.0" styleClass="search-header">
+                     <children>
+                        <Label fx:id="breadcrumb" styleClass="breadcrumb" text="Home / Shelters" />
+                        <Label styleClass="screen-title" text="Find a Shelter" />
+                        <Label styleClass="screen-subtitle" text="Filter open shelters by what your household needs, then choose one for your request." wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="20.0" styleClass="search-body">
+                     <children>
+                        <Hyperlink fx:id="backLink" onAction="#goBack" styleClass="back-link" text="‹  Back to Request Details" />
+                        <HBox spacing="24.0">
+                           <children>
+                              <!-- Filter panel -->
+                              <VBox maxWidth="320.0" minWidth="290.0" prefWidth="310.0" spacing="16.0" styleClass="card,filter-panel">
+                                 <children>
+                                    <Label styleClass="h3" text="Filters" />
+                                    <Label fx:id="prefillNote" managed="false" styleClass="prefill-note" text="Filters pre-filled from your request." visible="false" wrapText="true" maxWidth="Infinity" />
+                                    <Separator />
+
+                                    <Label styleClass="label-text" text="Shelter needs" />
+                                    <VBox spacing="4.0">
+                                       <children>
+                                          <CheckBox fx:id="petFilter" mnemonicParsing="false" styleClass="filter-check" text="Pet friendly" />
+                                          <Label fx:id="petHint" styleClass="muted,body-small,filter-hint" text="Shelter accepts pets and has open pet space." wrapText="true" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="4.0">
+                                       <children>
+                                          <CheckBox fx:id="medicalFilter" mnemonicParsing="false" styleClass="filter-check" text="Medical staff on site" />
+                                          <Label styleClass="muted,body-small,filter-hint" text="Nurses or medical volunteers are available." wrapText="true" />
+                                       </children>
+                                    </VBox>
+                                    <Separator />
+
+                                    <Label styleClass="label-text" text="Minimum open beds" />
+                                    <Spinner fx:id="minBedsSpinner" editable="true" initialValue="1" max="500" maxWidth="Infinity" min="0" />
+                                    <Separator />
+
+                                    <HBox alignment="CENTER_LEFT">
+                                       <children>
+                                          <Label styleClass="label-text" text="Driving distance" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label fx:id="distanceValue" styleClass="distance-value" text="Any distance" />
+                                       </children>
+                                    </HBox>
+                                    <Slider fx:id="distanceSlider" blockIncrement="5.0" majorTickUnit="25.0" max="100.0" min="5.0" minorTickCount="4" showTickLabels="false" showTickMarks="true" value="100.0" />
+                                    <Label styleClass="muted,body-small" text="Slide to the far right to include every distance." wrapText="true" />
+                                    <Separator />
+
+                                    <Label styleClass="label-text" text="Sort by" />
+                                    <ComboBox fx:id="sortBox" maxWidth="Infinity" promptText="Nearest first" />
+
+                                    <Button mnemonicParsing="false" maxWidth="Infinity" onAction="#resetFilters" styleClass="outline-button" text="Reset filters" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Results -->
+                              <VBox spacing="16.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <!-- Current selection -->
+                                    <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="card,selection-bar">
+                                       <children>
+                                          <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="muted,label-text" text="Selected shelter" />
+                                                <Label fx:id="selectedName" styleClass="h3" text="No shelter selected" wrapText="true" />
+                                                <Label fx:id="selectedDetails" styleClass="muted,body-small" text="Choose a shelter from the results below." wrapText="true" />
+                                             </children>
+                                          </VBox>
+                                          <Button fx:id="confirmButton" disable="true" minWidth="200.0" mnemonicParsing="false" onAction="#confirmSelection" styleClass="primary-button" text="Confirm Shelter" />
+                                       </children>
+                                    </HBox>
+
+                                    <HBox alignment="BOTTOM_LEFT" spacing="12.0">
+                                       <children>
+                                          <VBox spacing="8.0">
+                                             <children>
+                                                <Label fx:id="resultCount" styleClass="section-heading" text="3 shelters match" />
+                                                <Region maxWidth="34.0" minHeight="3.0" minWidth="34.0" prefHeight="3.0" prefWidth="34.0" styleClass="heading-bar" />
+                                             </children>
+                                          </VBox>
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label fx:id="originLabel" styleClass="muted,body-small" text="Distances from: 123 King St, Charleston, SC" wrapText="true" />
+                                       </children>
+                                    </HBox>
+                                    <Label fx:id="distanceSource" styleClass="muted,body-small" text="Distances are straight-line estimates." wrapText="true" />
+
+                                    <VBox fx:id="resultsList" spacing="14.0">
+                                       <children>
+                                          <!-- Design-time sample card (replaced at runtime) -->
+                                          <VBox spacing="12.0" styleClass="shelter-result">
+                                             <children>
+                                                <HBox alignment="TOP_LEFT" spacing="12.0">
+                                                   <children>
+                                                      <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                         <children>
+                                                            <Label styleClass="result-name" text="Memminger Elementary Shelter" />
+                                                            <Label styleClass="muted,body-small" text="20 Beaufain St, Charleston, SC 29401" />
+                                                         </children>
+                                                      </VBox>
+                                                      <Label styleClass="status-pill,status-open" text="Open" />
+                                                   </children>
+                                                </HBox>
+                                                <FlowPane hgap="8.0" vgap="8.0">
+                                                   <children>
+                                                      <Label styleClass="feature-chip,feature-yes" text="✓ Pets welcome · 6 spots" />
+                                                      <Label styleClass="feature-chip,feature-yes" text="✓ Medical staff" />
+                                                      <Label styleClass="feature-chip,feature-yes" text="✓ Power" />
+                                                      <Label styleClass="feature-chip" text="Wheelchair accessible" />
+                                                   </children>
+                                                </FlowPane>
+                                                <HBox alignment="CENTER_LEFT" spacing="16.0">
+                                                   <children>
+                                                      <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                         <children>
+                                                            <Label styleClass="body-small" text="85 of 200 beds open" />
+                                                            <ProgressBar maxWidth="Infinity" progress="0.58" styleClass="capacity-bar" />
+                                                         </children>
+                                                      </VBox>
+                                                      <Label styleClass="distance-label" text="2.4 mi drive" />
+                                                      <Button mnemonicParsing="false" styleClass="select-button" text="Select" />
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </VBox>
+
+                                    <VBox fx:id="emptyState" alignment="CENTER" managed="false" spacing="8.0" styleClass="card,empty-state" visible="false">
+                                       <children>
+                                          <Label styleClass="h3" text="No shelters match these filters" />
+                                          <Label styleClass="muted" text="Try lowering the bed count, widening the distance, or removing a filter." wrapText="true" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <fx:include fx:id="footer" source="footer.fxml" />
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

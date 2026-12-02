@@ -6,6 +6,7 @@ import com.controllers.RequestDetailsController;
 import com.controllers.RequestScreens;
 import com.controllers.RequestViewData;
 import com.controllers.ResourcesController;
+import com.controllers.ShelterSearchController;
 import com.location.Address;
 import com.model.HurricaneReliefApplication;
 import com.model.HelpRequest;
@@ -136,6 +137,25 @@ public class App extends Application {
         } catch (IOException exception) {
             Alert alert = new Alert(Alert.AlertType.ERROR,
                     "Could not load request details.\n" + exception.getMessage());
+            alert.setHeaderText("Navigation error");
+            alert.showAndWait();
+        }
+    }
+
+    /**
+     * Shows the Shelter Search / Selection screen.
+     * @param helpRequest request to pick a shelter for, or null to just browse shelters
+     */
+    public static void showShelterSearch(HelpRequest helpRequest) {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("shelter-search.fxml"));
+            Parent shelterScreen = loader.load();
+            ShelterSearchController controller = loader.getController();
+            controller.configure(helpRequest);
+            scene.setRoot(shelterScreen);
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR,
+                    "Could not load shelter search.\n" + exception.getMessage());
             alert.setHeaderText("Navigation error");
             alert.showAndWait();
         }

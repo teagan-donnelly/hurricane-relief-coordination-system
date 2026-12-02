@@ -1,0 +1,279 @@
+/*
+ * Shelter Search / Selection screen.
+ * Loaded after resources.css, so the -hr-* color tokens, fonts, type scale
+ * (.h1/.h2/.h3/.body/.muted) and .card come from there.
+ */
+
+/* ---------- Layout ---------- */
+
+/* Header band, title and section accent match the shared screens (requests.css .hero / .page-title / .accent). */
+.shelter-search-page .search-header {
+    -fx-background-color: linear-gradient(to right, #e8f2f8, #cfdee7);
+    -fx-padding: 28 70 28 70;
+}
+
+.shelter-search-page .breadcrumb {
+    -fx-font-size: 12px;
+    -fx-text-fill: -hr-neutral-500;
+}
+
+.shelter-search-page .screen-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #19364d;
+}
+
+.shelter-search-page .screen-subtitle {
+    -fx-font-size: 14px;
+}
+
+.shelter-search-page .section-heading {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #19364d;
+}
+
+.shelter-search-page .heading-bar {
+    -fx-background-color: #829849;
+}
+
+.shelter-search-page .search-body {
+    -fx-background-color: -hr-neutral-50;
+    -fx-padding: 30 70 55 70;
+}
+
+.shelter-search-page .back-link {
+    -fx-font-family: "Public Sans Medium";
+    -fx-font-size: 15px;
+    -fx-text-fill: -hr-blue-700;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+/* ---------- Filter panel ---------- */
+
+.shelter-search-page .filter-panel {
+    -fx-padding: 24;
+}
+
+.shelter-search-page .filter-check {
+    -fx-font-family: "Public Sans Medium";
+    -fx-font-size: 15px;
+    -fx-text-fill: -hr-neutral-800;
+}
+
+.shelter-search-page .filter-check .box {
+    -fx-background-color: -hr-neutral-0;
+    -fx-border-color: -hr-neutral-500;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.shelter-search-page .filter-check:selected .box {
+    -fx-background-color: -hr-blue-700;
+    -fx-border-color: -hr-blue-700;
+}
+
+.shelter-search-page .filter-check:selected .mark {
+    -fx-background-color: -hr-neutral-0;
+}
+
+.shelter-search-page .filter-hint {
+    -fx-padding: 0 0 0 26;
+}
+
+.shelter-search-page .prefill-note {
+    -fx-background-color: -hr-blue-50;
+    -fx-background-radius: 6;
+    -fx-padding: 8 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: -hr-navy-900;
+}
+
+.shelter-search-page .distance-value {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 14px;
+    -fx-text-fill: -hr-blue-700;
+}
+
+.shelter-search-page .slider .thumb {
+    -fx-background-color: -hr-blue-700;
+}
+
+.shelter-search-page .slider .track {
+    -fx-background-color: -hr-neutral-200;
+}
+
+.shelter-search-page .slider .axis {
+    -fx-tick-label-fill: -hr-neutral-500;
+}
+
+/* ---------- Buttons ---------- */
+
+.shelter-search-page .primary-button,
+.shelter-search-page .outline-button,
+.shelter-search-page .select-button {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 15px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.shelter-search-page .primary-button {
+    -fx-background-color: -hr-navy-900;
+    -fx-text-fill: -hr-neutral-0;
+    -fx-padding: 12 22;
+}
+
+.shelter-search-page .primary-button:hover {
+    -fx-background-color: -hr-blue-700;
+}
+
+.shelter-search-page .primary-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.shelter-search-page .outline-button {
+    -fx-background-color: -hr-neutral-0;
+    -fx-border-color: -hr-neutral-200;
+    -fx-text-fill: -hr-navy-900;
+    -fx-padding: 10 18;
+}
+
+.shelter-search-page .outline-button:hover {
+    -fx-border-color: -hr-blue-700;
+    -fx-text-fill: -hr-blue-700;
+}
+
+.shelter-search-page .select-button {
+    -fx-background-color: -hr-neutral-0;
+    -fx-border-color: -hr-blue-700;
+    -fx-text-fill: -hr-blue-700;
+    -fx-padding: 8 18;
+    -fx-min-width: 110px;
+}
+
+.shelter-search-page .select-button:hover {
+    -fx-background-color: -hr-blue-50;
+}
+
+.shelter-search-page .select-button.selected {
+    -fx-background-color: -hr-blue-700;
+    -fx-text-fill: -hr-neutral-0;
+}
+
+/* ---------- Selection bar ---------- */
+
+.shelter-search-page .selection-bar {
+    -fx-padding: 18 24;
+    -fx-border-color: -hr-blue-700;
+    -fx-border-width: 0 0 0 4;
+}
+
+/* ---------- Result cards ---------- */
+
+.shelter-search-page .shelter-result {
+    -fx-background-color: -hr-neutral-0;
+    -fx-background-radius: 8;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 20 24;
+    -fx-cursor: hand;
+}
+
+.shelter-search-page .shelter-result:hover {
+    -fx-border-color: -hr-blue-700;
+}
+
+.shelter-search-page .shelter-result.selected {
+    -fx-border-color: -hr-blue-700;
+    -fx-border-width: 2;
+    -fx-background-color: #f7fafd;
+}
+
+.shelter-search-page .result-name {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 19px;
+    -fx-text-fill: -hr-navy-900;
+}
+
+.shelter-search-page .status-pill {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 13px;
+    -fx-background-radius: 999;
+    -fx-padding: 4 12;
+}
+
+.shelter-search-page .status-open {
+    -fx-background-color: #e6f4ec;
+    -fx-text-fill: #1f6b40;
+}
+
+.shelter-search-page .status-limited {
+    -fx-background-color: #fdf3e1;
+    -fx-text-fill: #8a5300;
+}
+
+.shelter-search-page .status-full {
+    -fx-background-color: -hr-red-50;
+    -fx-text-fill: -hr-red-600;
+}
+
+.shelter-search-page .feature-chip {
+    -fx-font-size: 13px;
+    -fx-background-color: -hr-neutral-50;
+    -fx-border-color: -hr-neutral-200;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 4 10;
+    -fx-text-fill: -hr-neutral-800;
+}
+
+.shelter-search-page .feature-chip.feature-yes {
+    -fx-background-color: -hr-blue-50;
+    -fx-border-color: transparent;
+    -fx-text-fill: -hr-navy-900;
+}
+
+.shelter-search-page .feature-chip.feature-no {
+    -fx-text-fill: -hr-neutral-500;
+}
+
+.shelter-search-page .capacity-bar {
+    -fx-pref-height: 10px;
+}
+
+.shelter-search-page .capacity-bar > .track {
+    -fx-background-color: -hr-neutral-200;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+}
+
+.shelter-search-page .capacity-bar > .bar {
+    -fx-background-color: -hr-blue-700;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-padding: 4;
+}
+
+.shelter-search-page .capacity-bar.capacity-tight > .bar {
+    -fx-background-color: #c27a00;
+}
+
+.shelter-search-page .capacity-bar.capacity-full > .bar {
+    -fx-background-color: -hr-red-600;
+}
+
+.shelter-search-page .distance-label {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 15px;
+    -fx-text-fill: -hr-navy-900;
+    -fx-min-width: 130px;
+    -fx-alignment: center-right;
+}
+
+.shelter-search-page .empty-state {
+    -fx-padding: 40;
+}
