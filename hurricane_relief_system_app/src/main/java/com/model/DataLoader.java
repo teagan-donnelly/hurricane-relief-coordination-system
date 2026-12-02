@@ -245,7 +245,9 @@ public class DataLoader extends AppConstants {
                 UserData data = getUserData(requesterJSON);
 
                 int householdSize = ((Number) requesterJSON.get(USER_HOUSEHOLDSIZE)).intValue();
-                AssistanceType assistanceType = AssistanceType.valueOf(((String) requesterJSON.get(USER_ASSISTANCE_TYPE)).toUpperCase());
+                String assistanceValue = (String) requesterJSON.get(USER_ASSISTANCE_TYPE);
+                AssistanceType assistanceType = assistanceValue == null || assistanceValue.isEmpty()
+                        ? null : AssistanceType.valueOf(assistanceValue.toUpperCase());
 
                 ArrayList<String> pastRequests = getJSONList(requesterJSON, USER_PAST_REQUESTS);
 

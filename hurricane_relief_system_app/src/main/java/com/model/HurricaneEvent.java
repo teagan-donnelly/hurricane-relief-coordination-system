@@ -110,6 +110,10 @@ public class HurricaneEvent {
                     System.out.println("An EMAIL message was sent to: "+ user.getUserName());
                     break;
 
+                case EMAIL_AND_SMS:
+                    System.out.println("An EMAIL and SMS message was sent to: "+ user.getUserName());
+                    break;
+
                 case APP_PUSH:
                     System.out.println("An APP PUSH message was sent to: "+ user.getUserName());
                     break;

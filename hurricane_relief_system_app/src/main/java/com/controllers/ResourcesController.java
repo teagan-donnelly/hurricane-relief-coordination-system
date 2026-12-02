@@ -30,6 +30,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.web.WebView;
+import javafx.concurrent.Worker;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -82,6 +84,8 @@ public class ResourcesController {
     @FXML private Label shelterSubtitle;
     @FXML private Label shelterMeta;
     @FXML private Label shelterEmpty;
+    @FXML private StackPane shelterMapContainer;
+    @FXML private WebView shelterMap;
 
     @FXML private ToggleGroup guideTabs;
     @FXML private ImageView guideIcon0, guideIcon1, guideIcon2;
@@ -92,10 +96,15 @@ public class ResourcesController {
     @FXML private HBox footer;
 
     private Guide[] visibleGuides = GUIDES[0];
+    private List<Shelter> sheltersForMap = new ArrayList<>();
+    private boolean shelterMapLoaded;
+    private boolean shelterMapInitializationComplete;
+    private Runnable shelterMapReadyCallback;
 
     @FXML
     private void initialize() {
         loadShelters();
+        initializeShelterMap();
 
         // Keep one guide tab selected at all times; clicking the active tab does nothing.
         guideTabs.selectedToggleProperty().addListener((obs, oldTab, newTab) -> {
@@ -207,10 +216,14 @@ public class ResourcesController {
             shelters = new ArrayList<>();
         }
         shelters.removeIf(s -> s.getStatus() == ShelterStatus.CLOSED || s.getLocation() == null);
+        sheltersForMap = shelters;
 
         boolean hasData = !shelters.isEmpty();
         shelterGrid.setVisible(hasData);
         shelterGrid.setManaged(hasData);
+        boolean hasMappedShelters = shelters.stream().anyMatch(ResourcesController::hasCoordinates);
+        shelterMapContainer.setVisible(hasMappedShelters);
+        shelterMapContainer.setManaged(hasMappedShelters);
         shelterEmpty.setVisible(!hasData);
         shelterEmpty.setManaged(!hasData);
         shelterMeta.setVisible(hasData);
@@ -230,6 +243,99 @@ public class ResourcesController {
 
         shelterSubtitle.setText("Shelters near " + mostCommonArea(shelters) + ", with live space updates.");
         shelterMeta.setText("Updated " + LocalTime.now().format(DateTimeFormatter.ofPattern("h:mm a")));
+    }
+
+    /** Loads the shared Leaflet map and adds a pin for every shelter with coordinates. */
+    private void initializeShelterMap() {
+        if (sheltersForMap.stream().noneMatch(ResourcesController::hasCoordinates)) {
+            completeShelterMapInitialization();
+            return;
+        }
+
+        shelterMap.getEngine().getLoadWorker().stateProperty().addListener((obs, oldState, state) -> {
+            if (state == Worker.State.SUCCEEDED) {
+                shelterMapLoaded = true;
+                try {
+                    updateShelterMap();
+                } catch (RuntimeException e) {
+                    hideShelterMap();
+                }
+                completeShelterMapInitialization();
+            } else if (state == Worker.State.FAILED || state == Worker.State.CANCELLED) {
+                hideShelterMap();
+                completeShelterMapInitialization();
+            }
+        });
+        shelterMap.getEngine().load(App.class
+                .getResource("/com/hurricane_relief_system/map.html").toExternalForm());
+    }
+
+    /** Registers the navigation continuation used to reveal Resources after map setup. */
+    public void whenShelterMapReady(Runnable callback) {
+        shelterMapReadyCallback = callback;
+        if (shelterMapInitializationComplete && shelterMapReadyCallback != null) {
+            shelterMapReadyCallback.run();
+            shelterMapReadyCallback = null;
+        }
+    }
+
+    private void completeShelterMapInitialization() {
+        shelterMapInitializationComplete = true;
+        if (shelterMapReadyCallback != null) {
+            shelterMapReadyCallback.run();
+            shelterMapReadyCallback = null;
+        }
+    }
+
+    private void hideShelterMap() {
+        shelterMapContainer.setVisible(false);
+        shelterMapContainer.setManaged(false);
+    }
+
+    private void updateShelterMap() {
+        if (!shelterMapLoaded) {
+            return;
+        }
+
+        StringBuilder locations = new StringBuilder("window.showLocations([");
+        boolean first = true;
+        for (Shelter shelter : sheltersForMap) {
+            if (!hasCoordinates(shelter)) {
+                continue;
+            }
+            Location location = shelter.getLocation();
+            if (!first) {
+                locations.append(',');
+            }
+            first = false;
+            locations.append("{latitude:").append(location.getLatitude())
+                    .append(",longitude:").append(location.getLongitude())
+                    .append(",name:").append(toJavaScriptString(shelter.getName()))
+                    .append(",address:").append(toJavaScriptString(formatAddress(location)))
+                    .append('}');
+        }
+        locations.append("]); ");
+        shelterMap.getEngine().executeScript(locations.toString());
+    }
+
+    private static boolean hasCoordinates(Shelter shelter) {
+        Location location = shelter.getLocation();
+        return location != null
+                && Double.isFinite(location.getLatitude())
+                && Double.isFinite(location.getLongitude())
+                && location.getLatitude() >= -90 && location.getLatitude() <= 90
+                && location.getLongitude() >= -180 && location.getLongitude() <= 180
+                && (location.getLatitude() != 0 || location.getLongitude() != 0);
+    }
+
+    private static String toJavaScriptString(String value) {
+        if (value == null) {
+            return "''";
+        }
+        return "'" + value.replace("\\", "\\\\")
+                .replace("'", "\\'")
+                .replace("\r", "\\r")
+                .replace("\n", "\\n") + "'";
     }
 
     private static int bedsOpen(Shelter shelter) {
