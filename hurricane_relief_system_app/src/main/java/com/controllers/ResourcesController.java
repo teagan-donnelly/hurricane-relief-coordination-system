@@ -516,15 +516,7 @@ public class ResourcesController {
 
     @FXML
     private void goMyRequests() throws IOException {
-<<<<<<< HEAD
-        if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
-            App.setRoot("login");
-        } else {
-            App.setRoot("my_requests");
-        }
-=======
         App.showMyRequests();
->>>>>>> Aden-workspace
     }
 
     @FXML
