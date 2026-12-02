@@ -24,10 +24,12 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.TextField;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.web.WebView;
@@ -353,26 +355,74 @@ public class ResourcesController {
     }
 
     private void promptForStartingAddress(Shelter shelter) {
-        TextInputDialog dialog = new TextInputDialog();
+        Dialog<Address> dialog = new Dialog<>();
         dialog.setTitle("Get directions");
         dialog.setHeaderText("Directions to " + shelter.getName());
-        dialog.setContentText("Starting address (street, city, state ZIP):");
+        ButtonType getDirectionsButton = new ButtonType(
+                "Get directions",
+                javafx.scene.control.ButtonBar.ButtonData.OK_DONE
+        );
+        dialog.getDialogPane().getButtonTypes().addAll(
+                getDirectionsButton,
+                ButtonType.CANCEL
+        );
+
+        TextField streetField = new TextField();
+        streetField.setPromptText("Street address");
+        TextField cityField = new TextField();
+        cityField.setPromptText("City");
+        TextField stateField = new TextField();
+        stateField.setPromptText("State");
+        TextField zipField = new TextField();
+        zipField.setPromptText("ZIP code");
+
+        GridPane addressForm = new GridPane();
+        addressForm.setHgap(12);
+        addressForm.setVgap(10);
+        addressForm.setPadding(new Insets(8, 0, 4, 0));
+        addressForm.addRow(0, new Label("Street"), streetField);
+        addressForm.addRow(1, new Label("City"), cityField);
+        addressForm.addRow(2, new Label("State"), stateField);
+        addressForm.addRow(3, new Label("ZIP code"), zipField);
+
+        Label validationMessage = new Label();
+        validationMessage.setStyle("-fx-text-fill: #b42318;");
+        validationMessage.setVisible(false);
+        validationMessage.setManaged(false);
+        addressForm.add(validationMessage, 0, 4, 2, 1);
+        dialog.getDialogPane().setContent(addressForm);
+
+        Button directionsButton = (Button) dialog.getDialogPane()
+                .lookupButton(getDirectionsButton);
+        directionsButton.addEventFilter(ActionEvent.ACTION, event -> {
+            if (streetField.getText().trim().isEmpty()
+                    || cityField.getText().trim().isEmpty()
+                    || stateField.getText().trim().isEmpty()
+                    || zipField.getText().trim().isEmpty()) {
+                validationMessage.setText("Complete all four address fields.");
+                validationMessage.setVisible(true);
+                validationMessage.setManaged(true);
+                event.consume();
+            }
+        });
+        dialog.setResultConverter(button -> {
+            if (button != getDirectionsButton) {
+                return null;
+            }
+            return new Address(
+                    streetField.getText().trim(),
+                    cityField.getText().trim(),
+                    stateField.getText().trim(),
+                    zipField.getText().trim()
+            );
+        });
+
         if (scroll.getScene() != null && scroll.getScene().getWindow() != null) {
             dialog.initOwner(scroll.getScene().getWindow());
         }
 
-        Optional<String> result = dialog.showAndWait();
+        Optional<Address> result = dialog.showAndWait();
         if (!result.isPresent()) {
-            return;
-        }
-
-        Address startingAddress;
-        try {
-            startingAddress = parseAddress(result.get());
-        } catch (IllegalArgumentException exception) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, exception.getMessage());
-            alert.setHeaderText("Enter a complete starting address");
-            alert.showAndWait();
             return;
         }
 
@@ -387,32 +437,7 @@ public class ResourcesController {
                 location.getState(),
                 location.getZipcode()
         );
-        App.showShelterDirections(startingAddress, destination);
-    }
-
-    private static Address parseAddress(String addressText) {
-        String[] parts = addressText.trim().split(",", 3);
-        if (parts.length != 3 || parts[0].trim().isEmpty()
-                || parts[1].trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Use the format street, city, state ZIP."
-            );
-        }
-
-        String[] stateAndZip = parts[2].trim().split("\\s+", 2);
-        if (stateAndZip.length != 2 || stateAndZip[0].isEmpty()
-                || stateAndZip[1].isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Include both the state and ZIP code."
-            );
-        }
-
-        return new Address(
-                parts[0].trim(),
-                parts[1].trim(),
-                stateAndZip[0],
-                stateAndZip[1]
-        );
+        App.showShelterDirections(result.get(), destination);
     }
 
     /** Builds a shelter card with the same structure and style classes as the samples in resources.fxml. */
