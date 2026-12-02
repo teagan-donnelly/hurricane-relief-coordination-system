@@ -1,22 +1,35 @@
 package com.hurricane_relief_system;
 
-import java.io.IOException;
 import com.controllers.MapController;
+import com.controllers.ResourcesController;
 import com.location.Address;
 import javafx.application.Application;
 import javafx.application.HostServices;
+import javafx.application.Platform;
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.Screen;
+import javafx.util.Duration;
 
-/** Launches the homepage and handles navigation between the existing screens. */
+import java.io.IOException;
+
+/**
+ * JavaFX App
+ */
 public class App extends Application {
 
     private static Scene scene;
     private static HostServices hostServices;
+    private PauseTransition splashDelay;
 
-    /** Starts the app, or the existing map demo when --map-demo is supplied. */
+    /**
+     * Starts the JavaFX app and shows the primary screen.
+     * @param stage Main window of the app
+     * @throws IOException if the fxml file cannot be loaded
+     */
     @Override
     public void start(Stage stage) throws IOException {
         hostServices = getHostServices();
@@ -24,17 +37,56 @@ public class App extends Application {
             showMapDemo(stage);
             return;
         }
-        scene = new Scene(loadFXML("home"), 1440, 1000);
+
+        var bounds = Screen.getPrimary().getVisualBounds();
+        // Leave room for window decorations and keep larger screens useful for
+        // the login layout, while capping the window to the usable desktop.
+        double windowWidth = Math.min(1440, Math.max(320, bounds.getWidth() - 32));
+        double windowHeight = Math.min(900, Math.max(240, bounds.getHeight() - 72));
+        scene = new Scene(loadFXML("splash"), windowWidth, windowHeight);
         stage.setScene(scene);
-        stage.setTitle("Hurricane Relief Coordination System");
-        stage.setMinWidth(360);
-        stage.setMinHeight(600);
+        stage.setMaxWidth(bounds.getWidth());
+        stage.setMaxHeight(bounds.getHeight());
+        stage.setX(bounds.getMinX() + Math.max(0, (bounds.getWidth() - windowWidth) / 2));
+        stage.setY(bounds.getMinY() + Math.max(0, (bounds.getHeight() - windowHeight) / 2));
         stage.show();
+
+        splashDelay = new PauseTransition(Duration.seconds(5));
+        splashDelay.setOnFinished(event -> {
+            try {
+                setRoot("login");
+            } catch (IOException e){
+                e.printStackTrace();
+            }
+        });
+
+        // Start the timer after JavaFX has had a pulse to render the splash.
+        Platform.runLater(() -> splashDelay.play());
     }
 
-    /** Changes the screen being displayed. */
+    /**
+     * Changes the screen that is currently being shown.
+     * @param fxml Name of the fxml file to show
+     * @throws IOException if the fxml file cannot be loaded
+     */
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
+    }
+
+    /** Shows the splash while the Resources screen and its shelter map initialize. */
+    public static void showResources() throws IOException {
+        setRoot("splash");
+        Parent loadingScreen = scene.getRoot();
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("resources.fxml"));
+        Parent resourcesScreen = loader.load();
+        ResourcesController controller = loader.getController();
+        controller.whenShelterMapReady(() -> Platform.runLater(() -> {
+            // Leave the user's current screen alone if they navigated elsewhere
+            // while the map was loading.
+            if (scene.getRoot() == loadingScreen) {
+                scene.setRoot(resourcesScreen);
+            }
+        }));
     }
 
     /** Opens a resource link in the user's default browser. */

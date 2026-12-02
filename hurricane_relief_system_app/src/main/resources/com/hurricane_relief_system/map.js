@@ -32,9 +32,17 @@ window.showLocations = function(locations) {
     locations.forEach(function(location) {
         var position = [location.latitude, location.longitude];
 
+        var popup = document.createElement("div");
+        var name = document.createElement("strong");
+        name.textContent = location.name || "Shelter";
+        var address = document.createElement("div");
+        address.textContent = location.address || "";
+        popup.appendChild(name);
+        popup.appendChild(address);
+
         var marker = L.marker(position)
             .addTo(map)
-            .bindPopup(location.address);
+            .bindPopup(popup);
 
         markers.push(marker);
         bounds.extend(position);

@@ -27,6 +27,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.web.WebView?>
 
 <BorderPane fx:id="root" prefHeight="900.0" prefWidth="1440.0" styleClass="resources-page" stylesheets="@resources.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ResourcesController">
 
@@ -292,6 +293,11 @@
                                  </children>
                               </HBox>
                               <Label fx:id="shelterEmpty" managed="false" styleClass="body" text="Shelter information isn't available right now. Call 211 to find the nearest open shelter." visible="false" wrapText="true" />
+                              <StackPane fx:id="shelterMapContainer" minHeight="260.0" prefHeight="360.0" styleClass="shelter-map">
+                                 <children>
+                                    <WebView fx:id="shelterMap" minHeight="260.0" />
+                                 </children>
+                              </StackPane>
                               <GridPane fx:id="shelterGrid" hgap="24.0" vgap="24.0">
                                  <columnConstraints>
                                     <ColumnConstraints hgrow="ALWAYS" minWidth="0.0" prefWidth="100.0" />

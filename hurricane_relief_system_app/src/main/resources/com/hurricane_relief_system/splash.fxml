@@ -20,7 +20,7 @@
            style="-fx-background-color: #466669;"
            xmlns="http://javafx.com/javafx/26"
            xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.hurricane_relief_system.SplashController">
+           fx:controller="com.controllers.SplashController">
 
     <children>
         <Group>

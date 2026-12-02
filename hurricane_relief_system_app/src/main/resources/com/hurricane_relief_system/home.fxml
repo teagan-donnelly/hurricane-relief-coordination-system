@@ -23,51 +23,52 @@
       <URL value="@resources.css" />
       <URL value="@home.css" />
    </stylesheets>
+   <top>
+      <GridPane fx:id="navBar" alignment="CENTER" styleClass="nav-bar" minWidth="0.0" prefHeight="80.0">
+         <padding><Insets left="64.0" right="64.0" /></padding>
+         <columnConstraints>
+            <ColumnConstraints percentWidth="32.0" />
+            <ColumnConstraints percentWidth="36.0" />
+            <ColumnConstraints percentWidth="32.0" />
+         </columnConstraints>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <ImageView fx:id="brandLogo" fitWidth="48.0" fitHeight="34.0" preserveRatio="true">
+                     <image><Image url="@images/resources/logo-wave@2x.png" /></image>
+                  </ImageView>
+                  <VBox alignment="CENTER_LEFT" spacing="1.0">
+                     <children>
+                        <Label fx:id="brandTitle" styleClass="nav-brand-name" text="Hurricane Relief" />
+                        <Label fx:id="brandSubtitle" styleClass="brand-subtitle" text="Coordination System" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox fx:id="navLinks" alignment="CENTER" spacing="32.0" GridPane.columnIndex="1">
+               <children>
+                  <Button id="homeLink" text="Home" onAction="#goHome" styleClass="nav-link,nav-link-active" />
+                  <Button id="requestHelpLink" text="Request Help" onAction="#goRequestHelp" styleClass="nav-link" />
+                  <Button id="myRequestsLink" text="My Requests" onAction="#goMyRequests" styleClass="nav-link" />
+                  <Button id="resourcesLink" text="Resources" onAction="#switchToResources" styleClass="nav-link" />
+               </children>
+            </HBox>
+            <Button fx:id="loginButton" text="Log In" onAction="#switchToSecondary"
+                    styleClass="account-button" graphicTextGap="10.0" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+               <graphic>
+                  <ImageView fitWidth="20.0" fitHeight="20.0" preserveRatio="true">
+                     <image><Image url="@images/resources/user@2x.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </GridPane>
+   </top>
    <center>
       <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll,home-scroll">
          <content>
             <VBox fx:id="pageContent" fillWidth="true" minWidth="0.0">
                <children>
-                  <GridPane fx:id="navBar" alignment="CENTER" styleClass="nav-bar" minWidth="0.0" prefHeight="80.0">
-                     <padding><Insets left="64.0" right="64.0" /></padding>
-                     <columnConstraints>
-                        <ColumnConstraints percentWidth="32.0" />
-                        <ColumnConstraints percentWidth="36.0" />
-                        <ColumnConstraints percentWidth="32.0" />
-                     </columnConstraints>
-                     <children>
-                        <HBox alignment="CENTER_LEFT" spacing="12.0">
-                           <children>
-                              <ImageView fx:id="brandLogo" fitWidth="48.0" fitHeight="34.0" preserveRatio="true">
-                                 <image><Image url="@images/resources/logo-wave@2x.png" /></image>
-                              </ImageView>
-                              <VBox alignment="CENTER_LEFT" spacing="1.0">
-                                 <children>
-                                    <Label fx:id="brandTitle" styleClass="nav-brand-name" text="Hurricane Relief" />
-                                    <Label fx:id="brandSubtitle" styleClass="brand-subtitle" text="Coordination System" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </HBox>
-                        <HBox fx:id="navLinks" alignment="CENTER" spacing="32.0" GridPane.columnIndex="1">
-                           <children>
-                              <Button id="homeLink" text="Home" onAction="#goHome" styleClass="nav-link,nav-link-active" />
-                              <Button id="requestHelpLink" text="Request Help" onAction="#goRequestHelp" styleClass="nav-link" />
-                              <Button id="myRequestsLink" text="My Requests" onAction="#goMyRequests" styleClass="nav-link" />
-                              <Button id="resourcesLink" text="Resources" onAction="#switchToResources" styleClass="nav-link" />
-                           </children>
-                        </HBox>
-                        <Button fx:id="loginButton" text="Log In" onAction="#switchToSecondary"
-                                styleClass="account-button" graphicTextGap="10.0" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
-                           <graphic>
-                              <ImageView fitWidth="20.0" fitHeight="20.0" preserveRatio="true">
-                                 <image><Image url="@images/resources/user@2x.png" /></image>
-                              </ImageView>
-                           </graphic>
-                        </Button>
-                     </children>
-                  </GridPane>
-
                   <Pane fx:id="hero" styleClass="home-hero" minWidth="0.0" prefHeight="480.0" minHeight="480.0" maxHeight="480.0">
                      <children>
                         <ImageView fx:id="heroPhoto" accessibleText="Storm damage and fallen trees on a residential street">

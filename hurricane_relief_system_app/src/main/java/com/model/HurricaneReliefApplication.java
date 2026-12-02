@@ -94,6 +94,25 @@ public class HurricaneReliefApplication {
         return availableShelters;
     }
 
+    /** Adds and saves a new aid requester account. */
+    public boolean registerRequester(AidRequester requester) {
+        if (requester == null || requester.getUserName() == null || requester.getUserName().trim().isEmpty()) {
+            return false;
+        }
+        for (User user : accountManager.getUsers()) {
+            if (requester.getUserName().equalsIgnoreCase(user.getUserName())) {
+                return false;
+            }
+        }
+
+        accountManager.addUser(requester);
+        if (DataWriter.saveRequester(requester)) {
+            return true;
+        }
+        accountManager.deleteUser(requester);
+        return false;
+    }
+
     /**
      * Registers a new user in the system.
      * @param type the type of user to register

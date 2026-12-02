@@ -1,5 +1,12 @@
 /* Login screen styles */
 
+.resources-page .login-scroll,
+.resources-page .login-scroll > .viewport {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
 /* Form */
 
 .resources-page .login-form {

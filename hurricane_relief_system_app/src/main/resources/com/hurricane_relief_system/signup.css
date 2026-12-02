@@ -1,0 +1,51 @@
+.signup-page { -fx-background-color: white; -fx-font-family: "Arial"; -fx-font-size: 14px; }
+.signup-page .signup-scroll,
+.signup-page .signup-scroll > .viewport { -fx-background-color: white; -fx-background-insets: 0; }
+.label { -fx-text-fill: #233747; }
+.signup-page .brand-subtitle { -fx-font-size: 14px; -fx-text-fill: #66727c; }
+.hyperlink { -fx-text-fill: #285779; -fx-padding: 3 0; }
+.hyperlink:hover { -fx-underline: true; }
+.form { -fx-padding: 40 40 36 40; -fx-background-color: white; }
+.page-title { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #19364d; }
+.muted { -fx-font-size: 12px; -fx-text-fill: #67737c; }
+.section-title { -fx-padding: 12 0 0 0; }
+.section-heading { -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #19364d; }
+.separator .line { -fx-border-color: #dce1e5; -fx-border-width: 1 0 0 0; }
+.field-label { -fx-font-size: 12px; }
+.text-field, .date-picker, .combo-box { -fx-pref-height: 38px; -fx-min-height: 38px; -fx-background-color: white; -fx-border-color: #aeb9c1; -fx-border-radius: 4; -fx-background-radius: 4; }
+.text-field { -fx-padding: 8 11; -fx-prompt-text-fill: #737f88; }
+.date-picker > .text-field { -fx-border-color: transparent; -fx-background-color: transparent; }
+.date-picker > .arrow-button { -fx-background-color: #f1f4f6; }
+.text-field:focused, .date-picker:focused, .combo-box:focused { -fx-border-color: #327da1; }
+.check-box { -fx-text-fill: #233747; -fx-font-size: 12px; }
+.check-box .box { -fx-background-color: white; -fx-border-color: #8b9aa4; -fx-border-radius: 3; }
+.check-box:selected .mark { -fx-background-color: #19364d; }
+.button { -fx-cursor: hand; -fx-padding: 10 18; -fx-background-radius: 5; -fx-border-radius: 5; }
+.primary-button { -fx-background-color: #19364d; -fx-text-fill: white; -fx-font-weight: bold; }
+.primary-button:hover { -fx-background-color: #285371; }
+.primary-button:focused { -fx-effect: dropshadow(gaussian, #829849, 5, 0.5, 0, 0); }
+.signup-page .primary-button {
+    -fx-background-color: #17324d;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 12 24;
+    -fx-cursor: hand;
+}
+.signup-page .primary-button:hover { -fx-background-color: #2e5e8c; }
+.signup-page .primary-button:pressed { -fx-background-color: #214669; }
+.outline-button { -fx-background-color: white; -fx-border-color: #19364d; -fx-text-fill: #19364d; }
+.sidebar { -fx-background-color: #19364d; }
+.photo-placeholder { -fx-background-color: linear-gradient(to bottom right, #2e5d76, #19364d); }
+.photo-fallback { -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 35; -fx-text-alignment: center; }
+.olive-bar { -fx-background-color: #829849; }
+.sidebar-copy { -fx-padding: 35; }
+.sidebar .label { -fx-text-fill: #f5f8fa; }
+.sidebar-title { -fx-font-size: 28px; -fx-font-weight: bold; }
+.sidebar-subheading { -fx-font-weight: bold; }
+.sidebar .separator .line { -fx-border-color: #7b929f; }
+.footer { -fx-background-color: #19364d; -fx-padding: 26 40; }
+.footer .label, .footer .hyperlink { -fx-text-fill: white; -fx-font-size: 11px; }
+.feedback { -fx-text-fill: #a42e27; -fx-background-color: #fff0ed; -fx-padding: 12; -fx-background-radius: 4; }

@@ -202,6 +202,13 @@
 }
 
 /* Shelter feature chips */
+.resources-page .shelter-map {
+    -fx-background-color: -hr-neutral-0;
+    -fx-background-radius: 12;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 12;
+}
+
 .chip {
     -fx-background-color: -hr-neutral-50;
     -fx-background-radius: 999;

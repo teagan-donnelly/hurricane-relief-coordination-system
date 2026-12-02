@@ -97,7 +97,7 @@ public class LoginController {
      */
     @FXML
     private void switchToResources() throws IOException {
-        App.setRoot("resources");
+        App.showResources();
     }
 
     /**
@@ -106,9 +106,7 @@ public class LoginController {
      */
     @FXML
     private void goToCreateAccount() throws IOException {
-        // TODO: uncomment once the create account screen is made
-        // App.setRoot("signup");
-        System.out.println("Create account screen not made yet.");
+        App.setRoot("signup");
     }
 
     /**

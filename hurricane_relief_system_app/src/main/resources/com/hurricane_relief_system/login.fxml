@@ -8,6 +8,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -76,6 +77,10 @@
    </top>
 
    <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="login-scroll">
+         <content>
+            <VBox fillWidth="true">
+               <children>
       <HBox>
          <children>
 
@@ -217,30 +222,28 @@
             </VBox>
          </children>
       </HBox>
-   </center>
-
-   <!-- Footer -->
-   <bottom>
-      <HBox alignment="CENTER_LEFT" spacing="24.0" styleClass="site-footer">
-         <padding>
-            <Insets bottom="28.0" left="64.0" right="64.0" top="28.0" />
-         </padding>
-         <children>
-            <VBox spacing="2.0">
-               <children>
-                  <Label styleClass="footer-title" text="Hurricane Relief Coordination System" />
-                  <Label text="In a life-threatening emergency, always call 911." />
+                  <HBox alignment="CENTER_LEFT" spacing="24.0" styleClass="site-footer">
+                     <padding><Insets bottom="28.0" left="64.0" right="64.0" top="28.0" /></padding>
+                     <children>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label styleClass="footer-title" text="Hurricane Relief Coordination System" />
+                              <Label text="In a life-threatening emergency, always call 911." />
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <HBox spacing="28.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Accessibility" />
+                              <Label minWidth="-Infinity" text="Privacy" />
+                              <Label minWidth="-Infinity" text="Contact Us" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
                </children>
             </VBox>
-            <Region HBox.hgrow="ALWAYS" />
-            <HBox spacing="28.0">
-               <children>
-                  <Label minWidth="-Infinity" text="Accessibility" />
-                  <Label minWidth="-Infinity" text="Privacy" />
-                  <Label minWidth="-Infinity" text="Contact Us" />
-               </children>
-            </HBox>
-         </children>
-      </HBox>
-   </bottom>
+         </content>
+      </ScrollPane>
+   </center>
 </BorderPane>

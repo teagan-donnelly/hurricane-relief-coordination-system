@@ -456,6 +456,6 @@ public class HomeController {
      */
     @FXML
     private void switchToResources() throws IOException {
-        App.setRoot("resources");
+        App.showResources();
     }
 }
