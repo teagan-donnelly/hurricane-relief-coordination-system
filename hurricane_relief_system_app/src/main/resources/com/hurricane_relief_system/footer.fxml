@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<HBox
+  fx:id="footer" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.controllers.SharedFooterController"
+  alignment="CENTER_LEFT"
+  maxWidth="Infinity"
+  spacing="24"
+  styleClass="site-footer">
+  <padding>
+    <Insets
+      top="28"
+      right="64"
+      bottom="28"
+      left="64" />
+  </padding>
+  <children>
+    <VBox
+      fx:id="footerText"
+      spacing="2"
+      minWidth="0"
+      HBox.hgrow="ALWAYS">
+      <Label
+        text="Hurricane Relief Coordination System"
+        styleClass="footer-title"
+        wrapText="true" />
+      <Label
+        text="In a life-threatening emergency, always call 911."
+        wrapText="true" />
+    </VBox>
+    <Region
+      fx:id="footerSpacer"
+      HBox.hgrow="ALWAYS" />
+    <HBox
+      fx:id="footerLinks"
+      spacing="28"
+      alignment="CENTER_LEFT">
+      <Label
+        text="Accessibility" />
+      <Label
+        text="Privacy" />
+      <Label
+        text="Contact Us" />
+    </HBox>
+  </children>
+</HBox>

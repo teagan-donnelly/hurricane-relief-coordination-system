@@ -53,8 +53,6 @@ public class ResourcesController {
 
     /** Widest the centred content column gets, not counting side padding (from the design). */
     private static final double CONTENT_WIDTH = 1200;
-    /** Below this window width the nav hides the brand name and tightens up. */
-    private static final double COMPACT_NAV_WIDTH = 900;
     /** A shelter at or under this share of free beds is shown as "Almost full". */
     private static final double ALMOST_FULL_SHARE = 0.2;
 
@@ -66,10 +64,7 @@ public class ResourcesController {
     private static final String IMAGES = "images/resources/";
 
     @FXML private ScrollPane scroll;
-    @FXML private HBox navBar;
-    @FXML private VBox brandName;
-    @FXML private HBox navLinks;
-    @FXML private Button accountButton;
+    @FXML private SharedNavigationController navigationController;
 
     @FXML private Pane photoPane;
     @FXML private ImageView headerPhoto;
@@ -93,8 +88,6 @@ public class ResourcesController {
     @FXML private Label guideBody0, guideBody1, guideBody2;
     @FXML private Label guideTime0, guideTime1, guideTime2;
 
-    @FXML private HBox footer;
-
     private Guide[] visibleGuides = GUIDES[0];
     private List<Shelter> sheltersForMap = new ArrayList<>();
     private boolean shelterMapLoaded;
@@ -103,6 +96,7 @@ public class ResourcesController {
 
     @FXML
     private void initialize() {
+        navigationController.setActivePage("resources");
         loadShelters();
         initializeShelterMap();
 
@@ -131,20 +125,10 @@ public class ResourcesController {
             return;
         }
         double pad = width >= 1440 ? 120 : width >= 1024 ? 64 : width >= 720 ? 32 : 16;
-        double edgePad = width >= 1024 ? 64 : width >= 720 ? 32 : 16;
-
         mainContent.setPadding(new Insets(48, pad, 80, pad));
         mainContent.setMaxWidth(CONTENT_WIDTH + 2 * pad);
         headerColumn.setPadding(new Insets(36, pad, 36, pad));
         headerColumn.setMaxWidth(CONTENT_WIDTH + 2 * pad);
-        footer.setPadding(new Insets(28, edgePad, 28, edgePad));
-
-        boolean compactNav = width < COMPACT_NAV_WIDTH;
-        navBar.setPadding(new Insets(0, edgePad, 0, edgePad));
-        navLinks.setSpacing(compactNav ? 16 : 40);
-        brandName.setVisible(!compactNav);
-        brandName.setManaged(!compactNav);
-        accountButton.setPrefWidth(compactNav ? Region.USE_COMPUTED_SIZE : 148);
 
         double columnWidth = Math.min(width, CONTENT_WIDTH + 2 * pad) - 2 * pad;
         reflow(contactGrid, 4, 220, columnWidth);
@@ -532,11 +516,15 @@ public class ResourcesController {
 
     @FXML
     private void goMyRequests() throws IOException {
+<<<<<<< HEAD
         if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
             App.setRoot("login");
         } else {
             App.setRoot("my_requests");
         }
+=======
+        App.showMyRequests();
+>>>>>>> Aden-workspace
     }
 
     @FXML

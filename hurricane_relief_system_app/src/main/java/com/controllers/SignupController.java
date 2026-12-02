@@ -13,6 +13,7 @@ import com.model.NotificationType;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -45,6 +46,7 @@ public class SignupController {
     @FXML private TextField contactEmail;
     @FXML private CheckBox acceptTerms;
     @FXML private Label feedback;
+    @FXML private SharedNavigationController navigationController;
     @FXML private StackPane photoContainer;
     @FXML private Label photoFallback;
     @FXML private ImageView stormPhoto;
@@ -54,6 +56,7 @@ public class SignupController {
 
     @FXML
     private void initialize() {
+        navigationController.setActivePage("signup");
         notificationPreference.getItems().setAll(
                 "Email and text messages", "Email only", "Text messages only");
         notificationPreference.getSelectionModel().selectFirst();
@@ -215,6 +218,8 @@ public class SignupController {
                 App.setRoot("relief-request");
                 break;
             case "my-requests":
+                App.showMyRequests();
+                break;
             case "login":
                 App.setRoot("login");
                 break;

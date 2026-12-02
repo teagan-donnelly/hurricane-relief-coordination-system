@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.hurricane_relief_system.RequestDetailsController"
+  prefWidth="1180"
+  prefHeight="900"
+  styleClass="resources-page,requests-page">
+  <stylesheets>
+    <URL
+      value="@resources.css" />
+    <URL
+      value="@requests.css" />
+  </stylesheets>
+  <top>
+    <fx:include
+      fx:id="navigation"
+      source="navigation.fxml" />
+  </top>
+  <center>
+    <ScrollPane
+      fitToWidth="true"
+      hbarPolicy="NEVER"
+      styleClass="resources-scroll,requests-scroll">
+      <content>
+        <VBox
+          minWidth="1000">
+          <VBox
+            spacing="10"
+            styleClass="hero">
+            <Label
+              fx:id="breadcrumb"
+              text="Home / My Requests"
+              styleClass="muted" />
+            <Label
+              text="Request Details"
+              styleClass="page-title" />
+            <Label
+              text="View the full details and current status of your relief request."
+              wrapText="true" />
+          </VBox>
+          <VBox
+            spacing="20"
+            styleClass="body">
+            <Hyperlink
+              text="‹  Back to My Requests"
+              onAction="#backToRequests" />
+            <VBox
+              spacing="18"
+              styleClass="card">
+              <HBox
+                alignment="TOP_LEFT">
+                <VBox
+                  spacing="7">
+                  <Label
+                    fx:id="requestTitle"
+                    styleClass="page-title" />
+                  <Label
+                    fx:id="requestType" />
+                  <Label
+                    fx:id="submittedDate"
+                    styleClass="muted" />
+                </VBox>
+                <Region
+                  HBox.hgrow="ALWAYS" />
+                <Label
+                  fx:id="statusBadge"
+                  styleClass="badge" />
+              </HBox>
+              <GridPane
+                fx:id="timeline"
+                hgap="0"
+                vgap="8">
+                <columnConstraints>
+                  <ColumnConstraints
+                    percentWidth="20" />
+                  <ColumnConstraints
+                    percentWidth="20" />
+                  <ColumnConstraints
+                    percentWidth="20" />
+                  <ColumnConstraints
+                    percentWidth="20" />
+                  <ColumnConstraints
+                    percentWidth="20" />
+                </columnConstraints>
+              </GridPane>
+            </VBox>
+            <GridPane
+              hgap="20">
+              <columnConstraints>
+                <ColumnConstraints
+                  percentWidth="67" />
+                <ColumnConstraints
+                  percentWidth="33" />
+              </columnConstraints>
+              <VBox
+                spacing="18"
+                GridPane.columnIndex="0">
+                <VBox
+                  spacing="16"
+                  styleClass="card">
+                  <Label
+                    text="▤  Request Information"
+                    styleClass="panel-title" />
+                  <Separator />
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Assistance Type"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="assistanceType"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Description"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="description"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                </VBox>
+                <VBox
+                  spacing="16"
+                  styleClass="card">
+                  <Label
+                    text="⌖  Location"
+                    styleClass="panel-title" />
+                  <Separator />
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Address"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="address"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Access Instructions"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="accessInstructions"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                </VBox>
+                <VBox
+                  spacing="16"
+                  styleClass="card">
+                  <Label
+                    text="♙  Household Information"
+                    styleClass="panel-title" />
+                  <Separator />
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Total People"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="totalPeople"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Household Members"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="householdMembers"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Medical Needs"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="medicalNeeds"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                  <HBox
+                    spacing="15">
+                    <Label
+                      text="Pets"
+                      minWidth="140"
+                      prefWidth="140"
+                      styleClass="muted" />
+                    <Label
+                      fx:id="pets"
+                      wrapText="true"
+                      maxWidth="Infinity"
+                      HBox.hgrow="ALWAYS" />
+                  </HBox>
+                </VBox>
+              </VBox>
+              <VBox
+                spacing="18"
+                GridPane.columnIndex="1">
+                <VBox
+                  spacing="16"
+                  styleClass="card">
+                  <Label
+                    text="◎  Assigned Volunteer"
+                    styleClass="panel-title" />
+                  <Separator />
+                  <Label
+                    fx:id="volunteerName"
+                    styleClass="person-name"
+                    wrapText="true" />
+                  <Label
+                    text="Volunteer"
+                    styleClass="muted" />
+                  <Label
+                    fx:id="volunteerPhone"
+                    wrapText="true" />
+                  <Label
+                    fx:id="volunteerEmail"
+                    wrapText="true" />
+                </VBox>
+                <VBox
+                  spacing="16"
+                  styleClass="card">
+                  <Label
+                    text="⌂  Assigned Shelter"
+                    styleClass="panel-title" />
+                  <Separator />
+                  <Label
+                    fx:id="shelterName"
+                    styleClass="person-name"
+                    wrapText="true" />
+                  <Label
+                    fx:id="shelterAddress"
+                    wrapText="true" />
+                </VBox>
+                <Button
+                  fx:id="editButton"
+                  text="✎  Edit Request"
+                  onAction="#editRequest"
+                  maxWidth="Infinity"
+                  styleClass="primary" />
+                <Button
+                  fx:id="cancelButton"
+                  text="×  Cancel Request"
+                  onAction="#cancelRequest"
+                  maxWidth="Infinity"
+                  styleClass="danger" />
+              </VBox>
+            </GridPane>
+          </VBox>
+          <fx:include
+            fx:id="footer"
+            source="footer.fxml" />
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

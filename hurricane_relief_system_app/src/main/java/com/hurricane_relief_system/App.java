@@ -3,6 +3,9 @@ package com.hurricane_relief_system;
 import com.controllers.MapController;
 import com.controllers.ResourcesController;
 import com.location.Address;
+import com.model.HurricaneReliefApplication;
+import com.model.RequestManager;
+import com.model.User;
 import javafx.application.Application;
 import javafx.application.HostServices;
 import javafx.application.Platform;
@@ -10,11 +13,17 @@ import javafx.animation.PauseTransition;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import javafx.stage.Screen;
 import javafx.util.Duration;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * JavaFX App
@@ -71,6 +80,60 @@ public class App extends Application {
      */
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
+    }
+
+    /** Updates the navigation account button to reflect the current sign-in state. */
+    public static void configureAccountButton(Button button) {
+        boolean signedIn = HurricaneReliefApplication.getInstance().getCurrentUser() != null;
+        button.setText(signedIn ? "My Account" : "Log In");
+        button.getStyleClass().remove("account-button-signed-in");
+        if (signedIn) {
+            button.getStyleClass().add("account-button-signed-in");
+        }
+        button.setPrefWidth(148);
+        button.setMinWidth(signedIn ? 148 : Region.USE_PREF_SIZE);
+        button.setGraphicTextGap(signedIn ? 6 : 8);
+        if (button.getGraphic() instanceof ImageView) {
+            ImageView icon = (ImageView) button.getGraphic();
+            icon.setFitWidth(signedIn ? 14 : 20);
+            icon.setFitHeight(signedIn ? 14 : 20);
+        }
+    }
+
+    /** Opens the signed-in user's request list, or the login screen if nobody is signed in. */
+    public static void showMyRequests() throws IOException {
+        User currentUser = HurricaneReliefApplication.getInstance().getCurrentUser();
+        if (currentUser == null) {
+            setRoot("login");
+            return;
+        }
+
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("my-requests.fxml"));
+        Parent requestsScreen = loader.load();
+        List<RequestViewData> requests = RequestManager.getInstance().getRequests().stream()
+                .filter(request -> request.getUser() != null
+                        && currentUser.getUserId().equals(request.getUser().getUserId()))
+                .map(RequestViewData::from)
+                .collect(Collectors.toList());
+        MyRequestsController controller = loader.getController();
+        controller.configure(new RequestScreens(), requests);
+        scene.setRoot(requestsScreen);
+    }
+
+    /** Opens details for a request from the signed-in user's request list. */
+    static void showRequestDetails(RequestViewData request) {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("request-details.fxml"));
+            Parent detailsScreen = loader.load();
+            RequestDetailsController controller = loader.getController();
+            controller.configure(new RequestScreens(), request);
+            scene.setRoot(detailsScreen);
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR,
+                    "Could not load request details.\n" + exception.getMessage());
+            alert.setHeaderText("Navigation error");
+            alert.showAndWait();
+        }
     }
 
     /** Shows the splash while the Resources screen and its shelter map initialize. */
