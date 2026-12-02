@@ -5,6 +5,7 @@ module com.hurricane_relief_system {
     requires javafx.web;
     requires json.simple;
     requires junit;
+    requires com.google.gson;
 
     requires java.net.http;
     requires com.fasterxml.jackson.databind;

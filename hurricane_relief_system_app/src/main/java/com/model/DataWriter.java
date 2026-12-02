@@ -11,11 +11,16 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 /**
  * @author Nicolas Gauvin
  * Class responsible for writing system data out to JSON files.
  */
 public class DataWriter extends AppConstants {
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
 
     /**
      * Saves one aid requester to the requester JSON file.
@@ -318,8 +323,8 @@ public class DataWriter extends AppConstants {
      */
     private static boolean writeToFile(String filename, JSONArray jsonArray) {
         try (FileWriter file = new FileWriter(filename)) {
-            file.write(jsonArray.toJSONString());
-            file.flush();
+            GSON.toJson(jsonArray, file);
+            file.write(System.lineSeparator());
             return true;
         } catch (IOException e) {
             e.printStackTrace();
