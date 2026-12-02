@@ -97,6 +97,7 @@ public class DataWriter extends AppConstants {
      * @param users List of users to write
      * @return true if successful, false otherwise
      */
+    @SuppressWarnings("unchecked")
     public static boolean saveUsers(ArrayList<User> users) {
         if (users == null) return false;
 
@@ -126,6 +127,7 @@ public class DataWriter extends AppConstants {
      * @param requests List of HelpRequest objects
      * @return true if successful, false otherwise
      */
+    @SuppressWarnings("unchecked")
     public static boolean saveRequests(ArrayList<HelpRequest> requests) {
         if (requests == null) return false;
 

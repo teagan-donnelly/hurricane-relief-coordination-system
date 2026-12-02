@@ -1,4 +1,4 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
 import java.io.IOException;
 import java.util.List;
@@ -8,7 +8,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import com.controllers.SharedNavigationController;
 
 public class MyRequestsController {
     @FXML private VBox activeRequests, requestHistory;
@@ -21,7 +20,8 @@ public class MyRequestsController {
         activeRequests.getChildren().clear();
         requestHistory.getChildren().clear();
         for (RequestViewData request : requests) {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("request-card.fxml"));
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/hurricane_relief_system/request-card.fxml"));
             try {
                 Node row = loader.load();
                 RequestCardController card = loader.getController();

@@ -3,7 +3,6 @@ package com.controllers;
 import java.io.IOException;
 
 import com.hurricane_relief_system.App;
-import com.model.HurricaneReliefApplication;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;

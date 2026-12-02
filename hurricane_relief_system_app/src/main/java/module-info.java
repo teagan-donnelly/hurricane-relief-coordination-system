@@ -1,5 +1,6 @@
 module com.hurricane_relief_system {
-    requires javafx.controls;
+    requires transitive javafx.controls;
+    requires transitive javafx.graphics;
     requires javafx.fxml;
     requires javafx.web;
     requires json.simple;

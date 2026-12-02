@@ -150,7 +150,7 @@ public class Driver {
      * @param id Value of the key for the record
      * @return The record, or null if it is not in the file
      */
-    public static JSONObject findRecord(String fileName, String idKey, String id) {
+    private static JSONObject findRecord(String fileName, String idKey, String id) {
         try (FileReader reader = new FileReader(fileName)) {
             JSONArray records = (JSONArray) new JSONParser().parse(reader);
             for (Object record : records) {

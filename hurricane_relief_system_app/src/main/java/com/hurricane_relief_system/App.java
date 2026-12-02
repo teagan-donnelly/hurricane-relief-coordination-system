@@ -1,9 +1,14 @@
 package com.hurricane_relief_system;
 
 import com.controllers.MapController;
+import com.controllers.MyRequestsController;
+import com.controllers.RequestDetailsController;
+import com.controllers.RequestScreens;
+import com.controllers.RequestViewData;
 import com.controllers.ResourcesController;
 import com.location.Address;
 import com.model.HurricaneReliefApplication;
+import com.model.HelpRequest;
 import com.model.RequestManager;
 import com.model.User;
 import javafx.application.Application;
@@ -121,12 +126,12 @@ public class App extends Application {
     }
 
     /** Opens details for a request from the signed-in user's request list. */
-    static void showRequestDetails(RequestViewData request) {
+    public static void showRequestDetails(HelpRequest helpRequest) {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("request-details.fxml"));
             Parent detailsScreen = loader.load();
             RequestDetailsController controller = loader.getController();
-            controller.configure(new RequestScreens(), request);
+            controller.configure(new RequestScreens(), RequestViewData.from(helpRequest));
             scene.setRoot(detailsScreen);
         } catch (IOException exception) {
             Alert alert = new Alert(Alert.AlertType.ERROR,

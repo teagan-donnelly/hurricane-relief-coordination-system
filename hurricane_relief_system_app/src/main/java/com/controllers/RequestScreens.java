@@ -1,5 +1,6 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
+import com.hurricane_relief_system.App;
 import com.model.RequestManager;
 import javafx.scene.control.Alert;
 import java.io.IOException;
@@ -33,7 +34,7 @@ public final class RequestScreens {
     }
 
     public void showDetails(RequestViewData request) {
-        App.showRequestDetails(request);
+        App.showRequestDetails(request.modelRequest());
     }
 
     public void showMyRequests() {

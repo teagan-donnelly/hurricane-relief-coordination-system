@@ -39,11 +39,6 @@ public class HurricaneReliefApplication {
         return instance != null ? instance : (instance = new HurricaneReliefApplication());
     }
 
-    /** Returns the user currently signed in to the application, if any. */
-    public User getCurrentUser() {
-        return accountManager.getCurrentUser();
-    }
-
     /**
      * Submits a help request to the system.
      * @param requestID the unique identifier for the help request

@@ -1,12 +1,10 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
 import com.model.HelpRequest;
 import com.model.InfrustructureRequest;
 import com.model.Location;
 import com.model.PersonalRequest;
 import com.model.DataLoader;
-import com.model.Shelter;
-import com.model.Volunteer;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.EnumMap;
