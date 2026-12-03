@@ -1,4 +1,4 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
 import com.model.HelpRequest;
 import com.model.InfrustructureRequest;

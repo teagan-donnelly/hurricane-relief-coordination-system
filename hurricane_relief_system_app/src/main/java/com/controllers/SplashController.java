@@ -1,6 +1,5 @@
 package com.controllers;
 
-import java.io.IOException;
 import javafx.fxml.FXML;
 
 import javafx.animation.Animation;
@@ -11,7 +10,6 @@ import javafx.util.Duration;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.NumberBinding;
-import javafx.fxml.FXML;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;

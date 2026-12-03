@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane
+  xmlns="http://javafx.com/javafx/21"
+  xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.hurricane_relief_system.MyAccountController"
+  minWidth="0"
+  prefWidth="1180"
+  prefHeight="900"
+  styleClass="account-page,resources-page">
+  <stylesheets>
+    <URL value="@resources.css" />
+    <URL value="@my-account.css" />
+  </stylesheets>
+  <top>
+    <fx:include fx:id="navigation" source="navigation.fxml" />
+  </top>
+  <center>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+      <content>
+        <VBox fillWidth="true" minWidth="0" styleClass="account-content">
+          <children>
+            <VBox spacing="10" styleClass="account-hero">
+              <Label text="Home / My Account" styleClass="account-muted" />
+              <Label text="My Account" styleClass="account-page-title" />
+              <Label
+                text="View your account information and manage how you stay connected."
+                wrapText="true" />
+            </VBox>
+            <VBox spacing="28" styleClass="account-body">
+              <HBox spacing="20" alignment="CENTER_LEFT" styleClass="account-card">
+                <Label fx:id="initials" text="?" styleClass="account-avatar" />
+                <Separator orientation="VERTICAL" prefHeight="45" />
+                <VBox spacing="7">
+                  <Label fx:id="fullName" text="Account" styleClass="account-profile-name" />
+                  <Label text="Account overview" styleClass="account-muted" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button
+                  fx:id="editProfileButton"
+                  text="✎  Edit Profile"
+                  onAction="#editProfile"
+                  styleClass="account-outline" />
+                <Button
+                  fx:id="signOutButton"
+                  text="Sign Out"
+                  onAction="#signOut"
+                  styleClass="account-signout" />
+              </HBox>
+              <GridPane hgap="28">
+                <columnConstraints>
+                  <ColumnConstraints percentWidth="63" />
+                  <ColumnConstraints percentWidth="37" />
+                </columnConstraints>
+                <children>
+                  <VBox spacing="20" GridPane.columnIndex="0">
+                    <children>
+                      <VBox spacing="14" styleClass="account-card">
+                        <Label text="Personal Information" styleClass="account-card-title" />
+                        <Separator />
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="First Name" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="firstName" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Last Name" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="lastName" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Date of Birth" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="birthDate" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Phone Number" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="phone" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Email Address" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="email" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                      </VBox>
+                      <VBox spacing="14" styleClass="account-card">
+                        <Label text="Address" styleClass="account-card-title" />
+                        <Separator />
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Street Address" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="streetAddress" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Apartment / Unit" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="apartment" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="City" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="city" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="State" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="state" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="ZIP Code" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="zipCode" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                      </VBox>
+                      <VBox spacing="14" styleClass="account-card">
+                        <Label text="Account &amp; Notifications" styleClass="account-card-title" />
+                        <Separator />
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Username" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="username" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <HBox spacing="18" alignment="CENTER_LEFT">
+                          <Label text="Password" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label text="••••••••" styleClass="account-value" />
+                          <Hyperlink fx:id="changePasswordLink" text="Change Password" onAction="#changePassword" />
+                        </HBox>
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Notification Preference" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="notificationPreference" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                        <Separator />
+                        <HBox spacing="18" alignment="TOP_LEFT">
+                          <Label text="Account ID" minWidth="145" prefWidth="145" styleClass="account-key" />
+                          <Label fx:id="accountId" text="Not provided" minWidth="0" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS" styleClass="account-value" />
+                        </HBox>
+                      </VBox>
+                      <VBox spacing="14" styleClass="account-card">
+                        <Label text="Emergency Contact" styleClass="account-card-title" />
+                        <Separator />
+                        <VBox fx:id="emergencyContacts" spacing="18" />
+                      </VBox>
+                    </children>
+                  </VBox>
+                  <VBox spacing="20" GridPane.columnIndex="1">
+                    <children>
+                      <VBox spacing="10">
+                        <Label text="Get Involved" styleClass="account-section-title" />
+                        <Region prefHeight="4" minHeight="4" maxWidth="55" styleClass="account-accent" />
+                      </VBox>
+                      <VBox spacing="16" styleClass="account-card">
+                        <Label text="♧" styleClass="account-role-icon" />
+                        <Label text="Become a Volunteer" wrapText="true" styleClass="account-card-title" />
+                        <Label text="Share your time and skills to help people recover from the storm." wrapText="true" />
+                        <Button fx:id="volunteerButton" text="Register as a Volunteer" onAction="#registerVolunteer" maxWidth="Infinity" styleClass="account-primary" />
+                      </VBox>
+                      <VBox spacing="16" styleClass="account-card">
+                        <Label text="☷" styleClass="account-role-icon" />
+                        <Label text="Become a Coordinator" wrapText="true" styleClass="account-card-title" />
+                        <Label text="Help organize relief requests, volunteers, and community resources." wrapText="true" />
+                        <Button fx:id="coordinatorButton" text="Become a Coordinator" onAction="#registerCoordinator" maxWidth="Infinity" styleClass="account-outline" />
+                      </VBox>
+                      <VBox spacing="10" styleClass="account-tip">
+                        <Label text="Keep your details up to date" wrapText="true" styleClass="account-tip-title" />
+                        <Label text="Accurate contact and location information helps us connect you with support." wrapText="true" />
+                      </VBox>
+                    </children>
+                  </VBox>
+                </children>
+              </GridPane>
+            </VBox>
+            <fx:include fx:id="footer" source="footer.fxml" />
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

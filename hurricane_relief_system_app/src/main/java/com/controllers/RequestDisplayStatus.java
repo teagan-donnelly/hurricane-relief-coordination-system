@@ -1,4 +1,4 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
 import com.model.RequestStatus;
 import javafx.scene.control.Label;

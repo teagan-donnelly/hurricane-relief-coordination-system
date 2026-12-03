@@ -1,5 +1,6 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
+import com.hurricane_relief_system.App;
 import com.model.RequestManager;
 import javafx.scene.control.Alert;
 import java.io.IOException;
@@ -21,6 +22,8 @@ public final class RequestScreens {
                     App.showMyRequests();
                     break;
                 case "account":
+                    App.showMyAccount();
+                    break;
                 case "login":
                     App.setRoot("login");
                     break;

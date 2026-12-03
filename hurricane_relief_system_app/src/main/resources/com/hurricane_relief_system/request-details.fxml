@@ -6,7 +6,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-  fx:controller="com.hurricane_relief_system.RequestDetailsController"
+  fx:controller="com.controllers.RequestDetailsController"
   prefWidth="1180"
   prefHeight="900"
   styleClass="resources-page,requests-page">

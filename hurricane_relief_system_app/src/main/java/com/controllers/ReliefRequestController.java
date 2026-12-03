@@ -236,6 +236,12 @@ public class ReliefRequestController {
                 App.showMyRequests();
                 break;
             case "account":
+                if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+                    App.setRoot("login");
+                } else {
+                    App.showMyAccount();
+                }
+                break;
             case "login":
                 App.setRoot("login");
                 break;

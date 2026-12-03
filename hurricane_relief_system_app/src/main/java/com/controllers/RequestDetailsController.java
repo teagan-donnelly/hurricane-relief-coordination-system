@@ -1,4 +1,4 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -9,7 +9,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import com.controllers.SharedNavigationController;
 
 public class RequestDetailsController {
     @FXML private Label breadcrumb, requestTitle, requestType, submittedDate, statusBadge;

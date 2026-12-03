@@ -1,4 +1,4 @@
-package com.hurricane_relief_system;
+package com.controllers;
 
 import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;

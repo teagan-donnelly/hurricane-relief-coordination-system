@@ -1,6 +1,10 @@
 package com.hurricane_relief_system;
 
 import com.controllers.MapController;
+import com.controllers.MyRequestsController;
+import com.controllers.RequestDetailsController;
+import com.controllers.RequestScreens;
+import com.controllers.RequestViewData;
 import com.controllers.ResourcesController;
 import com.location.Address;
 import com.model.HurricaneReliefApplication;
@@ -120,8 +124,34 @@ public class App extends Application {
         scene.setRoot(requestsScreen);
     }
 
+    /** Opens the signed-in user's account page. */
+    public static void showMyAccount() throws IOException {
+        User currentUser = HurricaneReliefApplication.getInstance().getCurrentUser();
+        if (currentUser == null) {
+            setRoot("login");
+            return;
+        }
+
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("my-account.fxml"));
+        Parent accountScreen = loader.load();
+        MyAccountController controller = loader.getController();
+        controller.setAccountData(AccountViewData.from(currentUser));
+        controller.setSignOutHandler(() -> {
+            HurricaneReliefApplication.getInstance().logout();
+            try {
+                setRoot("login");
+            } catch (IOException exception) {
+                Alert alert = new Alert(Alert.AlertType.ERROR,
+                        "Could not return to sign in.\n" + exception.getMessage());
+                alert.setHeaderText("Navigation error");
+                alert.showAndWait();
+            }
+        });
+        scene.setRoot(accountScreen);
+    }
+
     /** Opens details for a request from the signed-in user's request list. */
-    static void showRequestDetails(RequestViewData request) {
+    public static void showRequestDetails(RequestViewData request) {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("request-details.fxml"));
             Parent detailsScreen = loader.load();
