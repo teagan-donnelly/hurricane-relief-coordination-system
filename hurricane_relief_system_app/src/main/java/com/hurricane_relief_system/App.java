@@ -21,6 +21,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Region;
 import javafx.stage.Modality;
@@ -49,6 +50,13 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         hostServices = getHostServices();
+
+        stage.getIcons().add(new Image(
+            App.class.getResource(
+                "/com/hurricane_relief_system/images/resources/logo-wave.png"
+            ).toExternalForm()
+        ));
+
         if (getParameters().getRaw().contains("--map-demo")) {
             showMapDemo(stage);
             return;
