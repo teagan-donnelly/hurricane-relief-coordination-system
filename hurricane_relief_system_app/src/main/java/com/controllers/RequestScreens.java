@@ -22,6 +22,8 @@ public final class RequestScreens {
                     App.showMyRequests();
                     break;
                 case "account":
+                    App.showMyAccount();
+                    break;
                 case "login":
                     App.setRoot("login");
                     break;

@@ -21,7 +21,8 @@ public class MyRequestsController {
         requestHistory.getChildren().clear();
         for (RequestViewData request : requests) {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/hurricane_relief_system/request-card.fxml"));
+                    getClass().getResource("/com/hurricane_relief_system/request-card.fxml")
+            );
             try {
                 Node row = loader.load();
                 RequestCardController card = loader.getController();

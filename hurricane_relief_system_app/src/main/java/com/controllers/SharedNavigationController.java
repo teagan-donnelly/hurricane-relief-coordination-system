@@ -1,6 +1,7 @@
 package com.controllers;
 
 import com.hurricane_relief_system.App;
+import com.model.HurricaneReliefApplication;
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -130,6 +131,12 @@ public class SharedNavigationController {
                     App.showResources();
                     break;
                 case "account":
+                    if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+                        App.setRoot("login");
+                    } else {
+                        App.showMyAccount();
+                    }
+                    break;
                 case "login":
                     App.setRoot("login");
                     break;

@@ -1,0 +1,63 @@
+/* All rules are scoped so this sheet can coexist with your other screens. */
+.account-page {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-background-color: #f5f7f9;
+}
+.account-page > .viewport { -fx-background-color: #f5f7f9; }
+.account-content .account-body .label { -fx-text-fill: #263744; }
+.account-content .account-body .hyperlink { -fx-text-fill: #285c7f; -fx-cursor: hand; }
+.account-content .account-body .hyperlink:hover { -fx-underline: true; }
+.account-page .account-hero {
+    -fx-padding: 28 50;
+    -fx-background-color: linear-gradient(to right, #e8f2f8, #cbdfe9);
+}
+.account-page .account-page-title { -fx-font-size: 33px; -fx-font-weight: bold; -fx-text-fill: #19364d; }
+.account-page .account-body { -fx-padding: 30 50 45 50; }
+.account-page .account-card {
+    -fx-padding: 24;
+    -fx-background-color: white;
+    -fx-border-color: #d2dce3;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.account-page .account-profile-name { -fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #19364d; }
+.account-page .account-avatar {
+    -fx-background-color: #e1eff6;
+    -fx-background-radius: 50;
+    -fx-min-width: 72;
+    -fx-min-height: 72;
+    -fx-pref-width: 72;
+    -fx-pref-height: 72;
+    -fx-alignment: center;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1c5578;
+}
+.account-page .account-card-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #19364d; }
+.account-page .account-section-title { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #19364d; }
+.account-page .account-key { -fx-font-size: 13px; -fx-text-fill: #5a6670; }
+.account-page .account-value { -fx-font-size: 13px; -fx-text-fill: #263744; }
+.account-page .account-muted { -fx-font-size: 12px; -fx-text-fill: #6d7881; }
+.account-page .separator .line { -fx-border-color: #d8e0e5; -fx-border-width: 1 0 0 0; }
+.account-page .separator:vertical .line { -fx-border-width: 0 1 0 0; }
+.account-page .account-accent { -fx-background-color: #829849; }
+.account-page .account-role-icon {
+    -fx-background-color: #e7f2f8;
+    -fx-background-radius: 50;
+    -fx-min-width: 70;
+    -fx-min-height: 70;
+    -fx-alignment: center;
+    -fx-font-size: 34px;
+    -fx-text-fill: #285c7f;
+}
+.account-content .account-body .button { -fx-padding: 11 17; -fx-cursor: hand; -fx-background-radius: 5; -fx-border-radius: 5; -fx-font-weight: bold; }
+.account-page .account-primary { -fx-background-color: #19364d; -fx-text-fill: white; }
+.account-page .account-primary:hover { -fx-background-color: #285471; }
+.account-page .account-outline { -fx-background-color: white; -fx-border-color: #19364d; -fx-text-fill: #19364d; }
+.account-page .account-outline:hover { -fx-background-color: #edf4f8; }
+.account-content .account-body .button:focused { -fx-effect: dropshadow(gaussian, #829849, 5, 0.4, 0, 0); }
+.account-page .account-tip { -fx-padding: 22; -fx-background-color: #e5f1f8; -fx-background-radius: 8; }
+.account-page .account-tip-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #19364d; }
+.account-page .account-signout { -fx-background-color: white; -fx-border-color: #ac433b; -fx-text-fill: #ac433b; }
+.account-page .account-signout:hover { -fx-background-color: #fff1ef; }
