@@ -130,7 +130,7 @@ public class DataLoaderTest {
     public void getSheltersTest_head() {
         ArrayList<Shelter> request = DataLoader.getShelters();
         assertFalse(request.isEmpty());
-        UUID id = UUID.fromString("f95ca0de-005d-4258-a5ba-ad82f2fc78ca");
+        UUID id = UUID.fromString("49640a3c-5c92-57d6-8987-8b315683bfa5"); 
         assertEquals(request.get(0).getId(), id);
     }
 
@@ -138,7 +138,7 @@ public class DataLoaderTest {
     public void getSheltersTest_tail() {
         ArrayList<Shelter> request = DataLoader.getShelters();
         assertFalse(request.isEmpty());
-        UUID id = UUID.fromString("40928a02-c346-4627-98a7-6a414c76f2be");
+        UUID id = UUID.fromString("c1bd41d4-1817-5dbc-8b12-db11e30bed5a");
         assertEquals(request.get(request.size() - 1).getId(), id);
     }
 
@@ -147,7 +147,7 @@ public class DataLoaderTest {
     public void getCoordinatorsTest_head() {
         ArrayList<Coordinator> request = DataLoader.getCoordinators();
         assertFalse(request.isEmpty());
-        UUID id = UUID.fromString("e749d25b-831a-4c60-a219-75b3f9d08642");
+        UUID id = UUID.fromString("d5277702-d252-47a4-bf62-abac2a5d3a88");
         assertEquals(request.get(0).getUserId(), id);
     }
 
@@ -155,7 +155,7 @@ public class DataLoaderTest {
     public void getCoordinatorsTest_tail() {
         ArrayList<Coordinator> request = DataLoader.getCoordinators();
         assertFalse(request.isEmpty());
-        UUID id = UUID.fromString("9b473d60-a815-42e9-967c-3f04b2d18a75");
+        UUID id = UUID.fromString("0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13");
         assertEquals(request.get(request.size() - 1).getUserId(), id);
     }
 

@@ -1,7 +1,7 @@
 [
   {
     "petCapacity": 0,
-    "pets": [],
+    "pets": [], 
     "hasPower": true,
     "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
     "accessibilityInfo": [

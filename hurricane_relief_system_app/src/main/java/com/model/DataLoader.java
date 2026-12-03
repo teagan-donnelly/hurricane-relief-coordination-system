@@ -213,13 +213,17 @@ public class DataLoader extends AppConstants {
             BufferedReader reader = getReaderFromFile(COORDINATOR_JSON, COORDINATOR_JUNIT);
             JSONArray coordinatorsJSON = (JSONArray)new JSONParser().parse(reader);
 
+            VolunteerManager volunteerManager = VolunteerManager.getInstance();
+
             for(int i = 0; i < coordinatorsJSON.size(); i++) {
+                System.out.println("test: ");
                 JSONObject coordinatorJSON = (JSONObject)coordinatorsJSON.get(i);
                 UserData data = getUserData(coordinatorJSON);
                 CoordinatorRole role = CoordinatorRole.valueOf(((String) coordinatorJSON.get(COORDINATOR_ROLE)).toUpperCase());
 
                 coordinators.add(new Coordinator(role, data.firstName, data.lastName, data.id, data.email, data.phone, data.userName, data.password,
-                          data.location, data.birthDate, data.notificationPreference, data.emergencyContacts, VolunteerManager.getInstance()));
+                          data.location, data.birthDate, data.notificationPreference, data.emergencyContacts, volunteerManager));
+                System.out.println(coordinators.get(i));
             }
 
         } catch (Exception e) {

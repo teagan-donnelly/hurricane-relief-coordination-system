@@ -1,47 +1,284 @@
 [
   {
-    "name": "Helping hands",
-    "id": "f95ca0de-005d-4258-a5ba-ad82f2fc78ca",
-    "admin": "e749d25b-831a-4c60-a219-75b3f9d08642",
-    "location": {
-      "latitude": "106.32",
-      "longitude": "45.89",
-      "streetAddress": "1234 somthington rd",
-      "apartmentNum": 0,
-      "city": "Riverdale",
-      "state": "sc",
-      "zipcode": "29229"
-    },
-    "currentOccupancy": 32,
-    "capacity": 50,
-    "petFriendly": "true",
+    "petCapacity": 0,
+    "pets": [], 
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
     "accessibilityInfo": [
-      "handicap accessible",
-      "able to serve vegitarian diet freindly meals"
+      "Wheelchair accessible"
     ],
-    "hasPower": "true",
+    "capacity": 120,
+    "name": "Memminger Elementary Shelter",
+    "petFriendly": false,
+    "location": {
+      "zipcode": "29401",
+      "streetAddress": "20 Beaufain Street",
+      "city": "Charleston",
+      "latitude": 32.7797,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.937
+    },
+    "petOccupancy": 0,
+    "id": "49640a3c-5c92-57d6-8987-8b315683bfa5",
+    "currentOccupancy": 40,
+    "hasMedicalStaff": true,
+    "occupants": [],
     "status": "OPEN"
   },
   {
-    "name": "trying times",
-    "id": "40928a02-c346-4627-98a7-6a414c76f2be",
-    "admin": "9b473d60-a815-42e9-967c-3f04b2d18a75",
-    "location": {
-      "latitude": "156.48",
-      "longitude": "20.15",
-      "streetAddress": "1589 sumsville dr",
-      "apartmentNum": 0,
-      "city": "oakhurst",
-      "state": "sc",
-      "zipcode": "29235"
-    },
-    "currentOccupancy": 5,
-    "capacity": 20,
-    "petFriendly": "false",
+    "petCapacity": 20,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
     "accessibilityInfo": [
-      "handicap accessible"
+      "Wheelchair accessible",
+      "Backup generator"
     ],
-    "hasPower": "true",
+    "capacity": 150,
+    "name": "Buist Academy Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29401",
+      "streetAddress": "103 Calhoun Street",
+      "city": "Charleston",
+      "latitude": 32.7837,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.9358
+    },
+    "petOccupancy": 0,
+    "id": "7900c7bb-85cc-541a-8ed0-86fdd109d887",
+    "currentOccupancy": 149,
+    "hasMedicalStaff": true,
+    "occupants": [],
     "status": "OPEN"
+  },
+  {
+    "petCapacity": 20,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
+    "accessibilityInfo": [
+      "Wheelchair accessible"
+    ],
+    "capacity": 140,
+    "name": "James Simons Elementary Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29403",
+      "streetAddress": "741 King Street",
+      "city": "Charleston",
+      "latitude": 32.7993,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.9468
+    },
+    "petOccupancy": 0,
+    "id": "141d27bf-9d6b-580a-aa8f-ba010687f058",
+    "currentOccupancy": 60,
+    "hasMedicalStaff": false,
+    "occupants": [],
+    "status": "OPEN"
+  },
+  {
+    "petCapacity": 20,
+    "pets": [
+      "Buddy (dog)"
+    ],
+    "hasPower": true,
+    "admin": "f9a3b046-1c25-4a68-8f4a-46bec4756404",
+    "accessibilityInfo": [
+      "Wheelchair accessible",
+      "Pet area",
+      "Nurse station"
+    ],
+    "capacity": 220,
+    "name": "Burke High School Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29403",
+      "streetAddress": "244 President Street",
+      "city": "Charleston",
+      "latitude": 32.792,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.9512
+    },
+    "petOccupancy": 1,
+    "id": "929ccc88-b6fe-5e18-ad08-c01631aedddd",
+    "currentOccupancy": 88,
+    "hasMedicalStaff": true,
+    "occupants": [
+      "Michael Carter, age 39",
+      "Emily Carter, age 37",
+      "Sophie Carter, age 8"
+    ],
+    "status": "OPEN"
+  },
+  {
+    "petCapacity": 20,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
+    "accessibilityInfo": [
+      "Wheelchair accessible",
+      "Pet area"
+    ],
+    "capacity": 300,
+    "name": "James Island Charter High School Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29412",
+      "streetAddress": "1000 Fort Johnson Road",
+      "city": "Charleston",
+      "latitude": 32.736,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.91
+    },
+    "petOccupancy": 0,
+    "id": "0b55dee5-3ed0-59d3-8465-edaf2b81e029",
+    "currentOccupancy": 120,
+    "hasMedicalStaff": true,
+    "occupants": [],
+    "status": "OPEN"
+  },
+  {
+    "petCapacity": 20,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
+    "accessibilityInfo": [
+      "Wheelchair accessible",
+      "Pet area"
+    ],
+    "capacity": 350,
+    "name": "West Ashley High School Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29414",
+      "streetAddress": "4060 West Wildcat Boulevard",
+      "city": "Charleston",
+      "latitude": 32.818,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -80.07
+    },
+    "petOccupancy": 0,
+    "id": "34a7647a-d626-579b-8fc1-2975b3fd4e51",
+    "currentOccupancy": 150,
+    "hasMedicalStaff": true,
+    "occupants": [],
+    "status": "OPEN"
+  },
+  {
+    "petCapacity": 20,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
+    "accessibilityInfo": [
+      "Wheelchair accessible"
+    ],
+    "capacity": 250,
+    "name": "School of the Arts Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29405",
+      "streetAddress": "5109 West Enterprise Street",
+      "city": "North Charleston",
+      "latitude": 32.877,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.994
+    },
+    "petOccupancy": 0,
+    "id": "7d7cd638-5972-5ef5-a46c-51e470507f07",
+    "currentOccupancy": 90,
+    "hasMedicalStaff": true,
+    "occupants": [],
+    "status": "OPEN"
+  },
+  {
+    "petCapacity": 0,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
+    "accessibilityInfo": [
+      "Wheelchair accessible"
+    ],
+    "capacity": 280,
+    "name": "North Charleston High School Shelter",
+    "petFriendly": false,
+    "location": {
+      "zipcode": "29405",
+      "streetAddress": "1087 East Montague Avenue",
+      "city": "North Charleston",
+      "latitude": 32.8836,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.98
+    },
+    "petOccupancy": 0,
+    "id": "b3fd5902-f90b-5d93-9d48-8f036535e96a",
+    "currentOccupancy": 200,
+    "hasMedicalStaff": true,
+    "occupants": [],
+    "status": "OPEN"
+  },
+  {
+    "petCapacity": 20,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
+    "accessibilityInfo": [
+      "Wheelchair accessible",
+      "Pet area"
+    ],
+    "capacity": 400,
+    "name": "Wando High School Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29466",
+      "streetAddress": "1000 Warrior Way",
+      "city": "Mount Pleasant",
+      "latitude": 32.856,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -79.824
+    },
+    "petOccupancy": 0,
+    "id": "da592a1c-b6a8-5288-84c9-b9856d7bde2d",
+    "currentOccupancy": 0,
+    "hasMedicalStaff": true,
+    "occupants": [],
+    "status": "CLOSED"
+  },
+  {
+    "petCapacity": 20,
+    "pets": [],
+    "hasPower": true,
+    "admin": "0b7e4c21-9d3a-4f6e-b8c5-2a1d7e9f4c13",
+    "accessibilityInfo": [
+      "Wheelchair accessible"
+    ],
+    "capacity": 300,
+    "name": "Stall High School Shelter",
+    "petFriendly": true,
+    "location": {
+      "zipcode": "29418",
+      "streetAddress": "3625 Ashley Phosphate Road",
+      "city": "North Charleston",
+      "latitude": 32.922,
+      "state": "SC",
+      "apartmentNum": 0,
+      "longitude": -80.048
+    },
+    "petOccupancy": 0,
+    "id": "c1bd41d4-1817-5dbc-8b12-db11e30bed5a",
+    "currentOccupancy": 300,
+    "hasMedicalStaff": true,
+    "occupants": [],
+    "status": "FULL"
   }
 ]
