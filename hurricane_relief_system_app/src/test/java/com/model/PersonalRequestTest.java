@@ -23,6 +23,11 @@ import org.junit.Test;
  * | addingAnotherPetKeepsExistingPets                   | A household bringing multiple pets should not lose an earlier pet when another is added.              |
  * | householdMembersAreSeparateForEachRequest           | Adding a member to one family's request should not change another family's request.                   |
  * | petsAreSeparateForEachRequest                       | Pets on one request should not appear on another request.                                             |
+ * | updatingHouseholdKeepsNewDetails                    | Editing the request should save the new household counts and entrance instructions.                   |
+ * | invalidHouseholdUpdateKeepsOriginalDetails          | A rejected count must leave the previous household information intact.                                |
+ * | updatingCompletedHouseholdIsRejected                | Completed assistance must remain part of the request history.                                         |
+ * | updatingCanceledHouseholdIsRejected                 | A canceled request should not be changed by the edit form.                                            |
+ * | updatingDeniedHouseholdIsRejected                   | A denied request should remain read-only.                                                             |
  * +-----------------------------------------------------+-------------------------------------------------------------------------------------------------------+
  */
 public class PersonalRequestTest {
@@ -69,6 +74,67 @@ public class PersonalRequestTest {
         assertEquals("Use the side entrance", request.getAccessInstructions());
         assertEquals(1, request.getPets());
         assertEquals(1, request.getChildren());
+    }
+
+    /**
+     * Tests that editing household information keeps all of the new details.
+     */
+    @Test
+    public void updatingHouseholdKeepsNewDetails() {
+        request.updateHousehold(4, "Use the back entrance", 2, 2);
+        assertEquals(4, request.getHouseholdSize());
+        assertEquals("Use the back entrance", request.getAccessInstructions());
+        assertEquals(2, request.getPets());
+        assertEquals(2, request.getChildren());
+    }
+
+    /**
+     * Tests that an invalid update leaves the household unchanged.
+     */
+    @Test
+    public void invalidHouseholdUpdateKeepsOriginalDetails() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            request.updateHousehold(1, "Changed entrance", 0, 2);
+        });
+        assertEquals(3, request.getHouseholdSize());
+        assertEquals("Use the side entrance", request.getAccessInstructions());
+        assertEquals(1, request.getPets());
+        assertEquals(1, request.getChildren());
+    }
+
+    /**
+     * Tests that a completed request cannot have its household edited.
+     */
+    @Test
+    public void updatingCompletedHouseholdIsRejected() {
+        PersonalRequest completed = new PersonalRequest(UUID.randomUUID(), requester,
+                AssistanceType.TRANSPORT, Urgency.URGENT_PRIORITY, RequestStatus.COMPLETED,
+                carterHome, 3, "Use the side entrance", 1, 1);
+        assertThrows(IllegalStateException.class, () -> {
+            completed.updateHousehold(4, "Changed entrance", 2, 2);
+        });
+    }
+
+    /**
+     * Tests that a canceled request cannot have its household edited.
+     */
+    @Test
+    public void updatingCanceledHouseholdIsRejected() {
+        request.cancelRequest();
+        assertThrows(IllegalStateException.class, () -> {
+            request.updateHousehold(4, "Changed entrance", 2, 2);
+        });
+    }
+
+    /**
+     * Tests that a denied request cannot have its household edited.
+     */
+    @Test
+    public void updatingDeniedHouseholdIsRejected() {
+        request.setRequestStatus(RequestStatus.DENIED);
+        assertThrows(IllegalStateException.class, () -> {
+            request.updateHousehold(4, "Changed entrance", 2, 2);
+        });
     }
 
     /**

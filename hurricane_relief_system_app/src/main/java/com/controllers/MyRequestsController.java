@@ -532,7 +532,7 @@ public class MyRequestsController {
     }
 
     /**
-     * Opens a read-only summary until the separate request-details screen is added.
+     * Shows the saved details and lets the owner edit an active personal request.
      */
     private void showRequestDetails(HelpRequest request) {
         User user = HurricaneReliefApplication.getInstance().getCurrentUser();
@@ -585,7 +585,23 @@ public class MyRequestsController {
         dialog.setTitle("Request Details");
         dialog.setHeaderText(getRequestNumber(request));
         dialog.getDialogPane().setContent(information);
-        dialog.showAndWait();
+        ButtonType edit = new ButtonType("Edit Request", ButtonBar.ButtonData.OTHER);
+        if (request instanceof PersonalRequest && request.getRequestStatus() != RequestStatus.COMPLETED
+                && request.getRequestStatus() != RequestStatus.CANCELED
+                && request.getRequestStatus() != RequestStatus.DENIED) {
+            dialog.getButtonTypes().add(0, edit);
+        }
+        if (dialog.showAndWait().orElse(ButtonType.OK) == edit) {
+            try {
+                App.openRequestForm(request.getRequestID());
+            } catch (IOException e) {
+                Alert error = new Alert(Alert.AlertType.ERROR);
+                styleDialog(error);
+                error.setHeaderText("The request form could not be opened.");
+                error.setContentText("Please try again.");
+                error.showAndWait();
+            }
+        }
     }
 
     /**
@@ -611,22 +627,12 @@ public class MyRequestsController {
     }
 
     /**
-     * Explains that the request form is not available yet.
+     * Opens the form for a new relief request.
      * @throws IOException if the sign-in screen cannot be loaded
      */
     @FXML
     private void createRequest() throws IOException {
-        if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
-            App.setRoot("login");
-            return;
-        }
-
-        Alert dialog = new Alert(Alert.AlertType.INFORMATION);
-        styleDialog(dialog);
-        dialog.setTitle("Create a Relief Request");
-        dialog.setHeaderText("The request form is not available yet.");
-        dialog.setContentText("You can view your existing requests on this page.");
-        dialog.showAndWait();
+        App.openRequestForm(null);
     }
 
     /**

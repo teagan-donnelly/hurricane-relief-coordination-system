@@ -425,12 +425,12 @@ public class HomeController {
     }
 
     /**
-     * Switches to sign-in so the user can request help.
+     * Opens the request form, or sign-in if nobody is logged in.
      * @throws IOException if the sign-in screen cannot be loaded
      */
     @FXML
     private void goRequestHelp() throws IOException {
-        App.setRoot("login");
+        App.openRequestForm(null);
     }
 
     /**

@@ -1,8 +1,11 @@
 package com.hurricane_relief_system;
 
 import java.io.IOException;
+import java.util.UUID;
 import com.controllers.MapController;
+import com.controllers.RequestFormController;
 import com.location.Address;
+import com.model.HurricaneReliefApplication;
 import javafx.application.Application;
 import javafx.application.HostServices;
 import javafx.fxml.FXMLLoader;
@@ -35,6 +38,19 @@ public class App extends Application {
     /** Changes the screen being displayed. */
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
+    }
+
+    /** Opens the request form, using the saved request when an ID is supplied. */
+    public static void openRequestForm(UUID requestID) throws IOException {
+        if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+            setRoot("login");
+            return;
+        }
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("request_form.fxml"));
+        Parent root = loader.load();
+        RequestFormController controller = loader.getController();
+        controller.loadRequest(requestID);
+        scene.setRoot(root);
     }
 
     /** Opens a resource link in the user's default browser. */

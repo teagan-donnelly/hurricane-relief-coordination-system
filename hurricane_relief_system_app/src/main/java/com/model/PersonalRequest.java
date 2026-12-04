@@ -102,6 +102,28 @@ public class PersonalRequest extends HelpRequest {
         return children;
     }
 
+    /**
+     * Updates household information without replacing the assigned request.
+     * @param householdSize number of people needing help
+     * @param accessInstructions instructions for reaching the household
+     * @param pets number of pets needing help
+     * @param children number of children needing help
+     */
+    public void updateHousehold(int householdSize, String accessInstructions, int pets, int children) {
+        if (getRequestStatus() == RequestStatus.CANCELED
+                || getRequestStatus() == RequestStatus.COMPLETED
+                || getRequestStatus() == RequestStatus.DENIED) {
+            throw new IllegalStateException("Cannot edit a closed request.");
+        }
+        if (householdSize < 1 || pets < 0 || children < 0 || children > householdSize) {
+            throw new IllegalArgumentException("Check the household and pet counts.");
+        }
+        this.householdSize = householdSize;
+        this.accessInstructions = accessInstructions;
+        this.pets = pets;
+        this.children = children;
+    }
+
         /**
      * Adds a household member, e.g. "Sophie Carter, age 8".
      * @param member the member's name and age

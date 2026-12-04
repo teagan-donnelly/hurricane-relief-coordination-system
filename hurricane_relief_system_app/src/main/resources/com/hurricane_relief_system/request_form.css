@@ -1,0 +1,138 @@
+/* Request forms reuse the shared navigation, colors, and type. */
+.request-form-page .form-section {
+    -fx-background-color: white;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 32;
+}
+.request-form-page .section-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -hr-navy-900;
+    -fx-font-size: 16px;
+    -fx-alignment: center-left;
+    -fx-padding: 16 12;
+    -fx-min-height: 48px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.request-form-page .section-link:hover,
+.request-form-page .section-link:focused {
+    -fx-background-color: -hr-blue-50;
+}
+.request-form-page .text-field,
+.request-form-page .text-area,
+.request-form-page .combo-box {
+    -fx-font-family: "Public Sans";
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-neutral-800;
+    -fx-prompt-text-fill: #66727f;
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #8b9aab;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-highlight-fill: -hr-blue-700;
+    -fx-highlight-text-fill: white;
+}
+.request-form-page .text-field,
+.request-form-page .combo-box {
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+}
+.request-form-page .text-field { -fx-padding: 10 12; }
+.request-form-page .text-area { -fx-padding: 4; }
+.request-form-page .text-area .content {
+    -fx-background-color: white;
+    -fx-padding: 8;
+}
+.request-form-page .text-field:focused,
+.request-form-page .text-area:focused,
+.request-form-page .combo-box:focused {
+    -fx-border-color: -hr-blue-700;
+    -fx-border-width: 2;
+    -fx-border-insets: -1;
+}
+.request-form-page .combo-box .list-cell {
+    -fx-padding: 10 12;
+    -fx-text-fill: -hr-neutral-800;
+}
+.request-form-page .check-box {
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-neutral-800;
+    -fx-min-height: 44px;
+}
+.request-form-page .check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #8b9aab;
+    -fx-border-radius: 3;
+    -fx-padding: 5;
+}
+.request-form-page .check-box:selected .box { -fx-background-color: -hr-navy-900; }
+.request-form-page .check-box:selected .mark { -fx-background-color: white; }
+.request-form-page .check-box:focused .box { -fx-border-color: -hr-blue-700; -fx-border-width: 2; }
+.request-form-page .urgent-notice {
+    -fx-background-color: -hr-amber-50;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+.request-form-page .photo-picker {
+    -fx-background-color: -hr-neutral-50;
+    -fx-background-radius: 8;
+    -fx-border-color: #8b9aab;
+    -fx-border-radius: 8;
+    -fx-border-style: segments(6, 4);
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-navy-900;
+    -fx-padding: 28 20;
+    -fx-min-height: 100px;
+    -fx-cursor: hand;
+}
+.request-form-page .photo-picker:hover,
+.request-form-page .photo-picker:focused { -fx-background-color: -hr-blue-50; -fx-border-color: -hr-blue-700; }
+.request-form-page .form-secondary {
+    -fx-background-color: white;
+    -fx-border-color: -hr-navy-900;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-min-height: 48px;
+    -fx-font-size: 16px;
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-text-fill: -hr-navy-900;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+}
+.request-form-page .form-secondary:hover,
+.request-form-page .form-secondary:focused { -fx-background-color: -hr-blue-50; -fx-border-width: 2; }
+.request-form-page .form-text-button {
+    -fx-background-color: transparent;
+    -fx-font-size: 14px;
+    -fx-text-fill: -hr-blue-700;
+    -fx-underline: true;
+    -fx-min-height: 44px;
+    -fx-padding: 8 0;
+    -fx-cursor: hand;
+}
+.request-form-page .form-text-button:focused { -fx-border-color: -hr-blue-700; }
+.request-form-page .review-summary {
+    -fx-border-color: -hr-neutral-200 transparent transparent transparent;
+    -fx-padding: 20 0 0 0;
+}
+.request-form-page .form-error {
+    -fx-background-color: -hr-red-50;
+    -fx-background-radius: 6;
+    -fx-text-fill: -hr-red-600;
+    -fx-font-size: 16px;
+    -fx-padding: 16;
+}
+.request-form-page.form-narrow .form-section { -fx-padding: 24; }
+.request-form-page.form-narrow .h1 { -fx-font-size: 28px; }
+.request-form-page.form-narrow .body-large { -fx-font-size: 16px; }
+.request-form-page.form-narrow .form-header {
+    -fx-min-height: 236px;
+    -fx-pref-height: 236px;
+    -fx-max-height: 236px;
+}
+.request-form-page.form-narrow .form-actions { -fx-spacing: 10; }
+.request-form-page.form-narrow .requests-primary { -fx-font-size: 14px; -fx-padding: 12 16; }
+.request-form-page.form-narrow .form-secondary { -fx-font-size: 14px; -fx-padding: 12 16; }
