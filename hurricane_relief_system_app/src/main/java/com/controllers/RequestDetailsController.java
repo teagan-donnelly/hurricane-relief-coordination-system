@@ -3,6 +3,7 @@ package com.controllers;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import com.model.PersonalRequest;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -48,7 +49,8 @@ public class RequestDetailsController {
         RequestViewData.ShelterInfo shelter = request.shelter();
         shelterName.setText(shelter == null ? "Not yet assigned" : value(shelter.name(), "Not provided"));
         shelterAddress.setText(shelter == null ? "" : value(shelter.address(), "Address not provided"));
-        editButton.setDisable(request.status().isHistory());
+        editButton.setDisable(request.status().isHistory()
+                || !(request.modelRequest() instanceof PersonalRequest));
         cancelButton.setDisable(request.status().isHistory());
         renderTimeline();
     }

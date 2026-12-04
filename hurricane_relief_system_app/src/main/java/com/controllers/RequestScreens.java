@@ -44,7 +44,11 @@ public final class RequestScreens {
     }
 
     public void edit(RequestViewData request) {
-        showInformation("Edit request", "Request editing is not available yet.");
+        try {
+            App.openRequestForm(request.modelRequest().getRequestID());
+        } catch (IOException exception) {
+            showError("Could not open the edit request form.", exception);
+        }
     }
 
     public void cancel(RequestViewData request) {

@@ -3,6 +3,7 @@ package com.hurricane_relief_system;
 import com.controllers.MapController;
 import com.controllers.MyRequestsController;
 import com.controllers.RequestDetailsController;
+import com.controllers.RequestFormController;
 import com.controllers.RequestScreens;
 import com.controllers.RequestViewData;
 import com.controllers.ResourcesController;
@@ -31,6 +32,7 @@ import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -95,6 +97,19 @@ public class App extends Application {
      */
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
+    }
+
+    /** Opens the personal request form, using the saved request when an ID is supplied. */
+    public static void openRequestForm(UUID requestID) throws IOException {
+        if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+            setRoot("login");
+            return;
+        }
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("request_form.fxml"));
+        Parent root = loader.load();
+        RequestFormController controller = loader.getController();
+        controller.loadRequest(requestID);
+        scene.setRoot(root);
     }
 
     /** Updates the navigation account button to reflect the current sign-in state. */
@@ -162,8 +177,18 @@ public class App extends Application {
     }
 
     /** Opens details for a request from the signed-in user's request list. */
-    public static void showRequestDetails(RequestViewData request) {
+    public static void showRequestDetails(HelpRequest helpRequest) {
         try {
+            User currentUser = HurricaneReliefApplication.getInstance().getCurrentUser();
+            if (currentUser == null) {
+                setRoot("login");
+                return;
+            }
+            if (helpRequest == null || helpRequest.getUser() == null
+                    || !currentUser.getUserId().equals(helpRequest.getUser().getUserId())) {
+                showMyRequests();
+                return;
+            }
             FXMLLoader loader = new FXMLLoader(App.class.getResource("request-details.fxml"));
             Parent detailsScreen = loader.load();
             RequestDetailsController controller = loader.getController();

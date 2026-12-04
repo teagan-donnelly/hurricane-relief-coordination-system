@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root" minWidth="0.0" prefWidth="1440.0" prefHeight="1000.0"
+            styleClass="resources-page,requests-page,request-form-page" xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.RequestFormController">
+   <stylesheets>
+      <URL value="@resources.css" />
+      <URL value="@my_requests.css" />
+      <URL value="@request_form.css" />
+   </stylesheets>
+   <center>
+      <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+         <content>
+            <VBox fx:id="pageContent" minWidth="0.0" fillWidth="true" styleClass="requests-content">
+               <children>
+                  <GridPane fx:id="navBar" alignment="CENTER" styleClass="nav-bar" minWidth="0.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <ImageView fitWidth="48.0" fitHeight="34.0" preserveRatio="true">
+                                 <image><Image url="@images/resources/logo-wave@2x.png" /></image>
+                              </ImageView>
+                              <VBox fx:id="brandName" alignment="CENTER_LEFT" spacing="2.0">
+                                 <children>
+                                    <Label styleClass="nav-brand-name" text="Hurricane Relief" />
+                                    <Label styleClass="body-small,muted" text="Coordination System" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox fx:id="navLinks" alignment="CENTER" spacing="40.0" GridPane.columnIndex="1">
+                           <children>
+                              <Button text="Home" styleClass="nav-link" onAction="#goHome" mnemonicParsing="false" />
+                              <Button text="Request Help" styleClass="nav-link,nav-link-active" onAction="#createRequest" mnemonicParsing="false" />
+                              <Button text="My Requests" styleClass="nav-link" onAction="#goMyRequests" mnemonicParsing="false" />
+                              <Button text="Resources" styleClass="nav-link" onAction="#goResources" mnemonicParsing="false" />
+                           </children>
+                        </HBox>
+                        <Button fx:id="accountButton" text="My Account" styleClass="account-button" onAction="#showAccount"
+                                mnemonicParsing="false" graphicTextGap="8.0" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+                           <graphic>
+                              <ImageView fitWidth="20.0" fitHeight="20.0" preserveRatio="true">
+                                 <image><Image url="@images/resources/user@2x.png" /></image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </GridPane>
+                  <StackPane styleClass="page-header,form-header" minHeight="180.0" prefHeight="180.0" maxHeight="180.0">
+                     <children>
+                        <Pane fx:id="photoPane" minHeight="180.0" prefHeight="180.0" maxHeight="180.0"
+                              minWidth="0.0" prefWidth="620.0" maxWidth="620.0" StackPane.alignment="CENTER_RIGHT">
+                           <children>
+                              <ImageView fx:id="headerPhoto" fitWidth="620.0" fitHeight="180.0">
+                                 <image><Image url="@images/login-banner.jpg" /></image>
+                              </ImageView>
+                              <Region fx:id="photoTint" styleClass="requests-photo-tint" prefWidth="620.0" prefHeight="180.0" />
+                              <Region fx:id="photoFade" styleClass="photo-fade" prefWidth="240.0" prefHeight="180.0" />
+                           </children>
+                        </Pane>
+                        <VBox fx:id="headerText" alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label fx:id="breadcrumb" text="Home  /  Request Help" styleClass="body-small,muted" wrapText="true" minHeight="-Infinity" />
+                              <Label fx:id="pageTitle" text="Create a Relief Request" styleClass="h1" wrapText="true" minHeight="-Infinity" />
+                              <Label fx:id="pageDescription" text="Provide details about your situation so we can connect you with the right support."
+                                     styleClass="body-large" wrapText="true" minHeight="-Infinity" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </StackPane>
+                  <GridPane fx:id="mainContent" minWidth="0.0" hgap="32.0" alignment="TOP_LEFT">
+                     <children>
+                        <VBox fx:id="sectionLinks" spacing="12.0" minWidth="0.0" GridPane.valignment="TOP">
+                           <children>
+                              <Button text="1   Request Details" onAction="#showDetails" styleClass="section-link" maxWidth="Infinity" mnemonicParsing="false" />
+                              <Button text="2   Location" onAction="#showLocation" styleClass="section-link" maxWidth="Infinity" mnemonicParsing="false" />
+                              <Button text="3   Household" onAction="#showHousehold" styleClass="section-link" maxWidth="Infinity" mnemonicParsing="false" />
+                              <Button text="4   Additional Needs" onAction="#showNeeds" styleClass="section-link" maxWidth="Infinity" mnemonicParsing="false" />
+                              <Button text="5   Review &amp; Submit" onAction="#showReview" styleClass="section-link" maxWidth="Infinity" mnemonicParsing="false" />
+                              <Label text="* Required field" styleClass="body-small,muted" />
+                           </children>
+                        </VBox>
+                        <VBox fx:id="form" spacing="24.0" minWidth="0.0" fillWidth="true" GridPane.columnIndex="1">
+                           <children>
+                              <VBox fx:id="detailsSection" spacing="24.0" minWidth="0.0" styleClass="form-section">
+                                 <children>
+                                    <Label text="Request Details" styleClass="h2" wrapText="true" minHeight="-Infinity" />
+                                    <Label text="* Required fields" styleClass="body-small,muted" />
+                                    <VBox spacing="8.0" minWidth="0.0">
+                                       <children>
+                                          <Label text="Type of Assistance *" styleClass="label-text" />
+                                          <ComboBox fx:id="assistance" promptText="Select an option" maxWidth="Infinity" minWidth="0.0" accessibleText="Type of assistance, required" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" minWidth="0.0">
+                                       <children>
+                                          <Label text="Description of Need *" styleClass="label-text" />
+                                          <TextArea fx:id="description" promptText="Describe your situation and the assistance you need, including transportation."
+                                                    wrapText="true" prefRowCount="4" minWidth="0.0" accessibleText="Description of need, required" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" styleClass="urgent-notice" minWidth="0.0">
+                                       <children>
+                                          <CheckBox fx:id="urgent" text="This is an urgent request" wrapText="true" mnemonicParsing="false" />
+                                          <Label text="Check this if anyone is injured, trapped, or without safe shelter, water, or medication. For a life-threatening emergency, call 911."
+                                                 wrapText="true" styleClass="body-small" minHeight="-Infinity" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="locationSection" spacing="24.0" minWidth="0.0" styleClass="form-section">
+                                 <children>
+                                    <Label text="Location Information" styleClass="h2" wrapText="true" minHeight="-Infinity" />
+                                    <Label text="Your saved address is filled in. Change it if you need help somewhere else." wrapText="true" styleClass="body-small,muted" minHeight="-Infinity" />
+                                    <GridPane fx:id="locationFields" hgap="20.0" vgap="20.0" minWidth="0.0">
+                                       <children>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="Street Address *" styleClass="label-text" />
+                                                <TextField fx:id="street" promptText="Street address" minWidth="0.0" accessibleText="Street address, required" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="Apartment Number (optional)" styleClass="label-text" wrapText="true" minHeight="-Infinity" />
+                                                <TextField fx:id="apartment" promptText="e.g. 12" minWidth="0.0" accessibleText="Apartment number, optional" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="City *" styleClass="label-text" />
+                                                <TextField fx:id="city" promptText="City" minWidth="0.0" accessibleText="City, required" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="State *" styleClass="label-text" />
+                                                <ComboBox fx:id="state" promptText="Select a state" maxWidth="Infinity" minWidth="0.0" accessibleText="State, required" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="ZIP Code *" styleClass="label-text" />
+                                                <TextField fx:id="zip" promptText="5-digit ZIP" minWidth="0.0" accessibleText="ZIP code, required" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </GridPane>
+                                    <VBox spacing="8.0" minWidth="0.0">
+                                       <children>
+                                          <Label text="Access Instructions (optional)" styleClass="label-text" />
+                                          <TextArea fx:id="access" promptText="Gate code, unit letter, landmarks, or safest entrance" wrapText="true" prefRowCount="2" minWidth="0.0" accessibleText="Access instructions, optional" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="householdSection" spacing="24.0" minWidth="0.0" styleClass="form-section">
+                                 <children>
+                                    <Label text="Household Information" styleClass="h2" wrapText="true" minHeight="-Infinity" />
+                                    <GridPane fx:id="householdFields" hgap="20.0" vgap="20.0" minWidth="0.0">
+                                       <children>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="Total People *" styleClass="label-text" />
+                                                <TextField fx:id="people" text="1" minWidth="0.0" accessibleText="Total people needing assistance, required" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="Children (0-17) *" styleClass="label-text" />
+                                                <TextField fx:id="children" text="0" minWidth="0.0" accessibleText="Number of children, required" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0" minWidth="0.0">
+                                             <children>
+                                                <Label text="Number of Pets *" styleClass="label-text" />
+                                                <TextField fx:id="pets" text="0" minWidth="0.0" accessibleText="Number of pets, required" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </GridPane>
+                                    <VBox spacing="8.0" minWidth="0.0">
+                                       <children>
+                                          <Label text="Household Members (name and age) *" styleClass="label-text" wrapText="true" minHeight="-Infinity" />
+                                          <Label text="One person per line, including yourself." styleClass="body-small,muted" wrapText="true" minHeight="-Infinity" />
+                                          <TextArea fx:id="members" promptText="e.g. John Carter (38). Add one person per line." wrapText="true" prefRowCount="4" minWidth="0.0" accessibleText="Household members and ages, one person per line, required" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="needsSection" spacing="24.0" minWidth="0.0" styleClass="form-section">
+                                 <children>
+                                    <Label text="Additional Needs" styleClass="h2" wrapText="true" minHeight="-Infinity" />
+                                    <VBox spacing="8.0" minWidth="0.0">
+                                       <children>
+                                          <Label text="Medical Needs (optional)" styleClass="label-text" />
+                                          <TextArea fx:id="medical" promptText="Conditions, medications, mobility support, or medical equipment needed" wrapText="true" prefRowCount="3" minWidth="0.0" accessibleText="Medical needs, optional" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" minWidth="0.0">
+                                       <children>
+                                          <Label text="Pets Requiring Assistance" styleClass="label-text" wrapText="true" minHeight="-Infinity" />
+                                          <Label text="One pet per line. Leave empty if you have no pets." styleClass="body-small,muted" wrapText="true" minHeight="-Infinity" />
+                                          <TextArea fx:id="petNames" promptText="Buddy (dog, Labrador, 4 years old)" wrapText="true" prefRowCount="3" minWidth="0.0" accessibleText="Pets requiring assistance, one pet per line" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="10.0" minWidth="0.0">
+                                       <children>
+                                          <Label text="Attach a Photo (optional)" styleClass="label-text" />
+                                          <Button fx:id="photoButton" text="Drop a photo here, or click to browse" onAction="#choosePhoto" maxWidth="Infinity" minWidth="0.0" wrapText="true" mnemonicParsing="false" styleClass="photo-picker" />
+                                          <Label text="JPG or PNG, up to 10 MB. The original image stays on this computer." styleClass="body-small,muted" wrapText="true" minHeight="-Infinity" />
+                                          <Label fx:id="photoName" text="No photo attached" wrapText="true" minWidth="0.0" minHeight="-Infinity" styleClass="body-small" />
+                                          <Button fx:id="removePhotoButton" text="Remove Photo" onAction="#removePhoto" mnemonicParsing="false" styleClass="form-text-button" visible="false" managed="false" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                              <VBox fx:id="reviewSection" spacing="20.0" minWidth="0.0" styleClass="form-section">
+                                 <children>
+                                    <Label text="Review &amp; Submit" styleClass="h2" wrapText="true" minHeight="-Infinity" />
+                                    <Label text="Check your information before saving. You can edit an active request from My Requests." wrapText="true" styleClass="body" minHeight="-Infinity" />
+                                    <Label text="Contact Information" styleClass="h3" />
+                                    <Label fx:id="contact" wrapText="true" minHeight="-Infinity" styleClass="body" />
+                                    <Label fx:id="review" wrapText="true" minWidth="0.0" minHeight="-Infinity" styleClass="body,review-summary" />
+                                    <Label fx:id="errorMessage" wrapText="true" minWidth="0.0" minHeight="-Infinity" styleClass="form-error" visible="false" managed="false" />
+                                    <Label fx:id="saveMessage" wrapText="true" minHeight="-Infinity" styleClass="body" visible="false" managed="false" />
+                                    <HBox spacing="16.0" alignment="CENTER_RIGHT" minWidth="0.0" styleClass="form-actions">
+                                       <children>
+                                          <Button text="Cancel" onAction="#goMyRequests" styleClass="form-secondary" mnemonicParsing="false" />
+                                          <Button fx:id="saveButton" text="Submit Request" onAction="#saveRequest" styleClass="requests-primary" mnemonicParsing="false" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </GridPane>
+                  <GridPane fx:id="footer" styleClass="site-footer" vgap="20.0">
+                     <columnConstraints>
+                        <ColumnConstraints percentWidth="60.0" />
+                        <ColumnConstraints percentWidth="40.0" />
+                     </columnConstraints>
+                     <children>
+                        <VBox fx:id="footerText" spacing="4.0">
+                           <children>
+                              <Label text="Hurricane Relief Coordination System" styleClass="footer-title" wrapText="true" />
+                              <Label text="In a life-threatening emergency, always call 911." wrapText="true" />
+                           </children>
+                        </VBox>
+                        <HBox fx:id="footerLinks" alignment="CENTER_RIGHT" spacing="28.0" GridPane.columnIndex="1">
+                           <children>
+                              <Label text="Accessibility" />
+                              <Label text="Privacy" />
+                              <Label text="Contact Us" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </GridPane>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>
