@@ -22,13 +22,13 @@ public class MyAccountController {
 
     private AccountViewData account;
     private Consumer<AccountViewData> editHandler =
-        data -> showMessage("Connect Edit Profile to your account editor.");
+        data -> showMessage("Profile editing is coming soon.");
     private Runnable passwordHandler =
-        () -> showMessage("Connect Change Password to your password change screen.");
+        () -> showMessage("Password changes are coming soon.");
     private Consumer<AccountViewData> volunteerHandler =
-        data -> showMessage("Connect this button to volunteer registration.");
+        data -> showMessage("Volunteer registration is coming soon.");
     private Consumer<AccountViewData> coordinatorHandler =
-        data -> showMessage("Connect this button to coordinator registration.");
+        data -> showMessage("Coordinator applications are coming soon.");
     private Runnable signOutHandler =
         () -> showMessage("Connect Sign Out to your session manager and login screen. You are still signed in.");
 

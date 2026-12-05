@@ -26,7 +26,7 @@
   inside resultsList is a design-time sample so the layout previews in
   Scene Builder.
 -->
-<BorderPane fx:id="root" prefHeight="900.0" prefWidth="1440.0" styleClass="resources-page,shelter-search-page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterSearchController">
+<BorderPane fx:id="root" prefHeight="900.0" prefWidth="1440.0" styleClass="resources-page,shelter-search-page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ShelterSearchController">
    <stylesheets>
       <URL value="@resources.css" />
       <URL value="@shelter-search.css" />

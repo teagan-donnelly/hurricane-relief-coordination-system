@@ -15,7 +15,7 @@
   minWidth="0.0"
   minHeight="0.0"
   alignment="CENTER"
-  style="-fx-background-color: #466669;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+  style="-fx-background-color: #466669;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="com.controllers.SplashController">
   <children>
     <Group>
