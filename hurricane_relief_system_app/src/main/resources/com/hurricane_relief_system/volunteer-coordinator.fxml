@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="com.controllers.VolunteerCoordinatorController" styleClass="resources-page,coordinator-page" prefWidth="1440" prefHeight="900">
+ <stylesheets><URL value="@resources.css"/><URL value="@coordinator.css"/></stylesheets>
+ <top><fx:include fx:id="navigation" source="navigation.fxml"/></top>
+ <center><ScrollPane fitToWidth="true" styleClass="resources-scroll" hbarPolicy="AS_NEEDED">
+  <content><VBox minWidth="820">
+   <VBox spacing="10" styleClass="coordinator-hero">
+    <Label text="Home / Coordinator Dashboard" styleClass="body-small,muted"/>
+    <Label text="Volunteer Coordination" styleClass="h1"/>
+    <Label text="Connect requests with qualified volunteers and follow the response." wrapText="true" styleClass="body-large"/>
+    <HBox spacing="12" alignment="CENTER_LEFT"><Label fx:id="welcome" styleClass="body-small"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="coordinator-secondary"/><Button text="Sign Out" onAction="#signOut" styleClass="coordinator-secondary"/></HBox>
+   </VBox>
+   <VBox spacing="24" styleClass="coordinator-body">
+    <Label fx:id="feedback" visible="false" managed="false" wrapText="true" styleClass="coordinator-message"/>
+<HBox spacing="16"><VBox spacing="8" styleClass="coordinator-stat" HBox.hgrow="ALWAYS"><Label text="Pending requests" styleClass="body-small,muted"/><Label fx:id="pendingCount" text="0" styleClass="h2"/></VBox><VBox spacing="8" styleClass="coordinator-stat" HBox.hgrow="ALWAYS"><Label text="Active requests" styleClass="body-small,muted"/><Label fx:id="activeCount" text="0" styleClass="h2"/></VBox><VBox spacing="8" styleClass="coordinator-stat" HBox.hgrow="ALWAYS"><Label text="Active volunteers" styleClass="body-small,muted"/><Label fx:id="volunteerCount" text="0" styleClass="h2"/></VBox><VBox spacing="8" styleClass="coordinator-stat" HBox.hgrow="ALWAYS"><Label text="Inactive volunteers" styleClass="body-small,muted"/><Label fx:id="inactiveCount" text="0" styleClass="h2"/></VBox></HBox><TabPane tabClosingPolicy="UNAVAILABLE" styleClass="coordinator-tabs">
+ <tabs>
+  <Tab text="Pending Requests"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Review requests and choose a qualified responder. Highest urgency appears first." wrapText="true" styleClass="body-small,muted"/><TableView fx:id="pendingTable" prefHeight="440" minHeight="250"/></VBox></Tab>
+  <Tab text="Active Requests"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Track requests that have moved into response." styleClass="body-small,muted"/><TableView fx:id="activeTable" prefHeight="440" minHeight="250"/></VBox></Tab>
+  <Tab text="Active Volunteers"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Volunteers marked available or currently dispatched. Only verified, available responders can be assigned." wrapText="true" styleClass="body-small,muted"/><TableView fx:id="volunteerTable" prefHeight="440" minHeight="250"/></VBox></Tab>
+  <Tab text="Inactive Volunteers"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Volunteers marked unavailable and not currently dispatched." styleClass="body-small,muted"/><TableView fx:id="inactiveTable" prefHeight="440" minHeight="250"/></VBox></Tab>
+ </tabs>
+</TabPane>
+   </VBox>
+   <fx:include source="footer.fxml"/>
+  </VBox></content>
+ </ScrollPane></center>
+</BorderPane>

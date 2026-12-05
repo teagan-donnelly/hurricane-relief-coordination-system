@@ -136,3 +136,12 @@
 .request-form-page.form-narrow .form-actions { -fx-spacing: 10; }
 .request-form-page.form-narrow .requests-primary { -fx-font-size: 14px; -fx-padding: 12 16; }
 .request-form-page.form-narrow .form-secondary { -fx-font-size: 14px; -fx-padding: 12 16; }
+
+/* The edit form shares the create form's persistent navigation behavior. */
+.request-form-page .section-link.selected-step,
+.request-form-page .section-link.selected-step:hover,
+.request-form-page .section-link.selected-step:focused {
+    -fx-background-color: -hr-navy-900;
+    -fx-text-fill: white;
+    -fx-font-family: "Public Sans SemiBold";
+}
