@@ -12,6 +12,8 @@ import com.controllers.ShelterSearchController;
 import com.controllers.VolunteerAssignmentController;
 import com.controllers.NotificationsController;
 import com.location.Address;
+import com.model.Coordinator;
+import com.model.CoordinatorRole;
 import com.model.HurricaneReliefApplication;
 import com.model.HelpRequest;
 import com.model.RequestManager;
@@ -279,6 +281,12 @@ public class App extends Application {
     public static void showSignedInHome() throws IOException {
         if (getCurrentVolunteer() != null) {
             showVolunteerDashboard();
+        } else if (HurricaneReliefApplication.getInstance().getCurrentUser() instanceof Coordinator
+                && ((Coordinator) HurricaneReliefApplication.getInstance().getCurrentUser()).getRole()
+                        == CoordinatorRole.VOLUNTEER) {
+            // Volunteer coordinators start on their volunteer list. Aid and shelter coordinators
+            // go to Home until their dashboards are added.
+            showAccountScreen("volunteer-admin");
         } else {
             setRoot("home");
         }
