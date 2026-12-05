@@ -174,6 +174,7 @@ public class App extends Application {
         controller.setAccountData(AccountViewData.from(currentUser));
         controller.setEditProfileHandler(data -> showEditAccount(false));
         controller.setChangePasswordHandler(() -> showEditAccount(true));
+        controller.setVolunteerRegistrationHandler(data -> showAccountScreen("volunteer-registration"));
         controller.setSignOutHandler(() -> {
             HurricaneReliefApplication.getInstance().logout();
             try {
@@ -207,6 +208,22 @@ public class App extends Application {
             scene.setRoot(root);
         } catch (IOException exception) {
             showNavigationError("Could not open Edit Profile.", exception);
+        }
+    }
+
+    /**
+     * Opens one of the account screens, like volunteer registration, for the signed-in user.
+     * @param fxml the screen to open
+     */
+    public static void showAccountScreen(String fxml) {
+        try {
+            if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+                setRoot("login");
+                return;
+            }
+            setRoot(fxml);
+        } catch (IOException exception) {
+            showNavigationError("Could not open " + fxml.replace('-', ' ') + ".", exception);
         }
     }
 

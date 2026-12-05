@@ -1,7 +1,13 @@
 package com.hurricane_relief_system;
 
+import com.model.AidRequester;
+import com.model.Coordinator;
+import com.model.CoordinatorRole;
+import com.model.Credential;
 import com.model.Location;
 import com.model.User;
+import com.model.Volunteer;
+import com.model.VolunteerManager;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,6 +29,18 @@ public final class AccountViewData {
     private final String notificationPreference;
     private final String userId;
     private final List<EmergencyContact> emergencyContacts;
+    private final String roleName;
+    private final boolean requester;
+    private final boolean volunteer;
+    private final boolean coordinator;
+    private final boolean reviewer;
+    private final String approvalStatus;
+    private final String availability;
+    private final String travelDistance;
+    private final String skills;
+    private final String credentials;
+    private final String supplies;
+    private final String volunteerHours;
 
     private AccountViewData(User user) {
         firstName = user.getFirstName();
@@ -54,6 +72,50 @@ public final class AccountViewData {
             }
         }
         emergencyContacts = Collections.unmodifiableList(contacts);
+
+        requester = user instanceof AidRequester;
+        volunteer = user instanceof Volunteer;
+        coordinator = user instanceof Coordinator;
+        CoordinatorRole role = coordinator ? ((Coordinator) user).getRole() : null;
+        reviewer = role == CoordinatorRole.AID || role == CoordinatorRole.VOLUNTEER;
+        roleName = roleName(user, role);
+
+        // The volunteer manager has the newest approval and credential status.
+        Volunteer live = null;
+        if (volunteer) {
+            live = (Volunteer) user;
+            for (Volunteer saved : VolunteerManager.getInstance().getVolunteers()) {
+                if (saved.getUserId().equals(user.getUserId())) {
+                    live = saved;
+                }
+            }
+        }
+        if (live != null) {
+            approvalStatus = live.isVerified() ? "Approved" : "Pending coordinator review";
+            availability = live.isAvailability() ? "Available" : "Not available";
+            travelDistance = live.getTravelDistance() > 0
+                    ? String.format("%.0f miles", live.getTravelDistance()) : "No limit";
+            skills = join(live.getSkills());
+            ArrayList<String> credentialText = new ArrayList<>();
+            if (live.getCredentials() != null) {
+                for (Credential credential : live.getCredentials()) {
+                    if (credential != null && credential.getType() != null) {
+                        credentialText.add(words(credential.getType().name()) + " (" + credential.getStatus() + ")");
+                    }
+                }
+            }
+            credentials = join(credentialText);
+            supplies = join(live.getSupplies());
+            volunteerHours = String.format("%.1f hours", live.getVolunteerHours());
+        } else {
+            approvalStatus = null;
+            availability = null;
+            travelDistance = null;
+            skills = null;
+            credentials = null;
+            supplies = null;
+            volunteerHours = null;
+        }
     }
 
     public static AccountViewData from(User user) {
@@ -77,6 +139,47 @@ public final class AccountViewData {
     public String notificationPreference() { return notificationPreference; }
     public String userId() { return userId; }
     public List<EmergencyContact> emergencyContacts() { return emergencyContacts; }
+    /** @return the account type shown under the user's name, like "Volunteer" */
+    public String roleName() { return roleName; }
+    /** @return true for aid requester accounts */
+    public boolean isRequester() { return requester; }
+    /** @return true for volunteer accounts */
+    public boolean isVolunteer() { return volunteer; }
+    /** @return true for coordinator accounts */
+    public boolean isCoordinator() { return coordinator; }
+    /** @return true for aid and volunteer coordinators, who review volunteers */
+    public boolean canReviewVolunteers() { return reviewer; }
+    public String approvalStatus() { return approvalStatus; }
+    public String availability() { return availability; }
+    public String travelDistance() { return travelDistance; }
+    public String skills() { return skills; }
+    public String credentials() { return credentials; }
+    public String supplies() { return supplies; }
+    public String volunteerHours() { return volunteerHours; }
+
+    private static String roleName(User user, CoordinatorRole role) {
+        if (user instanceof Volunteer) return "Volunteer";
+        if (role == CoordinatorRole.AID) return "Aid Coordinator";
+        if (role == CoordinatorRole.VOLUNTEER) return "Volunteer Coordinator";
+        if (role == CoordinatorRole.SHELTER) return "Shelter Coordinator";
+        if (user instanceof Coordinator) return "Coordinator";
+        return "Aid Requester";
+    }
+
+    private static String join(List<String> values) {
+        if (values == null || values.isEmpty()) return null;
+        return String.join(", ", values);
+    }
+
+    private static String words(String enumName) {
+        String[] parts = enumName.toLowerCase().split("_");
+        StringBuilder text = new StringBuilder();
+        for (String part : parts) {
+            if (text.length() > 0) text.append(' ');
+            text.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return text.toString();
+    }
 
     /** A contact name and its available contact details. */
     public static final class EmergencyContact {

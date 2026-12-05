@@ -17,6 +17,11 @@ public class MyAccountController {
     @FXML private Label username, notificationPreference, accountId;
     @FXML private VBox emergencyContacts;
     @FXML private Button editProfileButton, volunteerButton, coordinatorButton, signOutButton;
+    @FXML private Label accountRole, sideTitle;
+    @FXML private VBox volunteerProfileCard, volunteerCard, coordinatorCard;
+    @FXML private Label volunteerStatus, volunteerAvailability, volunteerTravel, volunteerSkills;
+    @FXML private Label volunteerCredentials, volunteerSupplies, volunteerHours;
+    @FXML private Button editVolunteerButton;
     @FXML private Hyperlink changePasswordLink;
     @FXML private SharedNavigationController navigationController;
 
@@ -82,7 +87,37 @@ public class MyAccountController {
                     emergencyContacts.getChildren().add(new Separator());
             }
         }
+        showRoleCards(data);
         setAccountActionsDisabled(false);
+    }
+
+    /**
+     * Shows only the cards that fit the account type. Volunteers see their volunteer
+     * profile instead of "Become a Volunteer", and coordinators don't see either sign-up card.
+     */
+    private void showRoleCards(AccountViewData data) {
+        accountRole.setText(data.roleName() + " account");
+        setShown(volunteerCard, data.isRequester());
+        setShown(coordinatorCard, !data.isCoordinator());
+        setShown(volunteerProfileCard, data.isVolunteer());
+        if (data.isVolunteer()) {
+            volunteerStatus.setText(value(data.approvalStatus()));
+            volunteerStatus.getStyleClass().removeAll("status-approved", "status-pending");
+            volunteerStatus.getStyleClass().add("Approved".equals(data.approvalStatus())
+                    ? "status-approved" : "status-pending");
+            volunteerAvailability.setText(value(data.availability()));
+            volunteerTravel.setText(value(data.travelDistance()));
+            volunteerSkills.setText(value(data.skills()));
+            volunteerCredentials.setText(value(data.credentials()));
+            volunteerSupplies.setText(value(data.supplies()));
+            volunteerHours.setText(value(data.volunteerHours()));
+        }
+        sideTitle.setText(data.isRequester() ? "Get Involved" : data.roleName());
+    }
+
+    private void setShown(VBox card, boolean shown) {
+        card.setVisible(shown);
+        card.setManaged(shown);
     }
 
     private HBox detail(String keyText, String text) {
@@ -111,6 +146,7 @@ public class MyAccountController {
         changePasswordLink.setDisable(disabled);
         volunteerButton.setDisable(disabled);
         coordinatorButton.setDisable(disabled);
+        editVolunteerButton.setDisable(disabled);
         // Sign Out stays available even if profile loading fails.
     }
 

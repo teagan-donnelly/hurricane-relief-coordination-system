@@ -22,6 +22,7 @@
   <stylesheets>
     <URL value="@resources.css" />
     <URL value="@my-account.css" />
+    <URL value="@account-forms.css" />
   </stylesheets>
   <top>
     <fx:include fx:id="navigation" source="navigation.fxml" />
@@ -44,7 +45,7 @@
                 <Separator orientation="VERTICAL" prefHeight="45" />
                 <VBox spacing="7">
                   <Label fx:id="fullName" text="Account" styleClass="account-profile-name" />
-                  <Label text="Account overview" styleClass="account-muted" />
+                  <Label fx:id="accountRole" text="Account overview" styleClass="account-muted" />
                 </VBox>
                 <Region HBox.hgrow="ALWAYS" />
                 <Button
@@ -146,16 +147,28 @@
                   <VBox spacing="20" GridPane.columnIndex="1">
                     <children>
                       <VBox spacing="10">
-                        <Label text="Get Involved" styleClass="account-section-title" />
+                        <Label fx:id="sideTitle" text="Get Involved" styleClass="account-section-title" />
                         <Region prefHeight="4" minHeight="4" maxWidth="55" styleClass="account-accent" />
                       </VBox>
-                      <VBox spacing="16" styleClass="account-card">
+                      <VBox fx:id="volunteerProfileCard" spacing="12" styleClass="account-card" visible="false" managed="false">
+                        <Label text="Volunteer Profile" wrapText="true" styleClass="account-card-title" />
+                        <Separator />
+                        <HBox spacing="12"><Label text="Approval" minWidth="95" styleClass="account-key" /><Label fx:id="volunteerStatus" wrapText="true" styleClass="account-value" /></HBox>
+                        <HBox spacing="12"><Label text="Availability" minWidth="95" styleClass="account-key" /><Label fx:id="volunteerAvailability" wrapText="true" styleClass="account-value" /></HBox>
+                        <HBox spacing="12"><Label text="Travel" minWidth="95" styleClass="account-key" /><Label fx:id="volunteerTravel" wrapText="true" styleClass="account-value" /></HBox>
+                        <HBox spacing="12"><Label text="Specialties" minWidth="95" styleClass="account-key" /><Label fx:id="volunteerSkills" wrapText="true" styleClass="account-value" /></HBox>
+                        <HBox spacing="12"><Label text="Credentials" minWidth="95" styleClass="account-key" /><Label fx:id="volunteerCredentials" wrapText="true" styleClass="account-value" /></HBox>
+                        <HBox spacing="12"><Label text="Vehicles and equipment" minWidth="95" maxWidth="95" wrapText="true" styleClass="account-key" /><Label fx:id="volunteerSupplies" wrapText="true" styleClass="account-value" /></HBox>
+                        <HBox spacing="12"><Label text="Hours" minWidth="95" styleClass="account-key" /><Label fx:id="volunteerHours" wrapText="true" styleClass="account-value" /></HBox>
+                        <Button fx:id="editVolunteerButton" text="Edit Volunteer Profile" onAction="#registerVolunteer" maxWidth="Infinity" styleClass="account-primary" />
+                      </VBox>
+                      <VBox fx:id="volunteerCard" spacing="16" styleClass="account-card">
                         <Label text="♧" styleClass="account-role-icon" />
                         <Label text="Become a Volunteer" wrapText="true" styleClass="account-card-title" />
                         <Label text="Share your time and skills to help people recover from the storm." wrapText="true" />
                         <Button fx:id="volunteerButton" text="Register as a Volunteer" onAction="#registerVolunteer" maxWidth="Infinity" styleClass="account-primary" />
                       </VBox>
-                      <VBox spacing="16" styleClass="account-card">
+                      <VBox fx:id="coordinatorCard" spacing="16" styleClass="account-card">
                         <Label text="☷" styleClass="account-role-icon" />
                         <Label text="Become a Coordinator" wrapText="true" styleClass="account-card-title" />
                         <Label text="Help organize relief requests, volunteers, and community resources." wrapText="true" />

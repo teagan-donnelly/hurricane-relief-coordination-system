@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane
+  xmlns="http://javafx.com/javafx/17"
+  xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.controllers.VolunteerRegistrationController"
+  minWidth="0"
+  prefWidth="1180"
+  prefHeight="900"
+  styleClass="account-page,resources-page">
+  <stylesheets>
+    <URL value="@resources.css" />
+    <URL value="@my-account.css" />
+    <URL value="@account-forms.css" />
+  </stylesheets>
+  <top>
+    <fx:include fx:id="navigation" source="navigation.fxml" />
+  </top>
+  <center>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+      <content>
+        <VBox fillWidth="true" minWidth="0" styleClass="account-content">
+          <children>
+            <VBox spacing="10" styleClass="account-hero">
+              <Label fx:id="breadcrumb" text="Home / My Account / Volunteer Registration" styleClass="account-muted" />
+              <Label fx:id="pageTitle" text="Register as a Volunteer" styleClass="account-page-title" />
+              <Label fx:id="pageDescription" wrapText="true"
+                text="Tell coordinators what you can help with. A coordinator reviews your credentials and background check before you can accept requests." />
+            </VBox>
+            <VBox spacing="24" styleClass="account-body" maxWidth="980">
+              <VBox spacing="14" styleClass="account-card">
+                <Label text="Specialties" styleClass="account-card-title" />
+                <Label text="Select every skill you can offer. These are used to match you with requests." wrapText="true" styleClass="form-hint" />
+                <Separator />
+                <FlowPane fx:id="skillOptions" hgap="18" vgap="12" />
+                <VBox spacing="6">
+                  <Label text="Other skills" styleClass="form-label" />
+                  <TextField fx:id="otherSkills" promptText="Separate with commas, e.g. Spanish interpreter, Chainsaw operation" />
+                </VBox>
+              </VBox>
+              <VBox spacing="14" styleClass="account-card">
+                <Label text="Professional and Medical Credentials" styleClass="account-card-title" />
+                <Label text="A coordinator checks proof of each credential. New credentials show as Pending until they are approved."
+                  wrapText="true" styleClass="form-hint" />
+                <Separator />
+                <FlowPane fx:id="credentialOptions" hgap="18" vgap="12" />
+              </VBox>
+              <VBox spacing="14" styleClass="account-card">
+                <Label text="Vehicles and Equipment" styleClass="account-card-title" />
+                <Separator />
+                <GridPane hgap="18" vgap="14">
+                  <columnConstraints>
+                    <ColumnConstraints percentWidth="50" />
+                    <ColumnConstraints percentWidth="50" />
+                  </columnConstraints>
+                  <VBox spacing="6" GridPane.columnIndex="0">
+                    <Label text="Vehicles" styleClass="form-label" />
+                    <TextField fx:id="vehicles" promptText="e.g. Pickup truck, Boat" />
+                  </VBox>
+                  <VBox spacing="6" GridPane.columnIndex="1">
+                    <Label text="Equipment" styleClass="form-label" />
+                    <TextField fx:id="equipment" promptText="e.g. Chainsaw, Generator" />
+                  </VBox>
+                </GridPane>
+              </VBox>
+              <VBox spacing="14" styleClass="account-card">
+                <Label text="Availability and Travel" styleClass="account-card-title" />
+                <Separator />
+                <HBox spacing="24">
+                  <RadioButton fx:id="availableNow" text="Available to help now" />
+                  <RadioButton fx:id="notAvailable" text="Not available right now" />
+                </HBox>
+                <GridPane hgap="18" vgap="14">
+                  <columnConstraints>
+                    <ColumnConstraints percentWidth="50" />
+                    <ColumnConstraints percentWidth="50" />
+                  </columnConstraints>
+                  <VBox spacing="6" GridPane.columnIndex="0">
+                    <Label text="How far will you travel? *" styleClass="form-label" />
+                    <ComboBox fx:id="travelDistance" maxWidth="Infinity" />
+                  </VBox>
+                  <VBox fx:id="customDistanceBox" spacing="6" GridPane.columnIndex="1" visible="false" managed="false">
+                    <Label text="Distance in miles *" styleClass="form-label" />
+                    <TextField fx:id="customDistance" promptText="e.g. 35" />
+                  </VBox>
+                </GridPane>
+              </VBox>
+              <VBox spacing="14" styleClass="account-card">
+                <Label text="Home Base Address" styleClass="account-card-title" />
+                <Label text="Used to recommend requests within your travel distance." wrapText="true" styleClass="form-hint" />
+                <Separator />
+                <GridPane hgap="18" vgap="14">
+                  <columnConstraints>
+                    <ColumnConstraints percentWidth="50" />
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                  </columnConstraints>
+                  <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Street Address *" styleClass="form-label" />
+                    <TextField fx:id="street" />
+                  </VBox>
+                  <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Apartment / Unit" styleClass="form-label" />
+                    <TextField fx:id="unit" promptText="Numbers only" />
+                  </VBox>
+                  <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="City *" styleClass="form-label" />
+                    <TextField fx:id="city" />
+                  </VBox>
+                  <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="State *" styleClass="form-label" />
+                    <ComboBox fx:id="state" maxWidth="Infinity" promptText="Select a state" />
+                  </VBox>
+                  <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="ZIP Code *" styleClass="form-label" />
+                    <TextField fx:id="zip" />
+                  </VBox>
+                </GridPane>
+              </VBox>
+              <VBox spacing="14" styleClass="account-card">
+                <Label text="Background Check" styleClass="account-card-title" />
+                <Separator />
+                <CheckBox fx:id="backgroundConsent" wrapText="true"
+                  text="I agree to a background check. I understand I can't accept requests until a coordinator approves my profile." />
+                <Label fx:id="approvalNote" wrapText="true" styleClass="form-hint" />
+              </VBox>
+              <Label fx:id="feedback" wrapText="true" maxWidth="Infinity" visible="false" managed="false"
+                styleClass="form-error" />
+              <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Cancel" onAction="#cancel" styleClass="account-outline" />
+                <Button fx:id="submitButton" text="Submit for Approval" onAction="#submit" styleClass="account-primary" />
+              </HBox>
+            </VBox>
+            <fx:include fx:id="footer" source="footer.fxml" />
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>
