@@ -42,7 +42,7 @@ public class AccountManager {
      */
     public void createUser(User type, String firstName, String lastName, String email, Location location, LocalDate birthDate,
 
-        boolean availability, double travelDistance, ArrayList<String> skills, ArrayList<Credential> credentials,  
+        boolean availability, double travelDistance, ArrayList<String> skills, ArrayList<Credential> credentials,
         ArrayList<String> supplies, boolean isVerified, boolean isDispached, double volunteerHours,
 
         int householdSize, AssistanceType assistanceType, ArrayList<String> pastRequests) {
@@ -62,7 +62,7 @@ public class AccountManager {
      */
     public void addUser(User user) {
         users.add(user);
-    
+
     }
 
     /**
@@ -76,16 +76,16 @@ public class AccountManager {
 
     /**
      * Replaces the saved account that has the same ID as the given user.
-     * If that account is signed in, the session continues with the updated account.
+     * If that user is signed in, the signed-in account is replaced too.
      * @param user the updated user
      */
     public void updateUser(User user) {
+        if (currentUser != null && currentUser.getUserId().equals(user.getUserId())) {
+            currentUser = user;
+        }
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getUserId().equals(user.getUserId())) {
                 users.set(i, user);
-                if (currentUser != null && user.getUserId().equals(currentUser.getUserId())) {
-                    currentUser = user;
-                }
                 return;
             }
         }

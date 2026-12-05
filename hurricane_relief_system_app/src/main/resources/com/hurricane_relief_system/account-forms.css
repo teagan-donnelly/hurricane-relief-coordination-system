@@ -1,0 +1,58 @@
+/* Shared styles for the account forms: Edit Profile, Volunteer Registration,
+   Coordinator Application, and Volunteer Approvals. Uses the my-account.css colors. */
+.account-content .account-body .form-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263744;
+}
+.account-content .account-body .form-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6d7881;
+}
+.account-page .text-field,
+.account-page .password-field,
+.account-page .combo-box,
+.account-page .date-picker,
+.account-page .text-area {
+    -fx-font-size: 13px;
+}
+.account-page .text-field,
+.account-page .password-field,
+.account-page .combo-box {
+    -fx-pref-height: 38px;
+}
+.account-content .account-body .form-error {
+    -fx-background-color: #fdecea;
+    -fx-text-fill: #8c2f28;
+    -fx-padding: 12;
+    -fx-background-radius: 6;
+}
+.account-content .account-body .form-success {
+    -fx-background-color: #edf3e2;
+    -fx-text-fill: #4f6a1c;
+    -fx-padding: 12;
+    -fx-background-radius: 6;
+}
+.account-content .account-body .status-pending {
+    -fx-text-fill: #8a5300;
+    -fx-font-weight: bold;
+}
+.account-content .account-body .status-approved {
+    -fx-text-fill: #4f6a1c;
+    -fx-font-weight: bold;
+}
+.account-content .account-body .status-rejected {
+    -fx-text-fill: #ac433b;
+    -fx-font-weight: bold;
+}
+.account-page .admin-list {
+    -fx-pref-height: 220px;
+}
+.account-page .admin-list .list-cell {
+    -fx-padding: 10;
+    -fx-font-size: 13px;
+}
+.account-page .account-small-button {
+    -fx-padding: 5 10;
+    -fx-font-size: 12px;
+}

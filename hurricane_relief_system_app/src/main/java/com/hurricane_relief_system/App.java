@@ -1,5 +1,6 @@
 package com.hurricane_relief_system;
 
+import com.controllers.EditAccountController;
 import com.controllers.MapController;
 import com.controllers.MyRequestsController;
 import com.controllers.RequestDetailsController;
@@ -171,6 +172,8 @@ public class App extends Application {
         Parent accountScreen = loader.load();
         MyAccountController controller = loader.getController();
         controller.setAccountData(AccountViewData.from(currentUser));
+        controller.setEditProfileHandler(data -> showEditAccount(false));
+        controller.setChangePasswordHandler(() -> showEditAccount(true));
         controller.setSignOutHandler(() -> {
             HurricaneReliefApplication.getInstance().logout();
             try {
@@ -183,6 +186,39 @@ public class App extends Application {
             }
         });
         scene.setRoot(accountScreen);
+    }
+
+    /**
+     * Opens the Edit Profile screen for the signed-in user.
+     * @param passwordOnly true to jump to the Change Password section
+     */
+    public static void showEditAccount(boolean passwordOnly) {
+        try {
+            if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {
+                setRoot("login");
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("edit-account.fxml"));
+            Parent root = loader.load();
+            if (passwordOnly) {
+                EditAccountController controller = loader.getController();
+                controller.focusPassword();
+            }
+            scene.setRoot(root);
+        } catch (IOException exception) {
+            showNavigationError("Could not open Edit Profile.", exception);
+        }
+    }
+
+    /**
+     * Shows an error when a screen can't be opened.
+     * @param message what could not be opened
+     * @param exception the problem that happened
+     */
+    private static void showNavigationError(String message, Exception exception) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, message + "\n" + exception.getMessage());
+        alert.setHeaderText("Navigation error");
+        alert.showAndWait();
     }
 
     /** Opens details for a request from the signed-in user's request list. */
