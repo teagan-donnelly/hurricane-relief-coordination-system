@@ -81,7 +81,11 @@ public class LoginController {
             return;
         }
 
-        App.showSignedInHome();
+        if (hra.getCurrentUser() instanceof Coordinator) {
+            CoordinatorNavigation.show(txt_username.getScene());
+        } else {
+            App.showSignedInHome();
+        }
     }
 
     /**
