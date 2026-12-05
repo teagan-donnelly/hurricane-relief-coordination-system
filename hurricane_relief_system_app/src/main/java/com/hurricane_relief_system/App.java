@@ -175,6 +175,7 @@ public class App extends Application {
         controller.setEditProfileHandler(data -> showEditAccount(false));
         controller.setChangePasswordHandler(() -> showEditAccount(true));
         controller.setVolunteerRegistrationHandler(data -> showAccountScreen("volunteer-registration"));
+        controller.setCoordinatorRegistrationHandler(data -> showAccountScreen("coordinator-application"));
         controller.setSignOutHandler(() -> {
             HurricaneReliefApplication.getInstance().logout();
             try {

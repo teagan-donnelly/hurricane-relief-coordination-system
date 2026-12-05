@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane
+  xmlns="http://javafx.com/javafx/17"
+  xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.controllers.CoordinatorApplicationController"
+  minWidth="0"
+  prefWidth="1180"
+  prefHeight="900"
+  styleClass="account-page,resources-page">
+  <stylesheets>
+    <URL value="@resources.css" />
+    <URL value="@my-account.css" />
+    <URL value="@account-forms.css" />
+  </stylesheets>
+  <top>
+    <fx:include fx:id="navigation" source="navigation.fxml" />
+  </top>
+  <center>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+      <content>
+        <VBox fillWidth="true" minWidth="0" styleClass="account-content">
+          <children>
+            <VBox spacing="10" styleClass="account-hero">
+              <Label text="Home / My Account / Coordinator Application" styleClass="account-muted" />
+              <Label text="Become a Coordinator" styleClass="account-page-title" />
+              <Label wrapText="true"
+                text="Coordinators review requests, approve volunteers, and manage shelters. An aid coordinator reviews every application." />
+            </VBox>
+            <VBox spacing="24" styleClass="account-body" maxWidth="820">
+              <VBox spacing="14" styleClass="account-card">
+                <Label text="Application" styleClass="account-card-title" />
+                <Separator />
+                <VBox spacing="6">
+                  <Label text="Coordinator role *" styleClass="form-label" />
+                  <ComboBox fx:id="role" maxWidth="Infinity" promptText="Choose a role" />
+                  <Label fx:id="roleDescription" wrapText="true" styleClass="form-hint" />
+                </VBox>
+                <VBox spacing="6">
+                  <Label text="Organization (optional)" styleClass="form-label" />
+                  <TextField fx:id="organization" promptText="e.g. Red Cross Lowcountry Chapter" />
+                </VBox>
+                <VBox spacing="6">
+                  <Label text="Relevant experience *" styleClass="form-label" />
+                  <TextArea fx:id="experience" wrapText="true" prefRowCount="5"
+                    promptText="Tell us about your emergency management, volunteer, or shelter experience." />
+                </VBox>
+                <CheckBox fx:id="agree" wrapText="true"
+                  text="I understand coordinators can see other users' personal information and must enter a verification code each time they sign in." />
+              </VBox>
+              <Label fx:id="feedback" wrapText="true" maxWidth="Infinity" visible="false" managed="false"
+                styleClass="form-error" />
+              <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Cancel" onAction="#cancel" styleClass="account-outline" />
+                <Button fx:id="submitButton" text="Submit Application" onAction="#submit" styleClass="account-primary" />
+              </HBox>
+            </VBox>
+            <fx:include fx:id="footer" source="footer.fxml" />
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>
