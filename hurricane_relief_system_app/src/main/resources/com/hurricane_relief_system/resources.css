@@ -338,3 +338,94 @@
     -fx-background-insets: 0;
     -fx-padding: 0;
 }
+
+/* Starting-location dialog: scoped to avoid altering other native dialogs. */
+.resources-page.directions-dialog {
+    -fx-background-color: white;
+    -fx-padding: 24;
+}
+.resources-page.directions-dialog > .content {
+    -fx-padding: 0;
+}
+.resources-page.directions-dialog .directions-content,
+.resources-page.directions-dialog .directions-content > .viewport {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+}
+.resources-page.directions-dialog .directions-form {
+    -fx-padding: 0 8 8 0;
+}
+.resources-page.directions-dialog .directions-icon {
+    -fx-background-color: -hr-blue-50;
+    -fx-background-radius: 12;
+    -fx-min-width: 56;
+    -fx-max-width: 56;
+    -fx-min-height: 56;
+    -fx-max-height: 56;
+}
+.resources-page.directions-dialog .directions-destination {
+    -fx-background-color: -hr-blue-50;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent transparent transparent -hr-green-600;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 8;
+    -fx-padding: 16 18;
+}
+.resources-page.directions-dialog .text-field {
+    -fx-font-family: "Public Sans";
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-neutral-800;
+    -fx-prompt-text-fill: -hr-neutral-500;
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #8b9aab;
+    -fx-border-radius: 6;
+    -fx-min-height: 46;
+    -fx-padding: 10 12;
+}
+.resources-page.directions-dialog .text-field:focused {
+    -fx-border-color: -hr-blue-700;
+    -fx-effect: dropshadow(gaussian, #dbe8f2, 5, 0.35, 0, 0);
+}
+.resources-page.directions-dialog .text-field.directions-invalid {
+    -fx-border-color: -hr-red-600;
+}
+.resources-page.directions-dialog .directions-error {
+    -fx-background-color: -hr-red-50;
+    -fx-background-radius: 6;
+    -fx-text-fill: -hr-red-600;
+    -fx-padding: 12;
+}
+.resources-page.directions-dialog .button-bar {
+    -fx-padding: 22 0 0 0;
+}
+.resources-page.directions-dialog .button {
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 15px;
+    -fx-min-height: 44;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 11 20;
+    -fx-cursor: hand;
+}
+.resources-page.directions-dialog .directions-primary {
+    -fx-background-color: -hr-navy-900;
+    -fx-text-fill: white;
+}
+.resources-page.directions-dialog .directions-primary:hover {
+    -fx-background-color: #264969;
+}
+.resources-page.directions-dialog .directions-secondary {
+    -fx-background-color: white;
+    -fx-border-color: -hr-navy-900;
+    -fx-text-fill: -hr-navy-900;
+}
+.resources-page.directions-dialog .directions-secondary:hover {
+    -fx-background-color: -hr-blue-50;
+}
+.resources-page.directions-dialog .button:focused {
+    -fx-border-color: -hr-blue-700;
+    -fx-border-width: 2;
+    -fx-border-insets: -2;
+}

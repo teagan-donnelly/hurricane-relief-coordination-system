@@ -357,69 +357,135 @@ public class ResourcesController {
     private void promptForStartingAddress(Shelter shelter) {
         Dialog<Address> dialog = new Dialog<>();
         dialog.setTitle("Get directions");
-        dialog.setHeaderText("Directions to " + shelter.getName());
-        ButtonType getDirectionsButton = new ButtonType(
-                "Get directions",
-                javafx.scene.control.ButtonBar.ButtonData.OK_DONE
-        );
-        dialog.getDialogPane().getButtonTypes().addAll(
-                getDirectionsButton,
-                ButtonType.CANCEL
-        );
+        dialog.setHeaderText(null);
+        dialog.setResizable(true);
+        if (scroll.getScene() != null && scroll.getScene().getWindow() != null) {
+            dialog.initOwner(scroll.getScene().getWindow());
+        }
+        dialog.getDialogPane().getStylesheets().add(
+                App.class.getResource("resources.css").toExternalForm());
+        dialog.getDialogPane().getStyleClass().addAll("resources-page", "directions-dialog");
+
+        Rectangle2D screenBounds = javafx.stage.Screen.getPrimary().getVisualBounds();
+        if (dialog.getOwner() != null) {
+            javafx.stage.Window owner = dialog.getOwner();
+            List<javafx.stage.Screen> screens = javafx.stage.Screen.getScreensForRectangle(
+                    owner.getX(), owner.getY(), owner.getWidth(), owner.getHeight());
+            if (!screens.isEmpty()) {
+                screenBounds = screens.get(0).getVisualBounds();
+            }
+        }
+        double availableWidth = screenBounds.getWidth();
+        if (dialog.getOwner() != null) {
+            availableWidth = Math.min(availableWidth, dialog.getOwner().getWidth());
+        }
+        double dialogWidth = Math.min(600, Math.max(280, availableWidth - 32));
+        dialog.getDialogPane().setMinWidth(0);
+        dialog.getDialogPane().setPrefWidth(dialogWidth);
+        dialog.getDialogPane().setMaxWidth(screenBounds.getWidth() - 32);
+        dialog.getDialogPane().setMaxHeight(screenBounds.getHeight() - 32);
+
+        ImageView routeIcon = new ImageView(image("map@2x.png"));
+        routeIcon.setFitWidth(28);
+        routeIcon.setFitHeight(28);
+        routeIcon.setPreserveRatio(true);
+        StackPane iconBadge = new StackPane(routeIcon);
+        iconBadge.getStyleClass().add("directions-icon");
+        Label title = label("Get directions", "h2");
+        title.setWrapText(true);
+        Label introduction = label("Choose where your trip starts.", "body-small", "muted");
+        introduction.setWrapText(true);
+        HBox heading = new HBox(16, iconBadge, new VBox(6, title, introduction));
+        heading.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+
+        Label destinationTitle = label(shelter.getName(), "h3");
+        destinationTitle.setWrapText(true);
+        Label destinationAddress = label(formatAddress(shelter.getLocation()), "body-small", "muted");
+        destinationAddress.setWrapText(true);
+        VBox destinationCard = new VBox(6,
+                label("Destination", "label-text"), destinationTitle, destinationAddress);
+        destinationCard.getStyleClass().add("directions-destination");
 
         TextField streetField = new TextField();
         streetField.setPromptText("Street address");
         TextField cityField = new TextField();
         cityField.setPromptText("City");
         TextField stateField = new TextField();
-        stateField.setPromptText("State");
+        stateField.setPromptText("e.g. SC");
         TextField zipField = new TextField();
         zipField.setPromptText("ZIP code");
+        for (TextField field : new TextField[]{streetField, cityField, stateField, zipField}) {
+            field.setMinWidth(0);
+            field.setMaxWidth(Double.MAX_VALUE);
+            field.textProperty().addListener((observable, oldText, newText) ->
+                    field.getStyleClass().remove("directions-invalid"));
+        }
 
         GridPane addressForm = new GridPane();
-        addressForm.setHgap(12);
-        addressForm.setVgap(10);
-        addressForm.setPadding(new Insets(8, 0, 4, 0));
-        addressForm.addRow(0, new Label("Street"), streetField);
-        addressForm.addRow(1, new Label("City"), cityField);
-        addressForm.addRow(2, new Label("State"), stateField);
-        addressForm.addRow(3, new Label("ZIP code"), zipField);
+        addressForm.setHgap(16);
+        addressForm.setVgap(16);
+        for (int i = 0; i < 2; i++) {
+            ColumnConstraints column = new ColumnConstraints();
+            column.setPercentWidth(50);
+            column.setMinWidth(0);
+            column.setHgrow(Priority.ALWAYS);
+            addressForm.getColumnConstraints().add(column);
+        }
+        addressForm.add(startingAddressField("Street address *", streetField), 0, 0, 2, 1);
+        addressForm.add(startingAddressField("City *", cityField), 0, 1, 2, 1);
+        addressForm.add(startingAddressField("State *", stateField), 0, 2);
+        addressForm.add(startingAddressField("ZIP code *", zipField), 1, 2);
 
-        Label validationMessage = new Label();
-        validationMessage.setStyle("-fx-text-fill: #b42318;");
+        Label validationMessage = label("", "directions-error");
+        validationMessage.setWrapText(true);
         validationMessage.setVisible(false);
         validationMessage.setManaged(false);
-        addressForm.add(validationMessage, 0, 4, 2, 1);
-        dialog.getDialogPane().setContent(addressForm);
+        VBox addressHeading = new VBox(5, label("Starting location", "h3"),
+                label("* Required fields", "body-small", "muted"));
+        VBox content = new VBox(22, heading, destinationCard, addressHeading, addressForm, validationMessage);
+        content.setFillWidth(true);
+        content.getStyleClass().add("directions-form");
+        ScrollPane contentScroll = new ScrollPane(content);
+        contentScroll.setFitToWidth(true);
+        contentScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        contentScroll.getStyleClass().add("directions-content");
+        contentScroll.setMinViewportHeight(0);
+        contentScroll.setPrefViewportHeight(Math.min(560, Math.max(160, screenBounds.getHeight() - 180)));
+        contentScroll.setPrefViewportWidth(Math.max(200, dialogWidth - 48));
+        dialog.getDialogPane().setContent(contentScroll);
 
-        Button directionsButton = (Button) dialog.getDialogPane()
-                .lookupButton(getDirectionsButton);
+        ButtonType getDirectionsButton = new ButtonType(
+                "Get directions", javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.CANCEL, getDirectionsButton);
+        Button directionsButton = (Button) dialog.getDialogPane().lookupButton(getDirectionsButton);
+        directionsButton.getStyleClass().add("directions-primary");
+        Button cancelButton = (Button) dialog.getDialogPane().lookupButton(ButtonType.CANCEL);
+        cancelButton.getStyleClass().add("directions-secondary");
         directionsButton.addEventFilter(ActionEvent.ACTION, event -> {
-            if (streetField.getText().trim().isEmpty()
-                    || cityField.getText().trim().isEmpty()
-                    || stateField.getText().trim().isEmpty()
-                    || zipField.getText().trim().isEmpty()) {
-                validationMessage.setText("Complete all four address fields.");
+            TextField firstMissing = null;
+            for (TextField field : new TextField[]{streetField, cityField, stateField, zipField}) {
+                if (field.getText().trim().isEmpty()) {
+                    if (!field.getStyleClass().contains("directions-invalid")) {
+                        field.getStyleClass().add("directions-invalid");
+                    }
+                    if (firstMissing == null) {
+                        firstMissing = field;
+                    }
+                }
+            }
+            if (firstMissing != null) {
+                validationMessage.setText("Enter your street address, city, state, and ZIP code to get directions.");
                 validationMessage.setVisible(true);
                 validationMessage.setManaged(true);
+                firstMissing.requestFocus();
                 event.consume();
             }
         });
-        dialog.setResultConverter(button -> {
-            if (button != getDirectionsButton) {
-                return null;
-            }
-            return new Address(
-                    streetField.getText().trim(),
-                    cityField.getText().trim(),
-                    stateField.getText().trim(),
-                    zipField.getText().trim()
-            );
-        });
-
-        if (scroll.getScene() != null && scroll.getScene().getWindow() != null) {
-            dialog.initOwner(scroll.getScene().getWindow());
-        }
+        dialog.setResultConverter(button -> button == getDirectionsButton
+                ? new Address(streetField.getText().trim(), cityField.getText().trim(),
+                        stateField.getText().trim(), zipField.getText().trim())
+                : null);
+        dialog.setOnShown(event -> streetField.requestFocus());
 
         Optional<Address> result = dialog.showAndWait();
         if (!result.isPresent()) {
@@ -438,6 +504,16 @@ public class ResourcesController {
                 location.getZipcode()
         );
         App.showShelterDirections(result.get(), destination);
+    }
+
+    /** Keeps address labels, spacing, and keyboard accessibility consistent. */
+    private static VBox startingAddressField(String text, TextField field) {
+        Label caption = label(text, "label-text");
+        caption.setLabelFor(field);
+        caption.setWrapText(true);
+        VBox group = new VBox(8, caption, field);
+        group.setMinWidth(0);
+        return group;
     }
 
     /** Builds a shelter card with the same structure and style classes as the samples in resources.fxml. */

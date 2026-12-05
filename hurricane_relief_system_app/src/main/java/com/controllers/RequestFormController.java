@@ -22,6 +22,7 @@ import com.model.RequestType;
 import com.model.Urgency;
 import com.model.User;
 
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -272,7 +273,12 @@ public class RequestFormController {
             if (oldBounds.getWidth() != newBounds.getWidth()) {
                 layoutFor(newBounds.getWidth());
             }
+            updateSectionNavigation();
         });
+        scroll.vvalueProperty().addListener((observable, oldValue, newValue) -> updateSectionNavigation());
+        pageContent.layoutBoundsProperty().addListener((observable, oldBounds, newBounds) -> updateSectionNavigation());
+        form.layoutBoundsProperty().addListener((observable, oldBounds, newBounds) -> updateSectionNavigation());
+        sectionLinks.layoutBoundsProperty().addListener((observable, oldBounds, newBounds) -> updateSectionNavigation());
         photoButton.setOnDragOver(event -> {
             if (!saving && event.getDragboard().hasFiles()) {
                 event.acceptTransferModes(TransferMode.COPY);
@@ -288,6 +294,7 @@ public class RequestFormController {
             event.consume();
         });
         layoutFor(1440);
+        Platform.runLater(this::updateSectionNavigation);
     }
 
     /**
@@ -607,9 +614,6 @@ public class RequestFormController {
             original.getPetNames().clear();
             original.getPetNames().addAll(request.getPetNames());
             original.setMedicalNote(request.getMedicalNote());
-            com.model.CommunicationManager.getInstance().notifyRequest(original,
-                    "Request details updated", "The requester updated the location or assistance details. "
-                    + "Review the request before continuing your trip.");
         }
         dirty = false;
         Alert confirmation = dialog(Alert.AlertType.INFORMATION, "Request Saved");
@@ -913,11 +917,63 @@ public class RequestFormController {
     private void scrollTo(Node section) {
         pageContent.applyCss();
         pageContent.layout();
-        double top = section.localToScene(section.getBoundsInLocal()).getMinY()
-                - pageContent.localToScene(pageContent.getBoundsInLocal()).getMinY();
-        double range = pageContent.getBoundsInLocal().getHeight() - scroll.getViewportBounds().getHeight();
+        double top = pageContent.sceneToLocal(section.localToScene(0, 0)).getY();
+        double range = pageContent.getLayoutBounds().getHeight() - scroll.getViewportBounds().getHeight();
         if (range > 0) {
-            scroll.setVvalue(Math.max(0, Math.min(1, (top - 24) / range)));
+            double fraction = Math.max(0, Math.min(1, (top - 14) / range));
+            scroll.setVvalue(scroll.getVmin() + fraction * (scroll.getVmax() - scroll.getVmin()));
+        }
+        updateSectionNavigation();
+    }
+
+    /**
+     * Follows the form while scrolling and highlights the section being read.
+     * Measurements use layout bounds so translating the sidebar cannot enlarge
+     * the scrollable content or move its own starting anchor.
+     */
+    private void updateSectionNavigation() {
+        if (pageContent.getScene() == null || scroll.getViewportBounds().getHeight() <= 0) {
+            return;
+        }
+        double viewportHeight = scroll.getViewportBounds().getHeight();
+        double range = Math.max(0, pageContent.getLayoutBounds().getHeight() - viewportHeight);
+        double valueRange = scroll.getVmax() - scroll.getVmin();
+        double fraction = valueRange <= 0 ? 0 : (scroll.getVvalue() - scroll.getVmin()) / valueRange;
+        double offset = Math.max(0, Math.min(1, fraction)) * range;
+
+        if (sectionLinks.isManaged() && sectionLinks.getHeight() + 28 <= viewportHeight) {
+            double start = pageContent.sceneToLocal(sectionLinks.localToScene(0, 0)).getY()
+                    - sectionLinks.getTranslateY();
+            // Stop at the bottom of the form, leaving the footer unobstructed.
+            double maxTranslation = Math.max(0, form.getHeight() - sectionLinks.getHeight());
+            sectionLinks.setTranslateY(Math.max(0, Math.min(maxTranslation, offset + 14 - start)));
+        } else {
+            sectionLinks.setTranslateY(0);
+        }
+
+        VBox[] sections = {detailsSection, locationSection, householdSection, needsSection, reviewSection};
+        double activeLine = offset + Math.min(100, viewportHeight * 0.2);
+        int active = 0;
+        for (int i = 0; i < sections.length; i++) {
+            double top = pageContent.sceneToLocal(sections[i].localToScene(0, 0)).getY();
+            if (top <= activeLine) {
+                active = i;
+            }
+        }
+        // The last section may be too short to reach the reading line.
+        if (range > 0 && offset >= range - 1) {
+            active = sections.length - 1;
+        }
+        int index = 0;
+        for (Node node : sectionLinks.getChildren()) {
+            if (node instanceof Button) {
+                boolean selected = index++ == active;
+                if (selected && !node.getStyleClass().contains("selected-step")) {
+                    node.getStyleClass().add("selected-step");
+                } else if (!selected) {
+                    node.getStyleClass().remove("selected-step");
+                }
+            }
         }
     }
 
