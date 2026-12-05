@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Donations & Equipment screen (requirements DE01-DE07).
+  Tabs: register a donation, inventory by staging site, distribution to
+  help requests, and published drop-off locations.
+  Sample rows/cards are design-time only; DonationsController fills the
+  real data at runtime.
+-->
+<BorderPane fx:id="root" userData="aid-coordinator" prefHeight="900.0" prefWidth="1440.0" styleClass="resources-page,donations-page,coordinator-page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.DonationsController">
+   <fx:define>
+      <ToggleGroup fx:id="donationKind" />
+      <ToggleGroup fx:id="ownershipGroup" />
+   </fx:define>
+   <stylesheets>
+      <URL value="@resources.css" />
+      <URL value="@donations.css" />
+      <URL value="@coordinator.css" />
+   </stylesheets>
+   <top>
+      <fx:include fx:id="navigation" source="navigation.fxml" />
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <VBox minWidth="1000.0">
+               <children>
+                  <!-- Header -->
+                  <VBox spacing="10.0" styleClass="page-intro">
+                     <children>
+                        <Label styleClass="breadcrumb" text="Home / Coordinator Dashboard / Aid" />
+                        <Label styleClass="screen-title" text="Aid Coordination" />
+                        <Label styleClass="screen-subtitle" text="Register supplies and equipment, see what is in stock, track deliveries, and find where to drop off donations." wrapText="true" />
+                     <HBox spacing="12" alignment="CENTER_LEFT">
+                           <Button text="Refresh" onAction="#refreshCoordinator" styleClass="coordinator-secondary"/>
+                           <Button text="Sign Out" onAction="#signOutCoordinator" styleClass="coordinator-secondary"/>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="24.0" styleClass="page-body">
+                     <children>
+                        <!-- Summary stats -->
+                        <HBox spacing="16.0">
+                           <children>
+                              <VBox spacing="4.0" styleClass="card,stat-card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="muted,label-text" text="Supply units in stock" />
+                                    <Label fx:id="supplyUnitsStat" styleClass="stat-value" text="1,437" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" styleClass="card,stat-card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="muted,label-text" text="Equipment ready to deploy" />
+                                    <Label fx:id="equipmentStat" styleClass="stat-value" text="6" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" styleClass="card,stat-card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="muted,label-text" text="Drop-off sites open" />
+                                    <Label fx:id="sitesStat" styleClass="stat-value" text="3" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" styleClass="card,stat-card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="muted,label-text" text="Deliveries pending" />
+                                    <Label fx:id="pendingStat" styleClass="stat-value" text="0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <TabPane fx:id="sectionTabs" styleClass="section-tabs" tabClosingPolicy="UNAVAILABLE">
+                           <tabs>
+                              <!-- ===================== Register ===================== -->
+                              <Tab fx:id="registerTab" text="Register Donation">
+                                 <content>
+                                    <HBox spacing="24.0" styleClass="tab-body">
+                                       <children>
+                                          <VBox spacing="18.0" styleClass="card,form-card" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="h2" text="Register a Donation" />
+                                                <HBox spacing="10.0">
+                                                   <children>
+                                                      <ToggleButton fx:id="supplyToggle" mnemonicParsing="false" selected="true" styleClass="guide-tab" text="Supplies" toggleGroup="$donationKind" />
+                                                      <ToggleButton fx:id="equipmentToggle" mnemonicParsing="false" styleClass="guide-tab" text="Equipment" toggleGroup="$donationKind" />
+                                                   </children>
+                                                </HBox>
+                                                <Label fx:id="kindHint" styleClass="muted,body-small" text="Food, water, clothing, hygiene and other material supplies." wrapText="true" />
+                                                <Separator />
+
+                                                <Label styleClass="h3" text="Donor information" />
+                                                <GridPane hgap="16.0" vgap="6.0">
+                                                   <columnConstraints>
+                                                      <ColumnConstraints percentWidth="50.0" />
+                                                      <ColumnConstraints percentWidth="50.0" />
+                                                   </columnConstraints>
+                                                   <children>
+                                                      <Label styleClass="label-text" text="Donor or organization name *" />
+                                                      <Label styleClass="label-text" text="Phone or email" GridPane.columnIndex="1" />
+                                                      <TextField fx:id="donorName" promptText="Full name or organization" GridPane.rowIndex="1" />
+                                                      <TextField fx:id="donorContact" promptText="(555) 555-5555 or name@example.com" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                      <Label styleClass="label-text" text="Drop-off site *" GridPane.rowIndex="2" />
+                                                      <ComboBox fx:id="dropOffSite" maxWidth="Infinity" promptText="Choose where you will drop off" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+                                                   </children>
+                                                </GridPane>
+                                                <Separator />
+
+                                                <!-- Supply fields -->
+                                                <VBox fx:id="supplyFields" spacing="12.0">
+                                                   <children>
+                                                      <Label styleClass="h3" text="Supply details" />
+                                                      <GridPane hgap="16.0" vgap="6.0">
+                                                         <columnConstraints>
+                                                            <ColumnConstraints percentWidth="50.0" />
+                                                            <ColumnConstraints percentWidth="50.0" />
+                                                         </columnConstraints>
+                                                         <children>
+                                                            <Label styleClass="label-text" text="Category *" />
+                                                            <Label styleClass="label-text" text="Item *" GridPane.columnIndex="1" />
+                                                            <ComboBox fx:id="supplyCategory" maxWidth="Infinity" promptText="Select a category" GridPane.rowIndex="1" />
+                                                            <TextField fx:id="supplyItem" promptText="Ex: Bottled water (24 pack)" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                            <Label styleClass="label-text" text="Quantity *" GridPane.rowIndex="2" />
+                                                            <Label styleClass="label-text" text="Unit *" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                            <Spinner fx:id="supplyQuantity" editable="true" initialValue="1" max="100000" maxWidth="Infinity" min="1" GridPane.rowIndex="3" />
+                                                            <ComboBox fx:id="supplyUnit" editable="true" maxWidth="Infinity" promptText="cases, boxes, gallons..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                            <Label styleClass="label-text" text="Expiration date (if any)" GridPane.rowIndex="4" />
+                                                            <DatePicker fx:id="supplyExpiration" maxWidth="Infinity" promptText="MM/DD/YYYY" GridPane.rowIndex="5" />
+                                                         </children>
+                                                      </GridPane>
+                                                   </children>
+                                                </VBox>
+
+                                                <!-- Equipment fields -->
+                                                <VBox fx:id="equipmentFields" managed="false" spacing="12.0" visible="false">
+                                                   <children>
+                                                      <Label styleClass="h3" text="Equipment details" />
+                                                      <GridPane hgap="16.0" vgap="6.0">
+                                                         <columnConstraints>
+                                                            <ColumnConstraints percentWidth="50.0" />
+                                                            <ColumnConstraints percentWidth="50.0" />
+                                                         </columnConstraints>
+                                                         <children>
+                                                            <Label styleClass="label-text" text="Equipment type *" />
+                                                            <Label styleClass="label-text" text="Make / model" GridPane.columnIndex="1" />
+                                                            <ComboBox fx:id="equipType" editable="true" maxWidth="Infinity" promptText="Chainsaw, generator, pump..." GridPane.rowIndex="1" />
+                                                            <TextField fx:id="equipDescription" promptText="Ex: Honda EU2200i" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                            <Label styleClass="label-text" text="Ownership *" GridPane.rowIndex="2" />
+                                                            <Label styleClass="label-text" text="Return by (loaned only)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                            <HBox alignment="CENTER_LEFT" spacing="20.0" GridPane.rowIndex="3">
+                                                               <children>
+                                                                  <RadioButton fx:id="donatedRadio" mnemonicParsing="false" selected="true" text="Donated" toggleGroup="$ownershipGroup" />
+                                                                  <RadioButton fx:id="loanedRadio" mnemonicParsing="false" text="Loaned" toggleGroup="$ownershipGroup" />
+                                                               </children>
+                                                            </HBox>
+                                                            <DatePicker fx:id="returnBy" disable="true" maxWidth="Infinity" promptText="MM/DD/YYYY" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                            <Label styleClass="label-text" text="Condition *" GridPane.rowIndex="4" />
+                                                            <Label styleClass="label-text" text="Fuel type" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                            <ComboBox fx:id="equipCondition" maxWidth="Infinity" promptText="Select condition" GridPane.rowIndex="5" />
+                                                            <ComboBox fx:id="fuelType" maxWidth="Infinity" promptText="Select fuel type" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                                            <Label styleClass="label-text" text="Fuel use (gallons per day)" GridPane.rowIndex="6" />
+                                                            <TextField fx:id="fuelPerDay" promptText="Ex: 1.5" GridPane.rowIndex="7" />
+                                                            <Label styleClass="label-text" text="Maintenance needs" GridPane.columnSpan="2" GridPane.rowIndex="8" />
+                                                            <TextArea fx:id="maintenanceNotes" prefRowCount="3" promptText="Ex: needs oil change, chain sharpened on 11/27" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="9" />
+                                                         </children>
+                                                      </GridPane>
+                                                   </children>
+                                                </VBox>
+
+                                                <Label fx:id="registerMessage" managed="false" styleClass="form-message" visible="false" wrapText="true" maxWidth="Infinity" />
+                                                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                                                   <children>
+                                                      <Button mnemonicParsing="false" onAction="#clearRegisterForm" styleClass="outline-button" text="Clear" />
+                                                      <Button mnemonicParsing="false" onAction="#registerDonation" styleClass="primary-button" text="Register Donation" />
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+
+                                          <VBox maxWidth="360.0" minWidth="320.0" prefWidth="340.0" spacing="18.0">
+                                             <children>
+                                                <VBox spacing="12.0" styleClass="card,side-card">
+                                                   <children>
+                                                      <Label styleClass="h3" text="Most needed right now" />
+                                                      <Label styleClass="muted,body-small" text="These items are running low across our staging sites." wrapText="true" />
+                                                      <VBox fx:id="neededList" spacing="8.0">
+                                                         <children>
+                                                            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="needed-row">
+                                                               <children>
+                                                                  <Label styleClass="needed-name" text="Dog and cat food" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                                                  <Label styleClass="stock-pill,stock-out" text="Out of stock" />
+                                                               </children>
+                                                            </HBox>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                </VBox>
+                                                <VBox spacing="10.0" styleClass="card,side-card">
+                                                   <children>
+                                                      <Label styleClass="h3" text="Before you drop off" />
+                                                      <Label styleClass="body-small" text="•  Only bring unopened, unexpired food and medicine." wrapText="true" />
+                                                      <Label styleClass="body-small" text="•  Bag clothing by size and label the bag." wrapText="true" />
+                                                      <Label styleClass="body-small" text="•  Bring equipment with empty fuel tanks; staff will inspect it." wrapText="true" />
+                                                      <Label styleClass="body-small" text="•  Loaned equipment is returned by the date you choose." wrapText="true" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </content>
+                              </Tab>
+
+                              <!-- ===================== Inventory ===================== -->
+                              <Tab fx:id="inventoryTab" text="Inventory">
+                                 <content>
+                                    <VBox spacing="18.0" styleClass="tab-body">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card,filter-bar">
+                                             <children>
+                                                <TextField fx:id="inventorySearch" prefWidth="280.0" promptText="Search items or equipment" />
+                                                <ComboBox fx:id="inventorySite" prefWidth="280.0" promptText="All sites" />
+                                                <ComboBox fx:id="inventoryCategory" prefWidth="200.0" promptText="All categories" />
+                                                <CheckBox fx:id="lowStockOnly" mnemonicParsing="false" text="Low stock only" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="inventoryUpdated" styleClass="muted,body-small" text="Updated just now" />
+                                             </children>
+                                          </HBox>
+
+                                          <VBox spacing="12.0" styleClass="card">
+                                             <children>
+                                                <Label styleClass="h3" text="Supplies" />
+                                                <TableView fx:id="supplyTable" prefHeight="320.0">
+                                                   <columns>
+                                                      <TableColumn fx:id="supplyItemCol" prefWidth="260.0" text="Item" />
+                                                      <TableColumn fx:id="supplyCategoryCol" prefWidth="150.0" text="Category" />
+                                                      <TableColumn fx:id="supplyQuantityCol" prefWidth="130.0" text="Quantity" />
+                                                      <TableColumn fx:id="supplySiteCol" prefWidth="260.0" text="Staging site" />
+                                                      <TableColumn fx:id="supplyExpiresCol" prefWidth="120.0" text="Expires" />
+                                                      <TableColumn fx:id="supplyStatusCol" prefWidth="120.0" text="Status" />
+                                                   </columns>
+                                                   <columnResizePolicy>
+                                                      <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                                   </columnResizePolicy>
+                                                   <placeholder>
+                                                      <Label styleClass="muted" text="No supplies match these filters." />
+                                                   </placeholder>
+                                                </TableView>
+                                             </children>
+                                          </VBox>
+
+                                          <VBox spacing="12.0" styleClass="card">
+                                             <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                   <children>
+                                                      <Label styleClass="h3" text="Equipment" />
+                                                      <Region HBox.hgrow="ALWAYS" />
+                                                      <Button fx:id="markReadyButton" disable="true" mnemonicParsing="false" onAction="#markEquipmentReady" styleClass="outline-button" text="Mark Ready" />
+                                                      <Button fx:id="needsMaintenanceButton" disable="true" mnemonicParsing="false" onAction="#markEquipmentNeedsMaintenance" styleClass="outline-button" text="Needs Maintenance" />
+                                                      <Button fx:id="returnEquipmentButton" disable="true" mnemonicParsing="false" onAction="#returnEquipment" styleClass="outline-button" text="Return to Site" />
+                                                   </children>
+                                                </HBox>
+                                                <TableView fx:id="equipmentTable" prefHeight="300.0">
+                                                   <columns>
+                                                      <TableColumn fx:id="equipNameCol" prefWidth="260.0" text="Equipment" />
+                                                      <TableColumn fx:id="equipOwnershipCol" prefWidth="170.0" text="Ownership" />
+                                                      <TableColumn fx:id="equipConditionCol" prefWidth="150.0" text="Condition" />
+                                                      <TableColumn fx:id="equipFuelCol" prefWidth="170.0" text="Fuel" />
+                                                      <TableColumn fx:id="equipSiteCol" prefWidth="220.0" text="Staging site" />
+                                                      <TableColumn fx:id="equipStatusCol" prefWidth="120.0" text="Status" />
+                                                   </columns>
+                                                   <columnResizePolicy>
+                                                      <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                                   </columnResizePolicy>
+                                                   <placeholder>
+                                                      <Label styleClass="muted" text="No equipment matches these filters." />
+                                                   </placeholder>
+                                                </TableView>
+                                                <Label fx:id="equipmentDetail" styleClass="muted,body-small" text="Select equipment to see maintenance notes and loan details." wrapText="true" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </VBox>
+                                 </content>
+                              </Tab>
+
+                              <!-- ===================== Distribution ===================== -->
+                              <Tab fx:id="distributionTab" text="Distribution">
+                                 <content>
+                                    <HBox spacing="24.0" styleClass="tab-body">
+                                       <children>
+                                          <VBox maxWidth="420.0" minWidth="360.0" prefWidth="400.0" spacing="12.0" styleClass="card,form-card">
+                                             <children>
+                                                <Label styleClass="h3" text="Send to a Help Request" />
+                                                <Label styleClass="muted,body-small" text="Items matching the request's assistance type are listed first." wrapText="true" />
+                                                <Separator />
+                                                <Label styleClass="label-text" text="Help request *" />
+                                                <ComboBox fx:id="distRequest" maxWidth="Infinity" promptText="Choose an active request" />
+                                                <Label fx:id="distRequestDetail" styleClass="muted,body-small" text="" wrapText="true" />
+                                                <Label styleClass="label-text" text="Item or equipment *" />
+                                                <ComboBox fx:id="distItem" maxWidth="Infinity" promptText="Choose from inventory" />
+                                                <Label styleClass="label-text" text="Quantity *" />
+                                                <Spinner fx:id="distQuantity" editable="true" initialValue="1" max="100000" maxWidth="Infinity" min="1" />
+                                                <Label styleClass="label-text" text="Delivery notes" />
+                                                <TextField fx:id="distNotes" promptText="Ex: leave at front porch, call on arrival" />
+                                                <Label fx:id="distMessage" managed="false" styleClass="form-message" visible="false" wrapText="true" maxWidth="Infinity" />
+                                                <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#recordDistribution" styleClass="primary-button" text="Record Distribution" />
+                                             </children>
+                                          </VBox>
+
+                                          <VBox spacing="12.0" styleClass="card" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                   <children>
+                                                      <Label styleClass="h3" text="Distribution Log" />
+                                                      <Region HBox.hgrow="ALWAYS" />
+                                                      <Button fx:id="markDeliveredButton" disable="true" mnemonicParsing="false" onAction="#markDelivered" styleClass="outline-button" text="Mark Delivered" />
+                                                   </children>
+                                                </HBox>
+                                                <TableView fx:id="distTable" prefHeight="460.0" VBox.vgrow="ALWAYS">
+                                                   <columns>
+                                                      <TableColumn fx:id="distDateCol" prefWidth="130.0" text="Recorded" />
+                                                      <TableColumn fx:id="distRequestCol" prefWidth="100.0" text="Request" />
+                                                      <TableColumn fx:id="distRecipientCol" prefWidth="150.0" text="Recipient" />
+                                                      <TableColumn fx:id="distItemCol" prefWidth="220.0" text="Item" />
+                                                      <TableColumn fx:id="distQtyCol" prefWidth="60.0" text="Qty" />
+                                                      <TableColumn fx:id="distSiteCol" prefWidth="180.0" text="From site" />
+                                                      <TableColumn fx:id="distStatusCol" prefWidth="130.0" text="Status" />
+                                                   </columns>
+                                                   <columnResizePolicy>
+                                                      <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                                   </columnResizePolicy>
+                                                   <placeholder>
+                                                      <Label styleClass="muted" text="No distributions recorded yet." />
+                                                   </placeholder>
+                                                </TableView>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </content>
+                              </Tab>
+
+                              <!-- ===================== Drop-off locations ===================== -->
+                              <Tab fx:id="dropOffTab" text="Drop-off Locations">
+                                 <content>
+                                    <VBox spacing="18.0" styleClass="tab-body">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="emergency-notice">
+                                             <children>
+                                                <Label styleClass="body" text="Please check a site's hours before you go. Sites marked Paused are not accepting donations right now." wrapText="true" />
+                                             </children>
+                                          </HBox>
+                                          <FlowPane fx:id="siteCards" hgap="20.0" vgap="20.0">
+                                             <children>
+                                                <!-- Design-time sample card -->
+                                                <VBox prefWidth="620.0" spacing="10.0" styleClass="card,site-card">
+                                                   <children>
+                                                      <HBox alignment="TOP_LEFT" spacing="10.0">
+                                                         <children>
+                                                            <Label styleClass="h3" text="Downtown Charleston Donation Hub" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                                            <Label styleClass="stock-pill,stock-ok" text="Accepting donations" />
+                                                         </children>
+                                                      </HBox>
+                                                      <Label styleClass="body-small" text="75 Calhoun Street, Charleston, SC 29401" />
+                                                      <Label styleClass="muted,body-small" text="Daily 8:00 AM - 6:00 PM  ·  (843) 555-0142" />
+                                                      <FlowPane hgap="8.0" vgap="8.0">
+                                                         <children>
+                                                            <Label styleClass="feature-chip" text="Food" />
+                                                            <Label styleClass="feature-chip" text="Water" />
+                                                            <Label styleClass="feature-chip" text="Clothing" />
+                                                         </children>
+                                                      </FlowPane>
+                                                      <Label styleClass="muted,body-small" text="Use the loading dock on the Meeting Street side." wrapText="true" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </FlowPane>
+                                       </children>
+                                    </VBox>
+                                 </content>
+                              </Tab>
+                           </tabs>
+                        </TabPane>
+                     </children>
+                  </VBox>
+                  <fx:include fx:id="footer" source="footer.fxml" />
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

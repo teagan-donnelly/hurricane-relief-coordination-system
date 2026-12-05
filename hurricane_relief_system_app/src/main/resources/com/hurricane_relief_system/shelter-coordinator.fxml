@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="com.controllers.ShelterCoordinatorController" styleClass="resources-page,coordinator-page" prefWidth="1440" prefHeight="900">
+ <stylesheets><URL value="@resources.css"/><URL value="@coordinator.css"/></stylesheets>
+ <top><fx:include fx:id="navigation" source="navigation.fxml"/></top>
+ <center><ScrollPane fitToWidth="true" styleClass="resources-scroll" hbarPolicy="AS_NEEDED">
+  <content><VBox minWidth="820">
+   <VBox spacing="10" styleClass="coordinator-hero">
+    <Label text="Home / Coordinator Dashboard" styleClass="body-small,muted"/>
+    <Label text="Shelter Coordination" styleClass="h1"/>
+    <Label text="Keep shelter information current and prepare for arriving households." wrapText="true" styleClass="body-large"/>
+    <HBox spacing="12" alignment="CENTER_LEFT"><Label fx:id="welcome" styleClass="body-small"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="coordinator-secondary"/><Button text="Sign Out" onAction="#signOut" styleClass="coordinator-secondary"/></HBox>
+   </VBox>
+   <VBox spacing="24" styleClass="coordinator-body">
+    <Label fx:id="feedback" visible="false" managed="false" wrapText="true" styleClass="coordinator-message"/>
+<VBox spacing="12" styleClass="coordinator-card">
+ <Label text="Your Shelters" styleClass="h2"/>
+ <Label text="Select a shelter assigned to your coordinator account." wrapText="true" styleClass="body-small,muted"/>
+ <ComboBox fx:id="shelterChoice" maxWidth="Infinity" accessibleText="Shelter to manage"/>
+ <Label fx:id="emptyMessage" text="No shelter is assigned to your account. Ask your administrator to link your coordinator ID to a shelter." wrapText="true" visible="false" managed="false"/>
+</VBox>
+<VBox fx:id="shelterBody" spacing="24">
+ <VBox spacing="18" styleClass="coordinator-card">
+  <Label fx:id="shelterName" styleClass="h2"/><Label fx:id="shelterAddress" wrapText="true" styleClass="body-small,muted"/>
+  <HBox spacing="18"><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="People capacity" styleClass="label-text"/><TextField fx:id="capacity" accessibleText="People capacity"/></VBox><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="Current occupancy" styleClass="label-text"/><TextField fx:id="occupancy" accessibleText="Current occupancy"/></VBox><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="Pet capacity" styleClass="label-text"/><TextField fx:id="petCapacity" accessibleText="Pet capacity"/></VBox><VBox spacing="8" HBox.hgrow="ALWAYS"><Label text="Current pet occupancy" styleClass="label-text"/><TextField fx:id="petOccupancy" accessibleText="Current pet occupancy"/></VBox></HBox>
+  <HBox spacing="18" alignment="CENTER_LEFT"><Label text="Shelter status" styleClass="label-text"/><ComboBox fx:id="status" accessibleText="Shelter status"/></HBox>
+  <FlowPane hgap="25" vgap="12"><CheckBox fx:id="petFriendly" text="Pet friendly"/><CheckBox fx:id="power" text="Power available"/><CheckBox fx:id="medical" text="Medical staff available"/></FlowPane>
+  <Label text="Accessibility information (one feature per line)" styleClass="label-text"/>
+  <TextArea fx:id="accessibility" wrapText="true" prefRowCount="3" accessibleText="Accessibility information"/>
+  <HBox alignment="CENTER_RIGHT"><Button text="Save Shelter Information" onAction="#saveShelter" styleClass="coordinator-primary"/></HBox>
+ </VBox>
+ <VBox spacing="16" styleClass="coordinator-card">
+  <Label text="Incoming &amp; Arrived Households" styleClass="h2"/>
+  <Label text="Aid requesters whose active requests are assigned to this shelter. Check in the whole household when they arrive." wrapText="true" styleClass="body-small,muted"/>
+  <TableView fx:id="incomingTable" prefHeight="340" minHeight="240"/>
+ </VBox>
+ <VBox spacing="14" styleClass="coordinator-card">
+  <Label text="Current Occupants" styleClass="h2"/>
+  <Label fx:id="occupantNames" wrapText="true"/><Label fx:id="petNames" wrapText="true" styleClass="body-small,muted"/>
+ </VBox>
+</VBox>
+   </VBox>
+   <fx:include source="footer.fxml"/>
+  </VBox></content>
+ </ScrollPane></center>
+</BorderPane>

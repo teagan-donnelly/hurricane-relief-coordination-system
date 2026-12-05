@@ -63,6 +63,7 @@ public class DonationsController {
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("MMM d, h:mm a", Locale.US);
 
     @FXML private SharedNavigationController navigationController;
+    @FXML private javafx.scene.layout.BorderPane root;
     @FXML private Label supplyUnitsStat, equipmentStat, sitesStat, pendingStat;
     @FXML private TabPane sectionTabs;
 
@@ -111,11 +112,40 @@ public class DonationsController {
 
     @FXML
     private void initialize() {
+        if ("aid-coordinator".equals(root.getUserData()) && !isAidCoordinator())
+            throw new SecurityException("Sign in as an aid coordinator.");
         navigationController.setActivePage("resources");
         setUpRegisterTab();
         setUpInventoryTab();
         setUpDistributionTab();
         refreshAll();
+        sectionTabs.getTabs().get(2).setDisable(!isAidCoordinator());
+    }
+
+    public void configureForCoordinator() {
+        if (!isAidCoordinator()) throw new SecurityException("Sign in as an aid coordinator.");
+        navigationController.setActivePage("coordinator-dashboard");
+        sectionTabs.getSelectionModel().select(2);
+    }
+    @FXML private void refreshCoordinator() {
+        if (requireAidCoordinator()) refreshAll();
+    }
+    @FXML private void signOutCoordinator() {
+        CoordinatorNavigation.signOut(root.getScene());
+    }
+    private boolean isAidCoordinator() {
+        com.model.User current = com.model.HurricaneReliefApplication.getInstance().getCurrentUser();
+        return current instanceof com.model.Coordinator
+            && ((com.model.Coordinator) current).getRole() == com.model.CoordinatorRole.AID;
+    }
+    private boolean requireAidCoordinator() {
+        if (isAidCoordinator()) return true;
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
+            javafx.scene.control.Alert.AlertType.WARNING, "Sign in as an aid coordinator to manage distributions or equipment.");
+        if (root.getScene() != null) alert.initOwner(root.getScene().getWindow());
+        alert.setHeaderText("Aid coordinator access required");
+        alert.showAndWait();
+        return false;
     }
 
     // =====================================================================
@@ -321,9 +351,9 @@ public class DonationsController {
 
     private void updateEquipmentActions() {
         EquipmentDonation item = equipmentTable.getSelectionModel().getSelectedItem();
-        markReadyButton.setDisable(item == null || item.getCondition() == EquipmentDonation.Condition.READY);
-        needsMaintenanceButton.setDisable(item == null || item.getCondition() != EquipmentDonation.Condition.READY);
-        returnEquipmentButton.setDisable(item == null || item.getStatus() != EquipmentDonation.Status.DEPLOYED);
+        markReadyButton.setDisable(!isAidCoordinator() || item == null || item.getCondition() == EquipmentDonation.Condition.READY);
+        needsMaintenanceButton.setDisable(!isAidCoordinator() || item == null || item.getCondition() != EquipmentDonation.Condition.READY);
+        returnEquipmentButton.setDisable(!isAidCoordinator() || item == null || item.getStatus() != EquipmentDonation.Status.DEPLOYED);
         if (item == null) {
             equipmentDetail.setText("Select equipment to see maintenance notes and loan details.");
             return;
@@ -342,6 +372,7 @@ public class DonationsController {
 
     @FXML
     private void markEquipmentReady() {
+        if (!requireAidCoordinator()) return;
         EquipmentDonation item = equipmentTable.getSelectionModel().getSelectedItem();
         if (item == null) return;
         item.updateCondition(EquipmentDonation.Condition.READY, null);
@@ -350,6 +381,7 @@ public class DonationsController {
 
     @FXML
     private void markEquipmentNeedsMaintenance() {
+        if (!requireAidCoordinator()) return;
         EquipmentDonation item = equipmentTable.getSelectionModel().getSelectedItem();
         if (item == null) return;
         TextInputDialog dialog = new TextInputDialog(value(item.getMaintenanceNotes(), ""));
@@ -364,6 +396,7 @@ public class DonationsController {
 
     @FXML
     private void returnEquipment() {
+        if (!requireAidCoordinator()) return;
         EquipmentDonation item = equipmentTable.getSelectionModel().getSelectedItem();
         if (item == null) return;
         item.returnToSite();
@@ -424,7 +457,8 @@ public class DonationsController {
         AssistanceType type = request == null ? null : request.getAssistanceType();
         List<InventoryChoice> choices = new ArrayList<>();
         for (SupplyDonation supply : donations.getSupplies()) {
-            if (supply.getQuantity() > 0) {
+            if (supply.getQuantity() > 0 && (supply.getExpirationDate() == null
+                    || !supply.getExpirationDate().isBefore(LocalDate.now()))) {
                 choices.add(new InventoryChoice(supply, null, DonationManager.matches(supply, type)));
             }
         }
@@ -458,11 +492,19 @@ public class DonationsController {
 
     @FXML
     private void recordDistribution() {
+        if (!requireAidCoordinator()) return;
         HelpRequest request = distRequest.getValue();
         InventoryChoice choice = distItem.getValue();
         try {
             if (request == null) throw new IllegalArgumentException("Choose a help request.");
+            HelpRequest liveRequest = RequestManager.getInstance().getRequest(request.getRequestID());
+            if (liveRequest == null || CLOSED_REQUESTS.contains(liveRequest.getRequestStatus())
+                    || liveRequest.getRequestStatus() == RequestStatus.PENDING_REVIEW)
+                throw new IllegalStateException("Choose an approved, active request. Refresh if its status changed.");
             if (choice == null) throw new IllegalArgumentException("Choose an item or piece of equipment to send.");
+            if (choice.supply != null && choice.supply.getExpirationDate() != null
+                    && choice.supply.getExpirationDate().isBefore(LocalDate.now()))
+                throw new IllegalStateException("This supply has expired and cannot be distributed.");
             commit(distQuantity);
             DistributionRecord record = choice.equipment != null
                 ? donations.assignEquipment(choice.equipment, request, distNotes.getText())
@@ -481,6 +523,7 @@ public class DonationsController {
 
     @FXML
     private void markDelivered() {
+        if (!requireAidCoordinator()) return;
         DistributionRecord record = distTable.getSelectionModel().getSelectedItem();
         if (record == null || record.getStatus() == DistributionRecord.Status.DELIVERED) return;
         record.markDelivered();

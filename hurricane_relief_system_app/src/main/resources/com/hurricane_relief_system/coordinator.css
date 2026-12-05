@@ -1,0 +1,35 @@
+/* Scoped styles reuse the application's Public Sans font and colour tokens. */
+.coordinator-page .coordinator-hero { -fx-padding: 28 48; -fx-background-color: linear-gradient(to right, #e8f1f8, #d6e5ee); }
+.coordinator-page .coordinator-body { -fx-padding: 30 48 48 48; }
+.coordinator-page .coordinator-card, .coordinator-page .coordinator-stat {
+ -fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10;
+ -fx-border-color: -hr-neutral-200; -fx-padding: 24;
+}
+.coordinator-page .coordinator-stat { -fx-padding: 20; -fx-min-width: 155; }
+.coordinator-page .coordinator-tabs > .tab-header-area .tab-header-background { -fx-background-color: #e8eef3; }
+.coordinator-page .coordinator-tabs .tab { -fx-background-color: #e8eef3; -fx-padding: 12 16; }
+.coordinator-page .coordinator-tabs .tab:selected { -fx-background-color: white; -fx-border-color: transparent transparent -hr-green-600 transparent; -fx-border-width: 0 0 3 0; }
+.coordinator-page .coordinator-tab-body { -fx-padding: 22; -fx-background-color: white; }
+.coordinator-page .table-view { -fx-background-color: white; -fx-border-color: -hr-neutral-200; -fx-border-radius: 6; -fx-table-cell-border-color: #eef1f4; }
+.coordinator-page .table-view .column-header-background, .coordinator-page .table-view .column-header { -fx-background-color: #e9f1f8; }
+.coordinator-page .table-view .column-header .label { -fx-font-size: 12px; -fx-text-fill: -hr-navy-900; -fx-padding: 10 4; }
+.coordinator-page .table-cell { -fx-padding: 12 8; -fx-font-size: 13px; }
+.coordinator-page .table-row-cell:filled:selected { -fx-background-color: #e2edf6; }
+.coordinator-page .table-row-cell:filled:selected .text { -fx-fill: -hr-navy-900; }
+.coordinator-page .text-field, .coordinator-page .text-area, .coordinator-page .combo-box {
+ -fx-background-color: white; -fx-border-color: #9aaab7; -fx-border-radius: 5; -fx-background-radius: 5;
+ -fx-font-size: 15px; -fx-padding: 8;
+}
+.coordinator-page .text-area .content { -fx-background-color: white; }
+.coordinator-page .text-field:focused, .coordinator-page .combo-box:focused, .coordinator-page .text-area:focused { -fx-border-color: -hr-blue-700; }
+.coordinator-page .coordinator-primary, .coordinator-page .coordinator-secondary {
+ -fx-min-height: 42; -fx-padding: 10 18; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand; -fx-font-family: "Public Sans SemiBold";
+}
+.coordinator-page .coordinator-primary { -fx-background-color: -hr-navy-900; -fx-text-fill: white; }
+.coordinator-page .coordinator-primary:hover { -fx-background-color: #285471; }
+.coordinator-page .coordinator-secondary { -fx-background-color: white; -fx-border-color: -hr-navy-900; -fx-text-fill: -hr-navy-900; }
+.coordinator-page .coordinator-secondary:hover { -fx-background-color: -hr-blue-50; }
+.coordinator-page .coordinator-message { -fx-padding: 15; -fx-background-color: -hr-amber-50; -fx-text-fill: -hr-amber-700; -fx-background-radius: 6; }
+.coordinator-page.coordinator-dialog { -fx-background-color: white; -fx-padding: 20; }
+.coordinator-page.coordinator-dialog .button-bar { -fx-padding: 18 0 0 0; }
+.coordinator-page .coordinator-detail { -fx-padding: 18; -fx-background-color: #f5f7f9; -fx-background-radius: 8; }
