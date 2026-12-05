@@ -4,9 +4,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 import com.hurricane_relief_system.AccountViewData;
+import com.hurricane_relief_system.App;
 import com.model.HurricaneReliefApplication;
 import com.model.Location;
 import com.model.User;
+import com.model.Volunteer;
 
 import javafx.application.Platform;
 import javafx.concurrent.Task;
@@ -72,6 +74,11 @@ public class EditAccountController {
         });
 
         user = HurricaneReliefApplication.getInstance().getCurrentUser();
+        // Coordinators approve volunteers through the volunteer manager's copy, so start from
+        // that copy to keep the newest approval and credential status.
+        if (user instanceof Volunteer && App.getCurrentVolunteer() != null) {
+            user = App.getCurrentVolunteer();
+        }
         if (user == null) {
             saveButton.setDisable(true);
             showError("Please sign in to edit your profile.");

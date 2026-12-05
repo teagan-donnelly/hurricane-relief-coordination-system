@@ -162,6 +162,12 @@
                         <HBox spacing="12"><Label text="Hours" minWidth="95" styleClass="account-key" /><Label fx:id="volunteerHours" wrapText="true" styleClass="account-value" /></HBox>
                         <Button fx:id="editVolunteerButton" text="Edit Volunteer Profile" onAction="#registerVolunteer" maxWidth="Infinity" styleClass="account-primary" />
                       </VBox>
+                      <VBox fx:id="adminCard" spacing="16" styleClass="account-card" visible="false" managed="false">
+                        <Label text="☷" styleClass="account-role-icon" />
+                        <Label text="Volunteer Approvals" wrapText="true" styleClass="account-card-title" />
+                        <Label text="Review credentials and background checks, see active volunteers, and manage coordinator roles." wrapText="true" />
+                        <Button fx:id="adminButton" text="Open Volunteer Approvals" onAction="#openAdmin" maxWidth="Infinity" styleClass="account-primary" />
+                      </VBox>
                       <VBox fx:id="volunteerCard" spacing="16" styleClass="account-card">
                         <Label text="♧" styleClass="account-role-icon" />
                         <Label text="Become a Volunteer" wrapText="true" styleClass="account-card-title" />

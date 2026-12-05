@@ -18,7 +18,8 @@ public class MyAccountController {
     @FXML private VBox emergencyContacts;
     @FXML private Button editProfileButton, volunteerButton, coordinatorButton, signOutButton;
     @FXML private Label accountRole, sideTitle;
-    @FXML private VBox volunteerProfileCard, volunteerCard, coordinatorCard;
+    @FXML private VBox volunteerProfileCard, volunteerCard, coordinatorCard, adminCard;
+    @FXML private Button adminButton;
     @FXML private Label volunteerStatus, volunteerAvailability, volunteerTravel, volunteerSkills;
     @FXML private Label volunteerCredentials, volunteerSupplies, volunteerHours;
     @FXML private Button editVolunteerButton;
@@ -34,6 +35,8 @@ public class MyAccountController {
         data -> showMessage("Volunteer registration is coming soon.");
     private Consumer<AccountViewData> coordinatorHandler =
         data -> showMessage("Coordinator applications are coming soon.");
+    private Runnable adminHandler =
+        () -> showMessage("Volunteer approvals are coming soon.");
     private Runnable signOutHandler =
         () -> showMessage("Connect Sign Out to your session manager and login screen. You are still signed in.");
 
@@ -100,6 +103,7 @@ public class MyAccountController {
         setShown(volunteerCard, data.isRequester());
         setShown(coordinatorCard, !data.isCoordinator());
         setShown(volunteerProfileCard, data.isVolunteer());
+        setShown(adminCard, data.canReviewVolunteers());
         if (data.isVolunteer()) {
             volunteerStatus.setText(value(data.approvalStatus()));
             volunteerStatus.getStyleClass().removeAll("status-approved", "status-pending");
@@ -147,6 +151,7 @@ public class MyAccountController {
         volunteerButton.setDisable(disabled);
         coordinatorButton.setDisable(disabled);
         editVolunteerButton.setDisable(disabled);
+        adminButton.setDisable(disabled);
         // Sign Out stays available even if profile loading fails.
     }
 
@@ -155,6 +160,8 @@ public class MyAccountController {
     @FXML private void registerVolunteer() { if (account != null) volunteerHandler.accept(account); }
     @FXML private void registerCoordinator() { if (account != null) coordinatorHandler.accept(account); }
     @FXML private void signOut() { signOutHandler.run(); }
+    @FXML private void openAdmin() { if (account != null) adminHandler.run(); }
+    public void setAdminHandler(Runnable handler) { adminHandler = Objects.requireNonNull(handler); }
 
     public void setEditProfileHandler(Consumer<AccountViewData> handler) { editHandler = Objects.requireNonNull(handler); }
     public void setChangePasswordHandler(Runnable handler) { passwordHandler = Objects.requireNonNull(handler); }

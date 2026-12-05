@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane
+  xmlns="http://javafx.com/javafx/17"
+  xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="com.controllers.VolunteerAdminController"
+  minWidth="0"
+  prefWidth="1180"
+  prefHeight="900"
+  styleClass="account-page,resources-page">
+  <stylesheets>
+    <URL value="@resources.css" />
+    <URL value="@my-account.css" />
+    <URL value="@account-forms.css" />
+  </stylesheets>
+  <top>
+    <fx:include fx:id="navigation" source="navigation.fxml" />
+  </top>
+  <center>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+      <content>
+        <VBox fillWidth="true" minWidth="0" styleClass="account-content">
+          <children>
+            <VBox spacing="10" styleClass="account-hero">
+              <Label text="Home / Volunteer Approvals" styleClass="account-muted" />
+              <Label text="Volunteer Approvals" styleClass="account-page-title" />
+              <Label wrapText="true"
+                text="Review volunteer credentials and background checks, see who is active, and manage coordinator roles." />
+            </VBox>
+            <VBox spacing="24" styleClass="account-body">
+              <Label fx:id="accessMessage" wrapText="true" maxWidth="Infinity" visible="false" managed="false"
+                styleClass="form-error" />
+              <HBox fx:id="reviewArea" spacing="24">
+                <VBox spacing="20" minWidth="320" prefWidth="340">
+                  <VBox spacing="12" styleClass="account-card">
+                    <Label fx:id="pendingTitle" text="Pending Review" styleClass="account-card-title" />
+                    <Separator />
+                    <ListView fx:id="pendingList" styleClass="admin-list" />
+                  </VBox>
+                  <VBox spacing="12" styleClass="account-card">
+                    <Label fx:id="approvedTitle" text="Approved Volunteers" styleClass="account-card-title" />
+                    <Label text="Active means the volunteer is marked available." wrapText="true" styleClass="form-hint" />
+                    <Separator />
+                    <ListView fx:id="approvedList" styleClass="admin-list" />
+                  </VBox>
+                </VBox>
+                <VBox spacing="14" styleClass="account-card" HBox.hgrow="ALWAYS">
+                  <Label fx:id="detailName" text="Select a volunteer" wrapText="true" styleClass="account-card-title" />
+                  <Label fx:id="detailStatus" wrapText="true" />
+                  <Separator />
+                  <VBox fx:id="detailBox" spacing="12" visible="false" managed="false">
+                    <HBox spacing="12"><Label text="Contact" minWidth="120" styleClass="account-key" /><Label fx:id="detailContact" wrapText="true" styleClass="account-value" /></HBox>
+                    <HBox spacing="12"><Label text="Home base" minWidth="120" styleClass="account-key" /><Label fx:id="detailLocation" wrapText="true" styleClass="account-value" /></HBox>
+                    <HBox spacing="12"><Label text="Availability" minWidth="120" styleClass="account-key" /><Label fx:id="detailAvailability" wrapText="true" styleClass="account-value" /></HBox>
+                    <HBox spacing="12"><Label text="Specialties" minWidth="120" styleClass="account-key" /><Label fx:id="detailSkills" wrapText="true" styleClass="account-value" /></HBox>
+                    <HBox spacing="12"><Label text="Vehicles and equipment" minWidth="120" maxWidth="120" wrapText="true" styleClass="account-key" /><Label fx:id="detailSupplies" wrapText="true" styleClass="account-value" /></HBox>
+                    <Separator />
+                    <Label text="Credentials" styleClass="form-label" />
+                    <VBox fx:id="credentialRows" spacing="8" />
+                    <Separator />
+                    <CheckBox fx:id="backgroundCheck" wrapText="true"
+                      text="Background check completed and passed" />
+                    <HBox spacing="12">
+                      <Button fx:id="approveButton" text="Approve Volunteer" onAction="#approveVolunteer" styleClass="account-primary" />
+                      <Button fx:id="rejectButton" text="Reject" onAction="#rejectVolunteer" styleClass="account-signout" />
+                      <Button fx:id="suspendButton" text="Remove Approval" onAction="#suspendVolunteer" styleClass="account-signout" />
+                    </HBox>
+                  </VBox>
+                  <Label fx:id="feedback" wrapText="true" maxWidth="Infinity" visible="false" managed="false"
+                    styleClass="form-error" />
+                </VBox>
+              </HBox>
+              <VBox fx:id="roleCard" spacing="14" styleClass="account-card">
+                <Label text="Coordinator Roles" styleClass="account-card-title" />
+                <Label wrapText="true" styleClass="form-hint"
+                  text="Approve a coordinator application by giving the user a role. Coordinators must enter a verification code each time they sign in." />
+                <Separator />
+                <HBox spacing="12" alignment="BOTTOM_LEFT">
+                  <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Username" styleClass="form-label" />
+                    <TextField fx:id="roleUsername" promptText="Username from the application" />
+                  </VBox>
+                  <VBox spacing="6" minWidth="220">
+                    <Label text="Role" styleClass="form-label" />
+                    <ComboBox fx:id="roleChoice" maxWidth="Infinity" promptText="Choose a role" />
+                  </VBox>
+                  <Button fx:id="grantButton" text="Grant Role" onAction="#grantRole" styleClass="account-primary" />
+                </HBox>
+                <Label fx:id="roleFeedback" wrapText="true" maxWidth="Infinity" visible="false" managed="false"
+                  styleClass="form-error" />
+              </VBox>
+            </VBox>
+            <fx:include fx:id="footer" source="footer.fxml" />
+          </children>
+        </VBox>
+      </content>
+    </ScrollPane>
+  </center>
+</BorderPane>

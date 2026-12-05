@@ -49,9 +49,9 @@ public class Volunteer extends User {
                      ArrayList<String> emergencyContacts, boolean availability, ArrayList<String> skills,
                      ArrayList<Credential> credentials, ArrayList<String> supplies, boolean isVerified,
                      boolean isDispatched, double volunteerHours) {
-        
+
         super(firstName, lastName, userID, email, phone, userName, password, location, birthDate, notificationPreference, emergencyContacts);
-        
+
         this.availability = availability;
         this.skills = skills;
         this.credentials = credentials;
@@ -88,9 +88,9 @@ public class Volunteer extends User {
                      ArrayList<String> emergencyContacts, boolean availability, double travelDistance,
                      ArrayList<String> skills, ArrayList<Credential> credentials, ArrayList<String> supplies,
                      boolean isVerified, boolean isDispatched, double volunteerHours) {
-        
+
         super(firstName, lastName, userID, email, phone, userName, password, location, birthDate, notificationPreference, emergencyContacts);
-        
+
         this.availability = availability;
         this.travelDistance = travelDistance;
         this.skills = skills;
@@ -442,6 +442,12 @@ public class Volunteer extends User {
      * @param isDispatched true if the volunteer is dispatched
      */
     public void setDispatched(boolean isDispatched) { this.isDispatched = isDispatched; }
+
+    /**
+     * Sets if a coordinator has approved the volunteer's credentials and background check.
+     * @param isVerified true if the volunteer is approved
+     */
+    public void setVerified(boolean isVerified) { this.isVerified = isVerified; }
 
     /**
      * sets fi the volunteer is availible
