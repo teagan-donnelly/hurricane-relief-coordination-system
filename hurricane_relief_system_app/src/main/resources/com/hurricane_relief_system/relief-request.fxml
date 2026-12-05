@@ -30,7 +30,7 @@
       <content>
         <VBox
           fx:id="pageContent"
-          minWidth="1000">
+          minWidth="760">
           <children>
             <VBox
               spacing="10"
@@ -39,17 +39,19 @@
                 text="Home / Request Help"
                 styleClass="muted" />
               <Label
+                fx:id="pageTitle"
                 text="Create a Relief Request"
                 styleClass="page-title" />
               <Label
+                fx:id="pageDescription"
                 text="Provide details about your situation so we can connect you with the right support."
                 wrapText="true" />
               <Label
                 text="* Required field"
                 styleClass="small" />
-              <HBox
+              <FlowPane
                 alignment="CENTER_LEFT"
-                spacing="10"
+                hgap="10" vgap="10"
                 styleClass="request-type-selector">
                 <Label
                   text="Request type"
@@ -59,12 +61,24 @@
                   text="Personal"
                   styleClass="request-type-toggle" />
                 <ToggleButton
-                  fx:id="infrastructureTypeToggle"
-                  text="Infrastructure"
+                  fx:id="quickTypeToggle"
+                  text="Quick / Guest"
                   styleClass="request-type-toggle" />
+                <ToggleButton
+                  fx:id="infrastructureTypeToggle"
+                  text="Hazard Report"
+                  styleClass="request-type-toggle" />
+              </FlowPane>
+              <Label fx:id="guestNotice" wrapText="true"
+                text="No account needed for a quick request or hazard report. Contact information is optional."
+                styleClass="guest-notice" />
+              <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="reportLookup" promptText="Your full report code" prefWidth="330" />
+                <Button text="Add to a previous report" onAction="#findReport" styleClass="outline" />
               </HBox>
             </VBox>
             <HBox
+              fx:id="formBody"
               spacing="26"
               styleClass="body">
               <VBox
@@ -116,6 +130,7 @@
                   spacing="16"
                   styleClass="card">
                   <Label
+                    fx:id="detailsTitle"
                     text="Request Details"
                     styleClass="card-title" />
                   <VBox
@@ -135,6 +150,7 @@
                     HBox.hgrow="ALWAYS"
                     prefWidth="220">
                     <Label
+                      fx:id="descriptionLabel"
                       text="Description of Need *"
                       styleClass="field-label" />
                     <TextArea
@@ -144,6 +160,8 @@
                       prefRowCount="3"
                       promptText="Briefly describe your situation and the assistance you need…" />
                   </VBox>
+                  <Label fx:id="quickUrgentNotice" text="Quick requests are marked urgent. In an emergency, call 911."
+                    wrapText="true" styleClass="quick-urgent" />
                   <VBox
                     spacing="4"
                     styleClass="urgent-box">
@@ -163,6 +181,26 @@
                   <Label
                     text="Location Information"
                     styleClass="card-title" />
+                  <Label text="Enter an address, or use coordinates for a quick request or hazard report."
+                    fx:id="locationInstructions" wrapText="true" />
+                  <FlowPane fx:id="coordinateFields" hgap="12" vgap="10" alignment="CENTER_LEFT">
+                    <Button fx:id="locateButton" text="Use My Location" onAction="#useMyLocation" styleClass="outline" />
+                    <VBox spacing="7">
+                      <Label text="Latitude" styleClass="field-label" />
+                      <TextField fx:id="latitude" promptText="-90 to 90" prefWidth="145" />
+                    </VBox>
+                    <VBox spacing="7">
+                      <Label text="Longitude" styleClass="field-label" />
+                      <TextField fx:id="longitude" promptText="-180 to 180" prefWidth="145" />
+                    </VBox>
+                  </FlowPane>
+                  <Label fx:id="locationFeedback" wrapText="true" styleClass="muted"
+                    text="Device location is used only when you choose to share it. Check that it is where help is needed." />
+                  <TitledPane fx:id="addressPane" text="Use a street address instead" expanded="false" styleClass="address-option">
+                    <VBox spacing="15">
+                  <Label text="Street address, city, state, and ZIP are required when you use an address."
+                    wrapText="true" styleClass="muted" />
+                  <Button text="Clear coordinates and use this address" onAction="#useAddress" styleClass="text-button" />
                   <HBox
                     spacing="15">
                     <VBox
@@ -241,6 +279,8 @@
                         promptText="Gate code or landmarks" />
                     </VBox>
                   </HBox>
+                    </VBox>
+                  </TitledPane>
                 </VBox>
                 <VBox
                   fx:id="householdSection"
@@ -432,7 +472,7 @@
                         onAction="#choosePhoto"
                         styleClass="upload-button" />
                       <Label
-                        text="Drag and drop a photo here, or use the button above."
+                        text="Use the button above to attach a photo of the situation."
                         wrapText="true" />
                       <Label
                         text="JPG or PNG, up to 10 MB"
@@ -452,13 +492,33 @@
                 <VBox
                   fx:id="reviewSection"
                   spacing="12">
+                  <VBox fx:id="guestContactSection" spacing="12" styleClass="card">
+                    <Label text="Contact Information (optional)" styleClass="card-title" />
+                    <Label text="Leave a way for the relief team to reach you. You do not need a username or password."
+                      wrapText="true" />
+                    <TextField fx:id="guestName" promptText="Name (optional)" accessibleText="Contact name, optional" />
+                    <TextField fx:id="guestPhone" promptText="Phone number (optional)" accessibleText="Contact phone number, optional" />
+                    <TextField fx:id="guestEmail" promptText="Email address (optional)" accessibleText="Contact email address, optional" />
+                  </VBox>
                   <Label
                     fx:id="feedback"
                     managed="false"
                     visible="false"
                     wrapText="true"
                     styleClass="feedback" />
+                  <VBox fx:id="confirmationSection" spacing="12" styleClass="card" visible="false" managed="false">
+                    <Label text="Report Submitted" styleClass="card-title" />
+                    <Label fx:id="confirmationMessage" wrapText="true" />
+                    <TextField fx:id="reportCode" editable="false" accessibleText="Report code, select and copy to keep it" />
+                    <Label text="Keep this code private. Use it above to add information after leaving this page."
+                      wrapText="true" styleClass="muted" />
+                    <Label text="Add Information" styleClass="field-label" />
+                    <TextArea fx:id="followUp" wrapText="true" promptText="New information about your situation" />
+                    <Button fx:id="saveFollowUpButton" text="Save Additional Information" onAction="#saveFollowUp" styleClass="primary" />
+                    <Button text="Start Another Report" onAction="#navigate" userData="request-help" styleClass="outline" />
+                  </VBox>
                   <HBox
+                    fx:id="submitActions"
                     alignment="CENTER_RIGHT"
                     spacing="12">
                     <Button

@@ -67,6 +67,82 @@ public class RequestManager {
     }
 
     /**
+     * Saves a submission before changing the live request list.
+     * Registered forms can combine duplicates; quick reports can keep separate IDs.
+     * @param request the submitted request
+     * @param combineDuplicates whether an active matching request should be updated
+     * @return the saved request, or null if saving failed
+     */
+    public HelpRequest submitRequest(HelpRequest request, boolean combineDuplicates) {
+        if (!validateRequest(request)) {
+            return null;
+        }
+        if (combineDuplicates) {
+            for (HelpRequest existing : requests) {
+                if (!validateRequest(existing) || existing.getUser().getUserId() == null
+                        || existing.getLocation().getStreetAddress() == null
+                        || request.getLocation().getStreetAddress() == null
+                        || existing.getRequestType() != request.getRequestType()
+                        || existing.getRequestStatus() == RequestStatus.DENIED) {
+                    continue;
+                }
+                if (isDuplicate(existing, request)) {
+                    HelpRequest proposed = copyRequest(existing);
+                    mergeRequest(proposed, request);
+                    if (!DataWriter.saveRequest(proposed)) {
+                        return null;
+                    }
+                    existing.updateRequest(proposed.getComment(), proposed.getAssistanceType(),
+                            proposed.getLocation(), proposed.getPhoto());
+                    existing.setUrgency(proposed.getUrgency());
+                    return existing;
+                }
+            }
+        }
+        if (!DataWriter.saveRequest(request)) {
+            return null;
+        }
+        requests.add(request);
+        return request;
+    }
+
+    /**
+     * Copies a report before combining it with another submission.
+     * @param request the report to copy
+     * @return a copy with the same ID, details, and assignments
+     */
+    private HelpRequest copyRequest(HelpRequest request) {
+        HelpRequest copy;
+        if (request instanceof PersonalRequest) {
+            PersonalRequest personal = (PersonalRequest) request;
+            PersonalRequest saved = new PersonalRequest(request.getRequestID(), request.getRequestType(),
+                    request.getUser(), request.getComment(), request.getAssistanceType(), request.getUrgency(),
+                    request.getRequestStatus(), request.getLocation(), request.getPhoto(), personal.getHouseholdSize(),
+                    personal.getAccessInstructions(), personal.getPets(), personal.getChildren());
+            for (String member : personal.getHouseholdMembers()) {
+                saved.addHouseholdMember(member);
+            }
+            for (String pet : personal.getPetNames()) {
+                saved.addPet(pet);
+            }
+            saved.setMedicalNote(personal.getMedicalNote());
+            copy = saved;
+        } else if (request instanceof InfrustructureRequest) {
+            InfrustructureRequest hazard = (InfrustructureRequest) request;
+            copy = new InfrustructureRequest(request.getRequestID(), request.getRequestType(), request.getUser(),
+                    request.getComment(), request.getAssistanceType(), request.getUrgency(), request.getRequestStatus(),
+                    request.getLocation(), request.getPhoto(), hazard.getHazardType(), hazard.getReportTime());
+        } else {
+            copy = new HelpRequest(request.getRequestID(), request.getRequestType(), request.getUser(),
+                    request.getComment(), request.getAssistanceType(), request.getUrgency(), request.getRequestStatus(),
+                    request.getLocation(), request.getPhoto());
+        }
+        copy.setAssignedVolunteerID(request.getAssignedVolunteerID());
+        copy.setSelectedShelterID(request.getSelectedShelterID());
+        return copy;
+    }
+
+    /**
      * Removes a request from the manager.
      * @param request Help request to remove
      */

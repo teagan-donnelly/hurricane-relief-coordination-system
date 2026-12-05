@@ -260,6 +260,13 @@ public class DataWriter extends AppConstants {
         obj.put(REQUEST_TYPE, request.getRequestType() != null ? request.getRequestType().name() : "");
         obj.put(REQUEST_USER_ID, request.getUser() != null && request.getUser().getUserId() != null 
                 ? request.getUser().getUserId().toString() : "");
+        if (request.getUser() instanceof GuestUser) {
+            JSONObject guest = new JSONObject();
+            guest.put(USER_FIRST_NAME, request.getUser().getFirstName());
+            guest.put(USER_EMAIL, request.getUser().getEmail());
+            guest.put(USER_PHONE, request.getUser().getPhone());
+            obj.put(REQUEST_GUEST_CONTACT, guest);
+        }
         obj.put(REQUEST_COMMENT, request.getComment());
         obj.put(REQUEST_ASSISTANCE_TYPE, request.getAssistanceType() != null ? request.getAssistanceType().name() : "");
         obj.put(REQUEST_URGENCY, request.getUrgency() != null ? request.getUrgency().name() : "");
