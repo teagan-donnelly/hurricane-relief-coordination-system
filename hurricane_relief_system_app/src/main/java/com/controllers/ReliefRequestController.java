@@ -513,7 +513,7 @@ public class ReliefRequestController {
         } else {
             addressPane.setText("Street Address");
             locationInstructions.setText("Enter the address where your household needs help.");
-            guestNotice.setText("Personal requests require an aid requester account. Choose Quick / Guest to report without signing in.");
+            guestNotice.setText("Personal requests require an aid requester account. Choose Quick Request to report without signing in.");
             descriptionLabel.setText("Description of Need *");
         }
 
@@ -801,7 +801,7 @@ public class ReliefRequestController {
 
         User currentUser = HurricaneReliefApplication.getInstance().getCurrentUser();
         if (!infrastructure && !isQuickRequest() && !(currentUser instanceof AidRequester)) {
-            showFeedback("Sign in to an aid requester account, or choose Quick / Guest to submit without an account.");
+            showFeedback("Sign in to an aid requester account, or choose Quick Request to submit without an account.");
             return;
         }
         final User reporter = getReporter(currentUser);
@@ -1162,7 +1162,7 @@ public class ReliefRequestController {
         }
         User current = HurricaneReliefApplication.getInstance().getCurrentUser();
         if (!canUpdateReport(request, current)) {
-            showFeedback("No accessible quick request or guest hazard report matches that code.");
+            showFeedback("No accessible quick request or hazard report matches that code.");
             return;
         }
         if (isClosed(request)) {

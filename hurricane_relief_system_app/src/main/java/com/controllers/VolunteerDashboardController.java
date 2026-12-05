@@ -7,13 +7,15 @@ import com.model.HelpRequest;
 import com.model.RequestManager;
 import com.model.Volunteer;
 import com.model.VolunteerManager;
-import java.io.IOException;
 import java.util.ArrayList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
-import javafx.scene.layout.FlowPane;
+import javafx.geometry.Pos;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
@@ -25,7 +27,11 @@ public class VolunteerDashboardController {
     @FXML
     private Label welcome;
     @FXML
-    private Label profileSummary;
+    private Label approvalStatus;
+    @FXML
+    private Label travelRadius;
+    @FXML
+    private Label specialties;
     @FXML
     private Label feedback;
     @FXML
@@ -68,23 +74,21 @@ public class VolunteerDashboardController {
         if (!manager.refreshDispatchStatus(volunteer)) {
             feedback.setText("Could not save your availability. Check the data files and refresh.");
         }
-        welcome.setText("Volunteer Dashboard");
-        String approval = "Approval pending";
-        if (volunteer.isVerified()) {
-            approval = "Approved volunteer";
-        }
+        welcome.setText("Welcome, " + volunteer.getFirstName());
+        approvalStatus.setText(volunteer.isVerified() ? "Approved" : "Pending review");
+        approvalStatus.getStyleClass().removeAll("work-badge-green", "work-badge-amber");
+        approvalStatus.getStyleClass().add(volunteer.isVerified() ? "work-badge-green" : "work-badge-amber");
         String skills = "No specialties saved";
         if (volunteer.getSkills() != null && !volunteer.getSkills().isEmpty()) {
             skills = String.join(", ", volunteer.getSkills());
         }
-        profileSummary.setText(volunteer.getFirstName() + " " + volunteer.getLastName()
-                + " | " + approval + "\nSpecialties: " + skills
-                + "\nTravel radius: " + radiusText());
+        specialties.setText(skills);
+        travelRadius.setText(radiusText());
         available.setSelected(volunteer.isAvailability());
         currentAssignment.getChildren().clear();
         HelpRequest current = manager.getCurrentAssignment(volunteer);
         if (current == null) {
-            currentAssignment.getChildren().add(new Label("No current assignment. Choose a request below to help."));
+            currentAssignment.getChildren().add(empty("No current assignment. Choose a request below to help."));
         } else {
             addRequest(currentAssignment, current, false);
         }
@@ -127,9 +131,9 @@ public class VolunteerDashboardController {
 
     private String radiusText() {
         if (volunteer.getTravelDistance() <= 0) {
-            return "No distance limit saved";
+            return "No limit";
         }
-        return volunteer.getTravelDistance() + " miles";
+        return String.format("%.0f miles", volunteer.getTravelDistance());
     }
 
     private void renderRequests(VBox container, ArrayList<HelpRequest> requests,
@@ -139,26 +143,30 @@ public class VolunteerDashboardController {
             addRequest(container, request, showReason);
         }
         if (requests.isEmpty()) {
-            Label empty = new Label(emptyMessage);
-            empty.setWrapText(true);
-            container.getChildren().add(empty);
+            container.getChildren().add(empty(emptyMessage));
         }
     }
 
     private void addRequest(VBox container, HelpRequest request, boolean showReason) {
         RequestViewData data = RequestViewData.from(request);
-        Label title = new Label("Request " + data.id() + " - " + data.assistanceType());
-        title.getStyleClass().add("h3");
+        Label title = new Label("REQ-" + data.id() + "  ·  " + data.assistanceType());
+        title.getStyleClass().add("work-title");
         title.setWrapText(true);
-        Label status = new Label(request.getRequestStatus().name().replace('_', ' ')
-                + " | " + request.getUrgency().name().replace('_', ' '));
-        status.getStyleClass().add("body-small");
-        Label description = new Label(data.description());
-        description.setWrapText(true);
+        Label status = badge(words(request.getRequestStatus().name()), "work-badge-blue");
+        boolean urgent = request.isUrgent(request.getUrgency());
+        Label urgency = badge(request.getUrgency() == null ? "No urgency" : words(request.getUrgency().name()),
+                urgent ? "work-badge-amber" : "work-badge-gray");
+        Region space = new Region();
+        HBox.setHgrow(space, Priority.ALWAYS);
+        HBox header = new HBox(10, title, space, status, urgency);
+        header.setAlignment(Pos.CENTER_LEFT);
         Label location = new Label(data.address());
         location.setWrapText(true);
-        VBox row = new VBox(10, title, status, description, location);
-        row.getStyleClass().add("work-row");
+        location.getStyleClass().add("work-meta");
+        Label description = new Label(data.description());
+        description.setWrapText(true);
+        VBox row = new VBox(10, header, location, description);
+        row.getStyleClass().add("work-card");
         if (showReason) {
             Label reason = new Label(manager.getMatchReason(volunteer, request));
             reason.setWrapText(true);
@@ -168,15 +176,30 @@ public class VolunteerDashboardController {
         Button details = new Button("View Request / Trip");
         details.getStyleClass().add("work-outline");
         details.setOnAction(event -> App.showVolunteerAssignment(request));
-        row.getChildren().add(new FlowPane(10, 10, details));
+        HBox actions = new HBox(details);
+        actions.setAlignment(Pos.CENTER_RIGHT);
+        row.getChildren().add(actions);
         container.getChildren().add(row);
     }
 
-    /**
-     * Opens the saved in-app alerts and request conversations.
-     */
-    @FXML
-    private void openInbox() throws IOException {
-        App.showNotifications(null);
+    private Label badge(String text, String color) {
+        Label badge = new Label(text);
+        badge.getStyleClass().addAll("work-badge", color);
+        return badge;
+    }
+
+    /** Makes the gray "nothing here yet" box used when a list is empty. */
+    private Label empty(String text) {
+        Label label = new Label(text);
+        label.setWrapText(true);
+        label.setMaxWidth(Double.MAX_VALUE);
+        label.getStyleClass().add("work-empty");
+        return label;
+    }
+
+    /** Changes an enum name like IN_PROGRESS into "In progress". */
+    private String words(String name) {
+        String text = name.toLowerCase().replace('_', ' ');
+        return Character.toUpperCase(text.charAt(0)) + text.substring(1);
     }
 }

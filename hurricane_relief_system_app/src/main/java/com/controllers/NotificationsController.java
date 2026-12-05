@@ -20,7 +20,11 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
+import javafx.geometry.Pos;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 
@@ -54,6 +58,8 @@ public class NotificationsController {
     private TabPane inboxTabs;
     @FXML
     private Tab messagesTab;
+    @FXML
+    private Tab notificationsTab;
 
     private CommunicationManager manager = CommunicationManager.getInstance();
     private User user;
@@ -113,8 +119,10 @@ public class NotificationsController {
             addNotification(notification);
         }
         if (notifications.getChildren().isEmpty()) {
-            notifications.getChildren().add(wrapped("No notifications yet. Assignment updates and safety alerts appear here."));
+            notifications.getChildren().add(empty("No notifications yet. Assignment updates and safety alerts appear here."));
         }
+        int unread = manager.getUnreadCount(user);
+        notificationsTab.setText(unread == 0 ? "Notifications" : "Notifications (" + unread + " unread)");
         if (manager.hasLoadError()) {
             showFeedback("The communications file could not be read. Its contents were preserved. "
                     + "Restore the file and restart the app before sending messages.");
@@ -125,15 +133,15 @@ public class NotificationsController {
 
     private void addNotification(Notification notification) {
         Label title = wrapped(notification.getTitle());
-        title.getStyleClass().add("h3");
+        title.getStyleClass().add("work-title");
         Label date = new Label(notification.getCreatedAt().format(dateFormat));
-        date.getStyleClass().add("muted");
-        String read = "Unread";
-        if (notification.isRead()) {
-            read = "Read";
-        }
-        Label state = new Label(read);
-        state.getStyleClass().add("match-reason");
+        date.getStyleClass().add("work-meta");
+        Label state = new Label(notification.isRead() ? "Read" : "Unread");
+        state.getStyleClass().addAll("work-badge", notification.isRead() ? "work-badge-gray" : "work-badge-blue");
+        Region space = new Region();
+        HBox.setHgrow(space, Priority.ALWAYS);
+        HBox header = new HBox(12, title, space, state);
+        header.setAlignment(Pos.CENTER_LEFT);
         FlowPane actions = new FlowPane(12, 10);
         if (!notification.isRead()) {
             Button markRead = new Button("Mark Read");
@@ -170,8 +178,14 @@ public class NotificationsController {
             });
             actions.getChildren().add(open);
         }
-        VBox row = new VBox(10, title, state, date, wrapped(notification.getMessage()), actions);
-        row.getStyleClass().add("work-row");
+        VBox row = new VBox(10, header, date, wrapped(notification.getMessage()));
+        if (!actions.getChildren().isEmpty()) {
+            row.getChildren().add(actions);
+        }
+        row.getStyleClass().add("work-card");
+        if (!notification.isRead()) {
+            row.getStyleClass().add("work-card-unread");
+        }
         notifications.getChildren().add(row);
     }
 
@@ -199,14 +213,20 @@ public class NotificationsController {
                 + " | Shared with the requester, assigned volunteer, and coordinators. "
                 + "In a life-threatening emergency, call 911.");
         for (RequestMessage message : manager.getMessages(user, request)) {
-            Label sender = wrapped(message.getSenderName() + " | " + message.getCreatedAt().format(dateFormat));
+            boolean mine = user.getUserId().equals(message.getSenderID());
+            Label sender = wrapped(mine ? "You" : message.getSenderName());
             sender.getStyleClass().add("label-text");
-            VBox row = new VBox(8, sender, wrapped(message.getText()));
-            row.getStyleClass().add("work-row");
+            Label date = new Label(message.getCreatedAt().format(dateFormat));
+            date.getStyleClass().add("work-meta");
+            VBox row = new VBox(6, sender, date, wrapped(message.getText()));
+            row.getStyleClass().add("work-card");
+            if (mine) {
+                row.getStyleClass().add("work-message-own");
+            }
             messageHistory.getChildren().add(row);
         }
         if (messageHistory.getChildren().isEmpty()) {
-            messageHistory.getChildren().add(wrapped("No messages yet. Add pickup instructions, an update, or a question."));
+            messageHistory.getChildren().add(empty("No messages yet. Add pickup instructions, an update, or a question."));
         }
     }
 
@@ -255,6 +275,13 @@ public class NotificationsController {
         feedback.setText(message);
         pageScroll.setVvalue(0);
         feedback.requestFocus();
+    }
+
+    /** Makes the gray "nothing here yet" box used when a list is empty. */
+    private Label empty(String text) {
+        Label label = wrapped(text);
+        label.getStyleClass().add("work-empty");
+        return label;
     }
 
     private Label wrapped(String text) {

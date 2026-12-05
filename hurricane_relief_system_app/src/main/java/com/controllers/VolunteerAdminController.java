@@ -31,8 +31,9 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
- * Controller for the Volunteer Approvals screen. Aid and volunteer coordinators
- * approve credentials and background checks. Aid coordinators also grant coordinator roles.
+ * Controller for the Volunteer Approvals screen, opened from the volunteer coordinator
+ * dashboard. Volunteer coordinators approve credentials and background checks and
+ * grant coordinator roles to approved applicants.
  * @author Nicolas Gauvin
  */
 public class VolunteerAdminController {
@@ -97,17 +98,15 @@ public class VolunteerAdminController {
         if (user instanceof Coordinator) {
             coordinator = (Coordinator) user;
         }
-        if (coordinator == null || coordinator.getRole() == CoordinatorRole.SHELTER) {
+        if (coordinator == null || coordinator.getRole() != CoordinatorRole.VOLUNTEER) {
             coordinator = null;
-            accessMessage.setText("Only aid and volunteer coordinators can review volunteers.");
+            accessMessage.setText("Only volunteer coordinators can review volunteers.");
             accessMessage.setVisible(true);
             accessMessage.setManaged(true);
             setShown(reviewArea, false);
             setShown(roleCard, false);
             return;
         }
-        // Only aid coordinators can give out coordinator roles.
-        setShown(roleCard, coordinator.getRole() == CoordinatorRole.AID);
         refreshLists();
     }
 
@@ -323,7 +322,7 @@ public class VolunteerAdminController {
      */
     @FXML
     private void grantRole() {
-        if (coordinator == null || coordinator.getRole() != CoordinatorRole.AID) {
+        if (coordinator == null) {
             return;
         }
         String username = roleUsername.getText().trim();
@@ -385,6 +384,18 @@ public class VolunteerAdminController {
         detailStatus.setText("");
         refreshLists();
         showRoleMessage(updated.getFirstName() + " " + updated.getLastName() + " is now a coordinator.", false);
+    }
+
+    /**
+     * Returns to the volunteer coordinator dashboard.
+     */
+    @FXML
+    private void backToDashboard() {
+        try {
+            CoordinatorNavigation.show(approveButton.getScene());
+        } catch (java.io.IOException | RuntimeException exception) {
+            showError("Could not open the dashboard. " + exception.getMessage());
+        }
     }
 
     /**

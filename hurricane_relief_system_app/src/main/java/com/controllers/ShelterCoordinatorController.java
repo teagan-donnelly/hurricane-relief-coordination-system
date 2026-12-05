@@ -124,5 +124,4 @@ public class ShelterCoordinatorController {
         } catch(RuntimeException e) { CoordinatorUi.error(welcome.getScene(),e.getMessage()); }
     }
     private void message(String text) { feedback.setText(text); feedback.setManaged(true); feedback.setVisible(true); }
-    @FXML private void signOut() { CoordinatorNavigation.signOut(welcome.getScene()); }
 }

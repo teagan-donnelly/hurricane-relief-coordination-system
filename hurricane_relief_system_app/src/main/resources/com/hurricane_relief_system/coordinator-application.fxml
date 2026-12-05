@@ -36,7 +36,7 @@
               <Label text="Home / My Account / Coordinator Application" styleClass="account-muted" />
               <Label text="Become a Coordinator" styleClass="account-page-title" />
               <Label wrapText="true"
-                text="Coordinators review requests, approve volunteers, and manage shelters. An aid coordinator reviews every application." />
+                text="Coordinators review requests, approve volunteers, and manage shelters. A volunteer coordinator reviews every application." />
             </VBox>
             <VBox spacing="24" styleClass="account-body" maxWidth="820">
               <VBox spacing="14" styleClass="account-card">

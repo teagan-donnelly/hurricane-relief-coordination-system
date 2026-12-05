@@ -58,8 +58,8 @@
                         <Label styleClass="screen-title" text="Aid Coordination" />
                         <Label styleClass="screen-subtitle" text="Register supplies and equipment, see what is in stock, track deliveries, and find where to drop off donations." wrapText="true" />
                      <HBox spacing="12" alignment="CENTER_LEFT">
+                           <Region HBox.hgrow="ALWAYS"/>
                            <Button text="Refresh" onAction="#refreshCoordinator" styleClass="coordinator-secondary"/>
-                           <Button text="Sign Out" onAction="#signOutCoordinator" styleClass="coordinator-secondary"/>
                         </HBox>
                      </children>
                   </VBox>

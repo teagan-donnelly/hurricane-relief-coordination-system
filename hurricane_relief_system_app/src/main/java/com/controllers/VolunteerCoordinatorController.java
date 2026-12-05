@@ -11,7 +11,7 @@ import javafx.scene.layout.VBox;
 
 public class VolunteerCoordinatorController {
     @FXML private SharedNavigationController navigationController;
-    @FXML private Label welcome, feedback, pendingCount, activeCount, volunteerCount, inactiveCount;
+    @FXML private Label welcome, feedback, pendingCount, activeCount, volunteerCount, inactiveCount, approvalsSummary;
     @FXML private TableView<HelpRequest> pendingTable, activeTable;
     @FXML private TableView<Volunteer> volunteerTable, inactiveTable;
     private CoordinatorOperations operations;
@@ -67,6 +67,8 @@ public class VolunteerCoordinatorController {
             inactiveTable.setItems(FXCollections.observableArrayList(inactive));
             pendingCount.setText(""+pending.size()); activeCount.setText(""+active.size());
             volunteerCount.setText(""+available.size()); inactiveCount.setText(""+inactive.size());
+            long waiting=all.stream().filter(v -> !v.isVerified()).count();
+            approvalsSummary.setText(waiting==1 ? "1 volunteer is waiting for review" : waiting+" volunteers are waiting for review");
         } catch (RuntimeException e) {
             pendingTable.getItems().clear(); activeTable.getItems().clear();
             volunteerTable.getItems().clear(); inactiveTable.getItems().clear();
@@ -135,6 +137,7 @@ public class VolunteerCoordinatorController {
         if(v.getSkills()!=null) values.addAll(v.getSkills());
         return String.join(", ",values);
     }
+    /** Opens the Volunteer Approvals screen, which belongs to the volunteer coordinator dashboard. */
+    @FXML private void openApprovals() { com.hurricane_relief_system.App.showAccountScreen("volunteer-admin"); }
     private void message(String text) { feedback.setText(text); feedback.setManaged(true); feedback.setVisible(true); }
-    @FXML private void signOut() { CoordinatorNavigation.signOut(welcome.getScene()); }
 }

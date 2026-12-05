@@ -1,5 +1,6 @@
 package com.hurricane_relief_system;
 
+import com.controllers.CoordinatorNavigation;
 import com.controllers.EditAccountController;
 import com.controllers.MapController;
 import com.controllers.MyRequestsController;
@@ -13,7 +14,6 @@ import com.controllers.VolunteerAssignmentController;
 import com.controllers.NotificationsController;
 import com.location.Address;
 import com.model.Coordinator;
-import com.model.CoordinatorRole;
 import com.model.HurricaneReliefApplication;
 import com.model.HelpRequest;
 import com.model.RequestManager;
@@ -173,12 +173,17 @@ public class App extends Application {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("my-account.fxml"));
         Parent accountScreen = loader.load();
         MyAccountController controller = loader.getController();
-        controller.setAccountData(AccountViewData.from(currentUser));
+        try {
+            controller.setAccountData(AccountViewData.from(currentUser));
+        } catch (RuntimeException exception) {
+            // Show the problem instead of the button silently doing nothing.
+            showNavigationError("Could not load your account details.", exception);
+            return;
+        }
         controller.setEditProfileHandler(data -> showEditAccount(false));
         controller.setChangePasswordHandler(() -> showEditAccount(true));
         controller.setVolunteerRegistrationHandler(data -> showAccountScreen("volunteer-registration"));
         controller.setCoordinatorRegistrationHandler(data -> showAccountScreen("coordinator-application"));
-        controller.setAdminHandler(() -> showAccountScreen("volunteer-admin"));
         controller.setSignOutHandler(() -> {
             HurricaneReliefApplication.getInstance().logout();
             try {
@@ -238,6 +243,9 @@ public class App extends Application {
      */
     private static void showNavigationError(String message, Exception exception) {
         Alert alert = new Alert(Alert.AlertType.ERROR, message + "\n" + exception.getMessage());
+        if (scene != null && scene.getWindow() != null) {
+            alert.initOwner(scene.getWindow());
+        }
         alert.setHeaderText("Navigation error");
         alert.showAndWait();
     }
@@ -281,12 +289,9 @@ public class App extends Application {
     public static void showSignedInHome() throws IOException {
         if (getCurrentVolunteer() != null) {
             showVolunteerDashboard();
-        } else if (HurricaneReliefApplication.getInstance().getCurrentUser() instanceof Coordinator
-                && ((Coordinator) HurricaneReliefApplication.getInstance().getCurrentUser()).getRole()
-                        == CoordinatorRole.VOLUNTEER) {
-            // Volunteer coordinators start on their volunteer list. Aid and shelter coordinators
-            // go to Home until their dashboards are added.
-            showAccountScreen("volunteer-admin");
+        } else if (HurricaneReliefApplication.getInstance().getCurrentUser() instanceof Coordinator) {
+            // Each coordinator role starts on its own dashboard.
+            CoordinatorNavigation.show(scene);
         } else {
             setRoot("home");
         }

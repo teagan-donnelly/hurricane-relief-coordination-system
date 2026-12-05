@@ -15,47 +15,69 @@
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
             <content>
-                <VBox spacing="24" minWidth="0" styleClass="work-page-content">
-                    <VBox spacing="10">
+                <VBox minWidth="0">
+                    <VBox spacing="10" styleClass="work-hero">
+                        <Label text="Home / Volunteer Dashboard" styleClass="body-small,muted" />
                         <Label fx:id="welcome" text="Volunteer Dashboard" styleClass="h1" wrapText="true" />
-                        <Label text="Find a request you can help with, then manage your assignment here." wrapText="true" />
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="Find a request you can help with, then manage your assignment here."
+                                wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                            <Button text="Refresh" onAction="#refresh" styleClass="work-outline" />
+                        </HBox>
                     </VBox>
-                    <VBox spacing="14" styleClass="work-panel">
-                        <Label fx:id="profileSummary" wrapText="true" />
-                        <FlowPane hgap="18" vgap="12" alignment="CENTER_LEFT">
-                            <CheckBox fx:id="available" text="Available for new requests" onAction="#changeAvailability" />
-                            <Button text="Refresh Requests" onAction="#refresh" styleClass="work-outline" />
-                            <Button text="Notifications / Messages" onAction="#openInbox" styleClass="work-outline" />
-                        </FlowPane>
+                    <VBox spacing="24" styleClass="work-body">
+                        <Label fx:id="feedback" wrapText="true" maxWidth="Infinity" styleClass="work-feedback" />
+                        <HBox spacing="16">
+                            <VBox spacing="8" styleClass="work-stat" HBox.hgrow="ALWAYS">
+                                <Label text="Approval" styleClass="work-meta" />
+                                <Label fx:id="approvalStatus" styleClass="work-badge" />
+                            </VBox>
+                            <VBox spacing="8" styleClass="work-stat" HBox.hgrow="ALWAYS">
+                                <Label text="Availability" styleClass="work-meta" />
+                                <CheckBox fx:id="available" text="Available for new requests" onAction="#changeAvailability" />
+                            </VBox>
+                            <VBox spacing="8" styleClass="work-stat" HBox.hgrow="ALWAYS">
+                                <Label text="Travel radius" styleClass="work-meta" />
+                                <Label fx:id="travelRadius" styleClass="work-stat-value" />
+                            </VBox>
+                            <VBox spacing="8" styleClass="work-stat" HBox.hgrow="ALWAYS">
+                                <Label text="Specialties" styleClass="work-meta" />
+                                <Label fx:id="specialties" wrapText="true" />
+                            </VBox>
+                        </HBox>
+                        <VBox spacing="14" styleClass="work-card">
+                            <Label text="Current Assignment" styleClass="work-section-title" />
+                            <Region styleClass="work-accent" />
+                            <VBox fx:id="currentAssignment" spacing="12" />
+                        </VBox>
+                        <VBox spacing="8">
+                            <Label text="Find Requests" styleClass="work-section-title" />
+                            <Region styleClass="work-accent" />
+                        </VBox>
+                        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="work-tabs">
+                            <tabs>
+                                <Tab text="Recommended">
+                                    <content>
+                                        <VBox spacing="14" styleClass="work-tab-content">
+                                            <Label text="Matched by specialty and valid credentials, within your travel radius. Closest requests appear first. Distances are straight-line estimates; open the trip map for driving directions." wrapText="true" styleClass="work-meta" />
+                                            <VBox fx:id="recommendedRequests" spacing="14" />
+                                        </VBox>
+                                    </content>
+                                </Tab>
+                                <Tab text="All Open Requests">
+                                    <content>
+                                        <VBox fx:id="openRequests" spacing="14" styleClass="work-tab-content" />
+                                    </content>
+                                </Tab>
+                                <Tab text="Assignment History">
+                                    <content>
+                                        <VBox fx:id="assignmentHistory" spacing="14" styleClass="work-tab-content" />
+                                    </content>
+                                </Tab>
+                            </tabs>
+                        </TabPane>
+                        <Label text="In a life-threatening emergency, call 911. Do not enter an unsafe area; use your assignment's safety message to ask for help." wrapText="true" maxWidth="Infinity" styleClass="work-advisory" />
                     </VBox>
-                    <Label fx:id="feedback" wrapText="true" styleClass="work-feedback" />
-                    <VBox spacing="14" styleClass="work-panel">
-                        <Label text="Current Assignment" styleClass="h2" />
-                        <VBox fx:id="currentAssignment" spacing="12" />
-                    </VBox>
-                    <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="work-tabs">
-                        <tabs>
-                            <Tab text="Recommended">
-                                <content>
-                                    <VBox spacing="16" styleClass="work-tab-content">
-                                        <Label text="Matched by specialty and valid credentials, within your saved travel radius. Closest requests appear first. Distances here are straight-line estimates; open the trip map for driving directions." wrapText="true" styleClass="body-small" />
-                                        <VBox fx:id="recommendedRequests" spacing="12" />
-                                    </VBox>
-                                </content>
-                            </Tab>
-                            <Tab text="All Open Requests">
-                                <content>
-                                    <VBox fx:id="openRequests" spacing="12" styleClass="work-tab-content" />
-                                </content>
-                            </Tab>
-                            <Tab text="Assignment History">
-                                <content>
-                                    <VBox fx:id="assignmentHistory" spacing="12" styleClass="work-tab-content" />
-                                </content>
-                            </Tab>
-                        </tabs>
-                    </TabPane>
-                    <Label text="In a life-threatening emergency, call 911. Do not enter an unsafe area; use your assignment's safety message to ask for help." wrapText="true" styleClass="work-advisory" />
                     <fx:include source="footer.fxml" />
                 </VBox>
             </content>

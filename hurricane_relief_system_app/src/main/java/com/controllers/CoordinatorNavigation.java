@@ -25,9 +25,4 @@ public final class CoordinatorNavigation {
         if (role == CoordinatorRole.AID) ((DonationsController) loader.getController()).configureForCoordinator();
         scene.setRoot(page);
     }
-    public static void signOut(Scene scene) {
-        HurricaneReliefApplication.getInstance().logout();
-        try { App.setRoot("login"); }
-        catch (IOException ex) { CoordinatorUi.error(scene, "You are signed out, but the login screen could not be opened."); }
-    }
 }

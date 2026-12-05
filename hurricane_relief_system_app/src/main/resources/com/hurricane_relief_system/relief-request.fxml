@@ -62,7 +62,7 @@
                   styleClass="request-type-toggle" />
                 <ToggleButton
                   fx:id="quickTypeToggle"
-                  text="Quick / Guest"
+                  text="Quick Request"
                   styleClass="request-type-toggle" />
                 <ToggleButton
                   fx:id="infrastructureTypeToggle"

@@ -12,7 +12,7 @@
     <Label text="Home / Coordinator Dashboard" styleClass="body-small,muted"/>
     <Label text="Shelter Coordination" styleClass="h1"/>
     <Label text="Keep shelter information current and prepare for arriving households." wrapText="true" styleClass="body-large"/>
-    <HBox spacing="12" alignment="CENTER_LEFT"><Label fx:id="welcome" styleClass="body-small"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="coordinator-secondary"/><Button text="Sign Out" onAction="#signOut" styleClass="coordinator-secondary"/></HBox>
+    <HBox spacing="12" alignment="CENTER_LEFT"><Label fx:id="welcome" styleClass="body-small"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="coordinator-secondary"/></HBox>
    </VBox>
    <VBox spacing="24" styleClass="coordinator-body">
     <Label fx:id="feedback" visible="false" managed="false" wrapText="true" styleClass="coordinator-message"/>

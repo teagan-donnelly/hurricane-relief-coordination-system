@@ -143,9 +143,6 @@ public class DonationsController {
     @FXML private void refreshCoordinator() {
         if (requireAidCoordinator()) refreshAll();
     }
-    @FXML private void signOutCoordinator() {
-        CoordinatorNavigation.signOut(root.getScene());
-    }
     private boolean isAidCoordinator() {
         com.model.User current = com.model.HurricaneReliefApplication.getInstance().getCurrentUser();
         return current instanceof com.model.Coordinator

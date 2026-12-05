@@ -161,12 +161,12 @@ public final class AccountFormHelper {
 
     /**
      * Gets the coordinators who review volunteers and coordinator applications.
-     * @return aid and volunteer coordinators
+     * @return volunteer coordinators
      */
     public static ArrayList<User> reviewers() {
         ArrayList<User> reviewers = new ArrayList<User>();
         for (Coordinator coordinator : DataLoader.getCoordinators()) {
-            if (coordinator.getRole() == CoordinatorRole.AID || coordinator.getRole() == CoordinatorRole.VOLUNTEER) {
+            if (coordinator.getRole() == CoordinatorRole.VOLUNTEER) {
                 reviewers.add(coordinator);
             }
         }

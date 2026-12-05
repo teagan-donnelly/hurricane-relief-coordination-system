@@ -24,6 +24,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.SVGPath;
+import javafx.stage.Modality;
 
 /** Handles account creation from the sign-up form. */
 public class SignupController {
@@ -166,12 +167,20 @@ public class SignupController {
             return;
         }
 
+        // Sign the new user in so they don't have to type their details again.
+        application.login(userName, chosenPassword);
+
+        // Keep the popup on top of the app window instead of opening as its own window.
         Alert success = new Alert(Alert.AlertType.INFORMATION);
+        if (feedback.getScene() != null && feedback.getScene().getWindow() != null) {
+            success.initOwner(feedback.getScene().getWindow());
+            success.initModality(Modality.WINDOW_MODAL);
+        }
         success.setTitle("Account Created");
         success.setHeaderText("Your account is ready");
-        success.setContentText("You can now sign in with your new username and password.");
+        success.setContentText("You're signed in as " + userName + ".");
         success.showAndWait();
-        App.setRoot("login");
+        App.showSignedInHome();
     }
 
     private NotificationType selectedNotification() {

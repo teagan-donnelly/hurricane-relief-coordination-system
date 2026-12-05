@@ -12,7 +12,7 @@
     <Label text="Home / Coordinator Dashboard" styleClass="body-small,muted"/>
     <Label text="Volunteer Coordination" styleClass="h1"/>
     <Label text="Connect requests with qualified volunteers and follow the response." wrapText="true" styleClass="body-large"/>
-    <HBox spacing="12" alignment="CENTER_LEFT"><Label fx:id="welcome" styleClass="body-small"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="coordinator-secondary"/><Button text="Sign Out" onAction="#signOut" styleClass="coordinator-secondary"/></HBox>
+    <HBox spacing="12" alignment="CENTER_LEFT"><Label fx:id="welcome" styleClass="body-small"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="coordinator-secondary"/></HBox>
    </VBox>
    <VBox spacing="24" styleClass="coordinator-body">
     <Label fx:id="feedback" visible="false" managed="false" wrapText="true" styleClass="coordinator-message"/>
@@ -21,6 +21,7 @@
   <Tab text="Pending Requests"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Review requests and choose a qualified responder. Highest urgency appears first." wrapText="true" styleClass="body-small,muted"/><TableView fx:id="pendingTable" prefHeight="440" minHeight="250"/></VBox></Tab>
   <Tab text="Active Requests"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Track requests that have moved into response." styleClass="body-small,muted"/><TableView fx:id="activeTable" prefHeight="440" minHeight="250"/></VBox></Tab>
   <Tab text="Active Volunteers"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Volunteers marked available or currently dispatched. Only verified, available responders can be assigned." wrapText="true" styleClass="body-small,muted"/><TableView fx:id="volunteerTable" prefHeight="440" minHeight="250"/></VBox></Tab>
+  <Tab text="Volunteer Approvals"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Review new volunteers' credentials and background checks, and give coordinator roles to approved applicants." wrapText="true" styleClass="body-small,muted"/><Label fx:id="approvalsSummary" styleClass="h2"/><HBox><Button text="Open Volunteer Approvals" onAction="#openApprovals" styleClass="coordinator-primary"/></HBox></VBox></Tab>
   <Tab text="Inactive Volunteers"><VBox spacing="14" styleClass="coordinator-tab-body"><Label text="Volunteers marked unavailable and not currently dispatched." styleClass="body-small,muted"/><TableView fx:id="inactiveTable" prefHeight="440" minHeight="250"/></VBox></Tab>
  </tabs>
 </TabPane>

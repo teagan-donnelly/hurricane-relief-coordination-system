@@ -33,12 +33,15 @@
         <VBox fillWidth="true" minWidth="0" styleClass="account-content">
           <children>
             <VBox spacing="10" styleClass="account-hero">
-              <Label text="Home / Volunteer Approvals" styleClass="account-muted" />
+              <Label text="Home / Coordinator Dashboard / Volunteer Approvals" styleClass="account-muted" />
               <Label text="Volunteer Approvals" styleClass="account-page-title" />
               <Label wrapText="true"
                 text="Review volunteer credentials and background checks, see who is active, and manage coordinator roles." />
             </VBox>
             <VBox spacing="24" styleClass="account-body">
+              <HBox>
+                <Button text="‹  Back to Dashboard" onAction="#backToDashboard" styleClass="account-outline" />
+              </HBox>
               <Label fx:id="accessMessage" wrapText="true" maxWidth="Infinity" visible="false" managed="false"
                 styleClass="form-error" />
               <HBox fx:id="reviewArea" spacing="24">
