@@ -42,8 +42,7 @@ public class DataLoader extends AppConstants {
     public static ArrayList<HelpRequest> getRequests() {
         ArrayList<HelpRequest> requests = new ArrayList<HelpRequest>();
 
-        try {
-            BufferedReader reader = getReaderFromFile(REQUEST_JSON, REQUEST_JUNIT);
+        try (BufferedReader reader = getReaderFromFile(REQUEST_JSON, REQUEST_JUNIT)) {
             JSONArray requestsJSON = (JSONArray)new JSONParser().parse(reader);
 
             for(int i = 0; i < requestsJSON.size(); i++) {
@@ -53,7 +52,14 @@ public class DataLoader extends AppConstants {
                 RequestType requestType = RequestType.valueOf(((String) requestJSON.get(REQUEST_TYPE)).toUpperCase());
 
                 UUID requestUser = UUID.fromString((String) requestJSON.get(REQUEST_USER_ID));
-                User user = getUserbyID(requestUser);
+                JSONObject guest = (JSONObject) requestJSON.get(REQUEST_GUEST_CONTACT);
+                User user;
+                if (guest != null) {
+                    user = new GuestUser(requestUser, (String) guest.get(USER_FIRST_NAME),
+                            (String) guest.get(USER_EMAIL), (String) guest.get(USER_PHONE));
+                } else {
+                    user = getUserbyID(requestUser);
+                }
 
                 String comment = (String) requestJSON.get(REQUEST_COMMENT);
                 AssistanceType assistanceType = AssistanceType.valueOf(((String) requestJSON.get(REQUEST_ASSISTANCE_TYPE)).toUpperCase());

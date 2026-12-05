@@ -7,5 +7,6 @@ package com.model;
 
 public enum RequestType {
     PERSONAL,
-    INFRASTRUCTURE
+    INFRASTRUCTURE,
+    QUICK
 }

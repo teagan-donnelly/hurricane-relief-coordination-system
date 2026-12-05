@@ -67,3 +67,12 @@
     -fx-border-color: #19364d;
     -fx-text-fill: white;
 }
+.guest-notice { -fx-text-fill: #263744; -fx-padding: 6 0; }
+.quick-urgent { -fx-text-fill: #19364d; -fx-font-weight: bold; }
+.quick-options > .title, .address-option > .title { -fx-background-color: #e8f2f8; -fx-padding: 12; }
+.quick-options > .content, .address-option > .content { -fx-background-color: white; -fx-padding: 16; -fx-border-color: #dce2e6; }
+.quick-options .card { -fx-border-width: 0; -fx-padding: 0; }
+.request-type-toggle:focused { -fx-border-color: #397aa2; -fx-border-width: 2; }
+.request-page .button:disabled { -fx-opacity: 0.65; }
+.request-page .combo-box .list-cell { -fx-text-fill: #263744; }
+.request-page .text-field, .request-page .text-area { -fx-prompt-text-fill: #5d6b76; }

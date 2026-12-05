@@ -7,5 +7,7 @@ package com.model;
 public enum HazardType {
     ROAD_HAZARD,
     ELECTRICAL_HAZARD,
-    WATER_HAZARD
+    WATER_HAZARD,
+    FALLEN_TREE,
+    OTHER
 }

@@ -54,6 +54,7 @@ public abstract class AppConstants {
     public static final String REQUEST_ID = "requestID";
     public static final String REQUEST_TYPE = "requestType";
     public static final String REQUEST_USER_ID = "userID";
+    public static final String REQUEST_GUEST_CONTACT = "guestContact";
     public static final String REQUEST_COMMENT = "comment";
     public static final String REQUEST_ASSISTANCE_TYPE = "assistanceType";
     public static final String REQUEST_URGENCY = "urgency";
