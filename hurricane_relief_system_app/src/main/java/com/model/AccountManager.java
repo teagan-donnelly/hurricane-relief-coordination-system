@@ -76,12 +76,16 @@ public class AccountManager {
 
     /**
      * Replaces the saved account that has the same ID as the given user.
+     * If that account is signed in, the session continues with the updated account.
      * @param user the updated user
      */
     public void updateUser(User user) {
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getUserId().equals(user.getUserId())) {
                 users.set(i, user);
+                if (currentUser != null && user.getUserId().equals(currentUser.getUserId())) {
+                    currentUser = user;
+                }
                 return;
             }
         }

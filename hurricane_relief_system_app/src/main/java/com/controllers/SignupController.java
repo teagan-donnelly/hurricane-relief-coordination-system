@@ -127,20 +127,20 @@ public class SignupController {
             showError("Date of birth must be in the past.");
             return;
         }
-        if (!emailAddress.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+        if (!AccountValidation.isValidEmail(emailAddress)) {
             showError("Enter a valid email address.");
             return;
         }
-        if (digits(phoneNumber).length() < 10 || digits(contactNumber).length() < 10) {
+        if (!AccountValidation.isValidPhone(phoneNumber) || !AccountValidation.isValidPhone(contactNumber)) {
             showError("Enter a valid 10-digit phone number for you and your emergency contact.");
             return;
         }
-        if (!contactAddress.isEmpty() && !contactAddress.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+        if (!contactAddress.isEmpty() && !AccountValidation.isValidEmail(contactAddress)) {
             showError("Enter a valid emergency contact email address.");
             return;
         }
-        if (chosenPassword.length() < 8) {
-            showError("Your password must be at least 8 characters.");
+        if (!AccountValidation.isValidPassword(chosenPassword)) {
+            showError("Your password must be at least " + AccountValidation.MIN_PASSWORD_LENGTH + " characters.");
             return;
         }
         if (!chosenPassword.equals(confirmPassword.getText())) {
@@ -153,11 +153,7 @@ public class SignupController {
         }
 
         ArrayList<String> contacts = new ArrayList<>();
-        String emergencyContact = contact + ": " + contactNumber;
-        if (!contactAddress.isEmpty()) {
-            emergencyContact += " (" + contactAddress + ")";
-        }
-        contacts.add(emergencyContact);
+        contacts.add(AccountValidation.formatEmergencyContact(contact, contactNumber, contactAddress));
 
         NotificationType notification = selectedNotification();
         AidRequester requester = new AidRequester(first, last, UUID.randomUUID(), emailAddress,
@@ -191,10 +187,6 @@ public class SignupController {
 
     private static String value(TextField field) {
         return field.getText() == null ? "" : field.getText().trim();
-    }
-
-    private static String digits(String phoneNumber) {
-        return phoneNumber.replaceAll("\\D", "");
     }
 
     private void showError(String message) {

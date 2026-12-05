@@ -208,4 +208,67 @@ public abstract class User {
     public ArrayList<String> getEmergencyContacts() {
         return emergencyContacts;
     }
+
+    /**
+     * Updates the details a user can edit from their account page.
+     * The ID, username, password, and birth date are not changed.
+     * @param firstName First name
+     * @param lastName Last name
+     * @param email Email address
+     * @param phone Phone number
+     * @param location Location of the user, or null if no address was given
+     * @param notificationPreference How the user wants to be notified
+     * @param emergencyContacts List of emergency contacts
+     */
+    public void updateProfile(String firstName, String lastName, String email, String phone,
+                              Location location, NotificationType notificationPreference,
+                              ArrayList<String> emergencyContacts) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.location = location;
+        this.notificationPreference = notificationPreference;
+        this.emergencyContacts = emergencyContacts == null
+                ? new ArrayList<>()
+                : new ArrayList<>(emergencyContacts);
+    }
+
+    /**
+     * Checks a password against the user's saved password.
+     * @param candidate Password to check
+     * @return true if the password matches
+     */
+    public boolean passwordMatches(String candidate) {
+        return password != null && password.equals(candidate);
+    }
+
+    /**
+     * Changes the password after confirming the current one.
+     * @param currentPassword Password the user has now
+     * @param newPassword Password to use from now on
+     * @return true if the password was changed, false if the current password
+     *         is wrong or the new password is empty
+     */
+    public boolean changePassword(String currentPassword, String newPassword) {
+        if (!passwordMatches(currentPassword) || newPassword == null || newPassword.isEmpty()) {
+            return false;
+        }
+        this.password = newPassword;
+        return true;
+    }
+
+    /**
+     * Copies the editable details and password from another copy of the same account,
+     * so every copy held in memory shows the latest saved information.
+     * @param source Copy of the account holding the latest details
+     */
+    public void copyAccountDetails(User source) {
+        if (source == null || source == this) {
+            return;
+        }
+        updateProfile(source.firstName, source.lastName, source.email, source.phone,
+                source.location, source.notificationPreference, source.emergencyContacts);
+        this.password = source.password;
+    }
 }

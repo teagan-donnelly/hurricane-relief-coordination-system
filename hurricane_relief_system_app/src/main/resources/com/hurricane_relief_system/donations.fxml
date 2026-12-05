@@ -46,14 +46,14 @@
       <fx:include fx:id="navigation" source="navigation.fxml" />
    </top>
    <center>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll" BorderPane.alignment="CENTER">
+      <ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" styleClass="resources-scroll" BorderPane.alignment="CENTER">
          <content>
             <VBox minWidth="1000.0">
                <children>
                   <!-- Header -->
                   <VBox spacing="10.0" styleClass="page-intro">
                      <children>
-                        <Label styleClass="breadcrumb" text="Home / Donations &amp; Equipment" />
+                        <Label styleClass="breadcrumb" text="Home / Resources / Donations &amp; Equipment" />
                         <Label styleClass="screen-title" text="Donations &amp; Equipment" />
                         <Label styleClass="screen-subtitle" text="Register supplies and equipment, see what is in stock, track deliveries, and find where to drop off donations." wrapText="true" />
                      </children>

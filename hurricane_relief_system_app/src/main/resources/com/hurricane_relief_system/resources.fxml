@@ -2,7 +2,7 @@
 <!--
   Resources screen, built from the Figma prototype page "Resources" (frame "Resources – v2").
   Sections: navigation, page header, 911 notice, emergency contacts, open shelters,
-  preparedness guides, FAQ, footer.
+  preparedness guides, ways to help (opens the Donations & Equipment screen), FAQ, footer.
 
   The three shelter cards below are design-time samples so the layout previews in Scene Builder.
   At runtime ResourcesController replaces them with live shelters from the data layer.
@@ -1189,6 +1189,102 @@
                         </VBox>
                       </children>
                     </GridPane>
+                  </children>
+                </VBox>
+                <!-- Ways to help: entry point to the Donations & Equipment screen -->
+                <VBox
+                  spacing="24.0">
+                  <children>
+                    <VBox
+                      spacing="10.0">
+                      <children>
+                        <Label
+                          styleClass="h2"
+                          text="Ways to Help" />
+                        <Region
+                          maxHeight="4.0"
+                          maxWidth="48.0"
+                          minHeight="4.0"
+                          minWidth="48.0"
+                          prefHeight="4.0"
+                          prefWidth="48.0"
+                          styleClass="heading-accent" />
+                        <Label
+                          text="Help your neighbors recover by giving or lending what you have."
+                          wrapText="true">
+                          <styleClass>
+                            <String
+                              fx:value="body" />
+                            <String
+                              fx:value="muted" />
+                          </styleClass>
+                        </Label>
+                      </children>
+                    </VBox>
+                    <HBox
+                      alignment="TOP_LEFT"
+                      spacing="20.0">
+                      <styleClass>
+                        <String
+                          fx:value="card" />
+                        <String
+                          fx:value="donate-card" />
+                      </styleClass>
+                      <padding>
+                        <Insets
+                          bottom="28.0"
+                          left="28.0"
+                          right="28.0"
+                          top="28.0" />
+                      </padding>
+                      <children>
+                        <StackPane
+                          maxHeight="48.0"
+                          maxWidth="48.0"
+                          minHeight="48.0"
+                          minWidth="48.0"
+                          prefHeight="48.0"
+                          prefWidth="48.0"
+                          styleClass="icon-tile">
+                          <children>
+                            <ImageView
+                              fitHeight="24.0"
+                              fitWidth="24.0"
+                              pickOnBounds="true"
+                              preserveRatio="true">
+                              <image>
+                                <Image
+                                  url="@images/resources/package.png" />
+                              </image>
+                            </ImageView>
+                          </children>
+                        </StackPane>
+                        <VBox
+                          spacing="10.0"
+                          HBox.hgrow="ALWAYS">
+                          <children>
+                            <Label
+                              styleClass="h3"
+                              text="Have supplies or equipment to share?"
+                              wrapText="true" />
+                            <Label
+                              styleClass="body"
+                              text="Give food, water, clothing, and hygiene items, or donate or lend tools like generators, chainsaws, and water pumps. See which items are needed most and find a drop-off site near you."
+                              wrapText="true" />
+                            <Button
+                              mnemonicParsing="false"
+                              onAction="#goDonations"
+                              styleClass="donate-button"
+                              text="Donate Supplies &amp; Equipment">
+                              <VBox.margin>
+                                <Insets
+                                  top="8.0" />
+                              </VBox.margin>
+                            </Button>
+                          </children>
+                        </VBox>
+                      </children>
+                    </HBox>
                   </children>
                 </VBox>
                 <!-- FAQ: click a question to expand or collapse it -->

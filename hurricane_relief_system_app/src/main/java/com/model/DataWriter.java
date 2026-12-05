@@ -6,6 +6,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.UUID;
 
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -346,6 +347,26 @@ public class DataWriter extends AppConstants {
      */
     public static boolean saveVolunteer(Volunteer volunteer) {
         return saveRecord(getFileWritingPath(VOLUNTEER_JSON, VOLUNTEER_JUNIT).toString(), getVolunteerJSON(volunteer), USER_ID);
+    }
+
+    /**
+     * Removes one aid requester from the requester JSON file.
+     * @param userID ID of the requester to remove
+     * @return true if the requester is no longer saved there, false if the file could not be updated
+     */
+    public static boolean removeRequester(UUID userID) {
+        return userID != null
+                && removeRecord(getFileWritingPath(REQUESTER_JSON, REQUESTER_JUNIT), USER_ID, userID.toString());
+    }
+
+    /**
+     * Removes one volunteer from the volunteer JSON file.
+     * @param userID ID of the volunteer to remove
+     * @return true if the volunteer is no longer saved there, false if the file could not be updated
+     */
+    public static boolean removeVolunteer(UUID userID) {
+        return userID != null
+                && removeRecord(getFileWritingPath(VOLUNTEER_JSON, VOLUNTEER_JUNIT), USER_ID, userID.toString());
     }
 
     /**
