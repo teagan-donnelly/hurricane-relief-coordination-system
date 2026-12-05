@@ -376,8 +376,7 @@ public class VolunteerAdminController {
             return;
         }
         notify(updated, "Coordinator role approved", "You are now a " + roleChoice.getValue()
-                + ". Sign out and sign back in to use your coordinator tools. You'll be asked for a "
-                + "verification code each time you sign in.");
+                + ". Sign out and sign back in to use your coordinator tools.");
         roleUsername.clear();
         roleChoice.setValue(null);
         selected = null;

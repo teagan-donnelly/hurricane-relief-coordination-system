@@ -57,7 +57,7 @@
                     promptText="Tell us about your emergency management, volunteer, or shelter experience." />
                 </VBox>
                 <CheckBox fx:id="agree" wrapText="true"
-                  text="I understand coordinators can see other users' personal information and must enter a verification code each time they sign in." />
+                  text="I understand coordinators can see other users' personal information and must keep it private." />
               </VBox>
               <Label fx:id="feedback" wrapText="true" maxWidth="Infinity" visible="false" managed="false"
                 styleClass="form-error" />

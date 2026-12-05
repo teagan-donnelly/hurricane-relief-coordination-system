@@ -1,8 +1,6 @@
 package com.controllers;
 
 import java.io.IOException;
-import java.util.Optional;
-import java.util.Random;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,12 +8,10 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextInputDialog;
 
 import com.hurricane_relief_system.App;
 import com.model.Coordinator;
 import com.model.HurricaneReliefApplication;
-import com.model.User;
 
 /**
  * Controller for the login screen.
@@ -74,48 +70,11 @@ public class LoginController {
             return;
         }
 
-        // Coordinators can see other users' personal information, so they need a second step.
-        if (hra.getCurrentUser() instanceof Coordinator && !checkVerificationCode(hra.getCurrentUser())) {
-            hra.logout();
-            showError("Sign-in canceled. Coordinators must enter the verification code to sign in.");
-            return;
-        }
-
         if (hra.getCurrentUser() instanceof Coordinator) {
             CoordinatorNavigation.show(txt_username.getScene());
         } else {
             App.showSignedInHome();
         }
-    }
-
-    /**
-     * Asks a coordinator for a one-time 6-digit code. The app has no email or text
-     * service, so the code is printed to the console and shown as a demo hint.
-     * @param user the coordinator signing in
-     * @return true if the right code was entered within 3 tries
-     */
-    private boolean checkVerificationCode(User user) {
-        String code = String.format("%06d", new Random().nextInt(1000000));
-        System.out.println("Verification code for " + user.getUserName() + ": " + code);
-        String hint = "We sent a 6-digit code to the email and phone on your account.";
-        for (int attempt = 1; attempt <= 3; attempt++) {
-            TextInputDialog dialog = new TextInputDialog();
-            if (txt_username.getScene() != null) {
-                dialog.initOwner(txt_username.getScene().getWindow());
-            }
-            dialog.setTitle("Verification Code");
-            dialog.setHeaderText("Enter your verification code");
-            dialog.setContentText(hint + "\n(Demo code: " + code + ")\nCode:");
-            Optional<String> entered = dialog.showAndWait();
-            if (entered.isEmpty()) {
-                return false;
-            }
-            if (code.equals(entered.get().trim())) {
-                return true;
-            }
-            hint = "That code didn't match. Try again (" + (3 - attempt) + " tries left).";
-        }
-        return false;
     }
 
     /**

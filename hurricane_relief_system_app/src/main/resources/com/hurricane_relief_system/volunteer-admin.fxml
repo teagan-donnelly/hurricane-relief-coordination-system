@@ -84,7 +84,7 @@
               <VBox fx:id="roleCard" spacing="14" styleClass="account-card">
                 <Label text="Coordinator Roles" styleClass="account-card-title" />
                 <Label wrapText="true" styleClass="form-hint"
-                  text="Approve a coordinator application by giving the user a role. Coordinators must enter a verification code each time they sign in." />
+                  text="Approve a coordinator application by giving the user a role." />
                 <Separator />
                 <HBox spacing="12" alignment="BOTTOM_LEFT">
                   <VBox spacing="6" HBox.hgrow="ALWAYS">
