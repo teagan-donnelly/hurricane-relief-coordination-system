@@ -52,10 +52,19 @@ public final class RequestScreens {
     }
 
     public void cancel(RequestViewData request) {
+        com.model.RequestStatus previousStatus = request.modelRequest().getRequestStatus();
         request.modelRequest().cancelRequest();
         if (!RequestManager.getInstance().saveRequests()) {
-            showInformation("Request not saved", "The request was cancelled in this session, but could not be saved.");
+            request.modelRequest().setRequestStatus(previousStatus);
+            showInformation("Request not saved", "The cancellation could not be saved. Please try again.");
             return;
+        }
+        com.model.CommunicationManager.getInstance().notifyRequest(request.modelRequest(),
+                "Request canceled", "The requester canceled this relief request. Stop travel and check for another assignment.");
+        for (com.model.Volunteer volunteer : com.model.VolunteerManager.getInstance().getVolunteers()) {
+            if (volunteer.getUserId().equals(request.modelRequest().getAssignedVolunteerID())) {
+                com.model.VolunteerManager.getInstance().refreshDispatchStatus(volunteer);
+            }
         }
         showMyRequests();
     }

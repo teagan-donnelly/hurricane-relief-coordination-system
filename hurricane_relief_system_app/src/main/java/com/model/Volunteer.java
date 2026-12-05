@@ -285,6 +285,64 @@ public class Volunteer extends User {
     }
 
     /**
+     * Exports quick or hazard assignments, or a trip that has no shelter selected yet.
+     * Personal requests with a shelter use the existing detailed trip sheet.
+     * @param request the assigned request
+     * @param shelter optional destination shelter
+     * @param fileName text file chosen by the volunteer
+     * @return true if the trip sheet was saved
+     */
+    public boolean exportTripInfo(HelpRequest request, Shelter shelter, String fileName) {
+        if (request == null || !getUserId().equals(request.getAssignedVolunteerID())) {
+            return false;
+        }
+        if (request instanceof PersonalRequest && shelter != null) {
+            return exportTripInfo((PersonalRequest) request, shelter, fileName);
+        }
+        StringBuilder text = new StringBuilder();
+        text.append("HURRICANE RELIEF TRIP SHEET\n\n");
+        text.append("Request: " + request.getRequestID() + "\n");
+        text.append("Status: " + request.getRequestStatus() + "\n");
+        text.append("Assistance: " + request.getAssistanceType() + "\n");
+        text.append("Volunteer: " + getFirstName() + " " + getLastName() + "\n");
+        text.append("Volunteer phone: " + getPhone() + "\n");
+        text.append("Details: " + request.getComment() + "\n\n");
+        User requester = request.getUser();
+        if (requester != null) {
+            text.append("Contact: " + requester.getFirstName() + " " + requester.getLastName() + "\n");
+            text.append("Phone: " + requester.getPhone() + "\nEmail: " + requester.getEmail() + "\n");
+            if (requester.getEmergencyContacts() != null) {
+                text.append("Emergency contacts: " + String.join(", ", requester.getEmergencyContacts()) + "\n");
+            }
+        }
+        if (request instanceof PersonalRequest) {
+            PersonalRequest personal = (PersonalRequest) request;
+            text.append("\nPeople: " + personal.getHouseholdSize() + "\n");
+            text.append("Household: " + String.join(", ", personal.getHouseholdMembers()) + "\n");
+            text.append("Medical needs: " + personal.getMedicalNote() + "\n");
+            text.append("Pets: " + personal.getPets() + " - " + String.join(", ", personal.getPetNames()) + "\n");
+            text.append("Access instructions: " + personal.getAccessInstructions() + "\n");
+        }
+        if (request.getLocation() != null) {
+            text.append("\nPICKUP: " + toAddress(request.getLocation()) + "\n");
+        }
+        text.append("\nDIRECTIONS TO PICKUP\n" + getDirections(getLocation(), request.getLocation()));
+        if (shelter == null) {
+            text.append("\nNo shelter has been selected for this assignment.\n");
+        } else {
+            text.append("\nSHELTER: " + shelter.getName() + " - " + toAddress(shelter.getLocation()) + "\n");
+            text.append(getDirections(request.getLocation(), shelter.getLocation()));
+        }
+        try (FileWriter writer = new FileWriter(fileName)) {
+            writer.write(text.toString());
+            return true;
+        } catch (IOException exception) {
+            System.out.println("Could not save the trip sheet: " + exception.getMessage());
+            return false;
+        }
+    }
+
+    /**
      * Gets numbered driving directions between two locations.
      * @param start where the drive starts
      * @param end where the drive ends

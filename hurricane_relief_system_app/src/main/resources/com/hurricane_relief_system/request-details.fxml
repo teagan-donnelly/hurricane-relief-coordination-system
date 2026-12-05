@@ -269,6 +269,11 @@
                     wrapText="true" />
                 </VBox>
                 <Button
+                  text="Request Messages"
+                  onAction="#openMessages"
+                  maxWidth="Infinity"
+                  styleClass="outline" />
+                <Button
                   fx:id="editButton"
                   text="✎  Edit Request"
                   onAction="#editRequest"

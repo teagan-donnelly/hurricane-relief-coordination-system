@@ -349,14 +349,35 @@ public class ShelterSearchController {
     @FXML
     private void confirmSelection() {
         if (request == null || selected == null) return;
+        User user = HurricaneReliefApplication.getInstance().getCurrentUser();
+        if (!com.model.CommunicationManager.getInstance().canViewRequest(user, request)
+                || com.model.VolunteerManager.getInstance().isClosed(request)) {
+            new Alert(Alert.AlertType.ERROR, "You cannot change the shelter for this request.").showAndWait();
+            return;
+        }
+        if (request instanceof PersonalRequest) {
+            PersonalRequest personal = (PersonalRequest) request;
+            boolean needsMedical = request.getAssistanceType() == com.model.AssistanceType.MEDICAL
+                    || (personal.getMedicalNote() != null && !personal.getMedicalNote().trim().isEmpty());
+            String problem = new com.model.ShelterManager().getProblem(selected, personal, needsMedical);
+            if (problem != null) {
+                new Alert(Alert.AlertType.WARNING, "Choose another shelter: " + problem).showAndWait();
+                return;
+            }
+        }
+        UUID previousShelter = request.getSelectedShelterID();
         request.setSelectedShelterID(selected.getId());
         if (!RequestManager.getInstance().saveRequests()) {
+            request.setSelectedShelterID(previousShelter);
             Alert alert = new Alert(Alert.AlertType.WARNING,
-                "The shelter was assigned for this session, but the change could not be saved.");
+                "The shelter selection could not be saved. Please try again.");
             alert.setHeaderText("Shelter not saved");
             alert.initOwner(confirmButton.getScene().getWindow());
             alert.showAndWait();
+            return;
         }
+        com.model.CommunicationManager.getInstance().notifyRequest(request, "Shelter selected",
+                selected.getName() + " was selected for your relief request.");
         App.showRequestDetails(request);
     }
 

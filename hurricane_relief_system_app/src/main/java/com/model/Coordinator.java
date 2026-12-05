@@ -225,7 +225,10 @@ public class Coordinator extends User {
      * @param type Type of assistance needed
      * @return true if the volunteer is qualified, false otherwise
      */
-    private boolean isQualified(Volunteer volunteer, AssistanceType type) {
+    public static boolean isQualified(Volunteer volunteer, AssistanceType type) {
+        if (volunteer == null || type == null) {
+            return false;
+        }
         if (type == AssistanceType.MEDICAL || type == AssistanceType.CHILD_INJURY) {
             return hasCredential(volunteer, CredentialType.EMT) ||
                    hasCredential(volunteer, CredentialType.PARAMEDIC) ||
@@ -272,7 +275,7 @@ public class Coordinator extends User {
      * @param type Type of credential needed
      * @return true if the volunteer has the credential, false otherwise
      */
-    private boolean hasCredential(Volunteer volunteer, CredentialType type) {
+    private static boolean hasCredential(Volunteer volunteer, CredentialType type) {
         if (volunteer.getCredentials() == null) {
             return false;
         }
@@ -295,7 +298,7 @@ public class Coordinator extends User {
      * @param requiredSkill Skill needed
      * @return true if the volunteer has the skill, false otherwise
      */
-    private boolean hasSkill(Volunteer volunteer, String requiredSkill) {
+    private static boolean hasSkill(Volunteer volunteer, String requiredSkill) {
         if (volunteer.getSkills() == null) {
             return false;
         }

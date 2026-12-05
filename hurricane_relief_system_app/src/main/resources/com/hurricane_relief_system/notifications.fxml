@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.controllers.NotificationsController"
+    prefWidth="1440" prefHeight="900" styleClass="resources-page,volunteer-page">
+    <stylesheets>
+        <URL value="@resources.css" />
+        <URL value="@volunteer.css" />
+    </stylesheets>
+    <top>
+        <fx:include fx:id="navigation" source="navigation.fxml" />
+    </top>
+    <center>
+        <ScrollPane fx:id="pageScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+            <content>
+                <VBox spacing="24" minWidth="0" styleClass="work-page-content">
+                    <VBox spacing="10">
+                        <Label text="Notifications and Messages" styleClass="h1" wrapText="true" />
+                        <Label text="Read assignment updates, safety alerts, and conversations about your relief requests." wrapText="true" />
+                        <Button text="Refresh Inbox" onAction="#refresh" styleClass="work-outline" />
+                    </VBox>
+                    <Label fx:id="feedback" wrapText="true" styleClass="work-feedback" />
+                    <TabPane fx:id="inboxTabs" tabClosingPolicy="UNAVAILABLE" styleClass="work-tabs">
+                        <tabs>
+                            <Tab text="Notifications">
+                                <content>
+                                    <VBox fx:id="notifications" spacing="16" styleClass="work-tab-content" />
+                                </content>
+                            </Tab>
+                            <Tab fx:id="messagesTab" text="Request Messages">
+                                <content>
+                                    <VBox spacing="16" styleClass="work-tab-content">
+                                        <Label text="Request conversation" styleClass="h2" />
+                                        <ComboBox fx:id="requestChoice" promptText="Choose a request" maxWidth="Infinity" accessibleText="Select a request conversation" />
+                                        <Label fx:id="participantNote" wrapText="true" styleClass="body-small" />
+                                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefViewportHeight="280" styleClass="conversation-scroll">
+                                            <content>
+                                                <VBox fx:id="messageHistory" spacing="14" minWidth="0" />
+                                            </content>
+                                        </ScrollPane>
+                                        <TextArea fx:id="messageText" promptText="Write a message (up to 2,000 characters)" prefRowCount="3" wrapText="true" accessibleText="Request message" />
+                                        <Button fx:id="sendButton" text="Send Message" onAction="#sendMessage" styleClass="work-primary" />
+                                    </VBox>
+                                </content>
+                            </Tab>
+                        </tabs>
+                    </TabPane>
+                    <VBox fx:id="safetyPanel" spacing="14" styleClass="work-panel">
+                        <Label text="Send a Safety Alert" styleClass="h2" />
+                        <Label text="Coordinator action: this advisory will appear in every registered user's in-app inbox." wrapText="true" />
+                        <TextArea fx:id="safetyText" promptText="Describe the safety advisory and the action users should take." prefRowCount="3" wrapText="true" accessibleText="Coordinator safety advisory" />
+                        <Button text="Send Safety Alert" onAction="#sendSafetyAlert" styleClass="work-primary" />
+                    </VBox>
+                    <fx:include source="footer.fxml" />
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -8,11 +8,16 @@ import com.controllers.RequestScreens;
 import com.controllers.RequestViewData;
 import com.controllers.ResourcesController;
 import com.controllers.ShelterSearchController;
+import com.controllers.VolunteerAssignmentController;
+import com.controllers.NotificationsController;
 import com.location.Address;
 import com.model.HurricaneReliefApplication;
 import com.model.HelpRequest;
 import com.model.RequestManager;
 import com.model.User;
+import com.model.Volunteer;
+import com.model.VolunteerManager;
+import com.model.CommunicationManager;
 import javafx.application.Application;
 import javafx.application.HostServices;
 import javafx.application.Platform;
@@ -137,6 +142,10 @@ public class App extends Application {
             setRoot("login");
             return;
         }
+        if (currentUser instanceof Volunteer) {
+            showVolunteerDashboard();
+            return;
+        }
 
         FXMLLoader loader = new FXMLLoader(App.class.getResource("my-requests.fxml"));
         Parent requestsScreen = loader.load();
@@ -184,6 +193,13 @@ public class App extends Application {
                 setRoot("login");
                 return;
             }
+            if (currentUser instanceof Volunteer && helpRequest != null
+                    && (currentUser.getUserId().equals(helpRequest.getAssignedVolunteerID())
+                    || helpRequest.getUser() == null
+                    || !currentUser.getUserId().equals(helpRequest.getUser().getUserId()))) {
+                showVolunteerAssignment(helpRequest);
+                return;
+            }
             if (helpRequest == null || helpRequest.getUser() == null
                     || !currentUser.getUserId().equals(helpRequest.getUser().getUserId())) {
                 showMyRequests();
@@ -200,6 +216,90 @@ public class App extends Application {
             alert.setHeaderText("Navigation error");
             alert.showAndWait();
         }
+    }
+
+    /**
+     * Opens the volunteer dashboard after volunteer login.
+     */
+    public static void showSignedInHome() throws IOException {
+        if (getCurrentVolunteer() != null) {
+            showVolunteerDashboard();
+        } else {
+            setRoot("home");
+        }
+    }
+
+    /**
+     * Gets the manager's volunteer record for the signed-in account.
+     */
+    public static Volunteer getCurrentVolunteer() {
+        User user = HurricaneReliefApplication.getInstance().getCurrentUser();
+        if (user instanceof Volunteer) {
+            for (Volunteer volunteer : VolunteerManager.getInstance().getVolunteers()) {
+                if (user.getUserId().equals(volunteer.getUserId())) {
+                    return volunteer;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Opens the dashboard only for a signed-in volunteer.
+     */
+    public static void showVolunteerDashboard() throws IOException {
+        if (getCurrentVolunteer() == null) {
+            setRoot("login");
+            return;
+        }
+        setRoot("volunteer-dashboard");
+    }
+
+    /**
+     * Shows an open request preview or the volunteer's own saved assignment.
+     */
+    public static void showVolunteerAssignment(HelpRequest request) {
+        try {
+            Volunteer volunteer = getCurrentVolunteer();
+            if (volunteer == null) {
+                setRoot("login");
+                return;
+            }
+            boolean open = VolunteerManager.getInstance().getOpenRequests().contains(request);
+            if (request == null || !RequestManager.getInstance().getRequests().contains(request)
+                    || (!open && !volunteer.getUserId().equals(request.getAssignedVolunteerID()))) {
+                showVolunteerDashboard();
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("volunteer-assignment.fxml"));
+            Parent root = loader.load();
+            VolunteerAssignmentController controller = loader.getController();
+            controller.configure(request);
+            scene.setRoot(root);
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Could not open the assignment.\n" + exception.getMessage());
+            alert.setHeaderText("Navigation error");
+            alert.showAndWait();
+        }
+    }
+
+    /**
+     * Opens the signed-in user's inbox or an authorized request conversation.
+     */
+    public static void showNotifications(HelpRequest request) throws IOException {
+        User user = HurricaneReliefApplication.getInstance().getCurrentUser();
+        if (user == null) {
+            setRoot("login");
+            return;
+        }
+        if (request != null && !CommunicationManager.getInstance().canViewRequest(user, request)) {
+            throw new IOException("You do not have permission to open this conversation.");
+        }
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("notifications.fxml"));
+        Parent root = loader.load();
+        NotificationsController controller = loader.getController();
+        controller.configure(request);
+        scene.setRoot(root);
     }
 
     /**

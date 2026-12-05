@@ -1,0 +1,80 @@
+/* Volunteer screens reuse the existing Resources page colours and Public Sans fonts. */
+.volunteer-page .work-page-content {
+    -fx-padding: 32 48;
+}
+.volunteer-page .h1 {
+    -fx-font-size: 30px;
+}
+.volunteer-page .work-panel {
+    -fx-padding: 24;
+    -fx-background-color: -hr-neutral-0;
+    -fx-border-color: -hr-neutral-200;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.volunteer-page .work-row {
+    -fx-padding: 18 0;
+    -fx-border-color: transparent transparent -hr-neutral-200 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.volunteer-page .work-tab-content {
+    -fx-padding: 22;
+    -fx-background-color: -hr-neutral-0;
+}
+.volunteer-page .work-tabs > .tab-header-area .tab {
+    -fx-padding: 12 18;
+    -fx-background-color: -hr-neutral-50;
+}
+.volunteer-page .work-tabs > .tab-header-area .tab:selected {
+    -fx-background-color: -hr-blue-50;
+    -fx-border-color: transparent transparent -hr-green-600 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.volunteer-page .work-primary,
+.volunteer-page .work-outline {
+    -fx-padding: 12 18;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+.volunteer-page .work-primary {
+    -fx-background-color: -hr-navy-900;
+    -fx-text-fill: -hr-neutral-0;
+}
+.volunteer-page .work-primary:hover {
+    -fx-background-color: -hr-blue-700;
+}
+.volunteer-page .work-outline {
+    -fx-background-color: -hr-neutral-0;
+    -fx-border-color: -hr-navy-900;
+    -fx-text-fill: -hr-navy-900;
+}
+.volunteer-page .work-outline:hover {
+    -fx-background-color: -hr-blue-50;
+}
+.volunteer-page .button:focused {
+    -fx-border-color: -hr-blue-700;
+    -fx-border-width: 2;
+}
+.volunteer-page .work-feedback {
+    -fx-text-fill: -hr-navy-900;
+    -fx-font-size: 14px;
+}
+.volunteer-page .match-reason {
+    -fx-text-fill: -hr-green-700;
+    -fx-font-size: 14px;
+}
+.volunteer-page .work-advisory {
+    -fx-padding: 18;
+    -fx-background-color: -hr-amber-50;
+    -fx-text-fill: -hr-amber-700;
+}
+.volunteer-page .text-area,
+.volunteer-page .combo-box {
+    -fx-font-size: 15px;
+    -fx-prompt-text-fill: -hr-neutral-500;
+}
+.volunteer-page .conversation-scroll > .viewport {
+    -fx-background-color: -hr-neutral-0;
+}

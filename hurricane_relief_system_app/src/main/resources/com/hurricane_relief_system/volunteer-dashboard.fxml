@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.controllers.VolunteerDashboardController"
+    prefWidth="1440" prefHeight="900" styleClass="resources-page,volunteer-page">
+    <stylesheets>
+        <URL value="@resources.css" />
+        <URL value="@volunteer.css" />
+    </stylesheets>
+    <top>
+        <fx:include fx:id="navigation" source="navigation.fxml" />
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+            <content>
+                <VBox spacing="24" minWidth="0" styleClass="work-page-content">
+                    <VBox spacing="10">
+                        <Label fx:id="welcome" text="Volunteer Dashboard" styleClass="h1" wrapText="true" />
+                        <Label text="Find a request you can help with, then manage your assignment here." wrapText="true" />
+                    </VBox>
+                    <VBox spacing="14" styleClass="work-panel">
+                        <Label fx:id="profileSummary" wrapText="true" />
+                        <FlowPane hgap="18" vgap="12" alignment="CENTER_LEFT">
+                            <CheckBox fx:id="available" text="Available for new requests" onAction="#changeAvailability" />
+                            <Button text="Refresh Requests" onAction="#refresh" styleClass="work-outline" />
+                            <Button text="Notifications / Messages" onAction="#openInbox" styleClass="work-outline" />
+                        </FlowPane>
+                    </VBox>
+                    <Label fx:id="feedback" wrapText="true" styleClass="work-feedback" />
+                    <VBox spacing="14" styleClass="work-panel">
+                        <Label text="Current Assignment" styleClass="h2" />
+                        <VBox fx:id="currentAssignment" spacing="12" />
+                    </VBox>
+                    <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="work-tabs">
+                        <tabs>
+                            <Tab text="Recommended">
+                                <content>
+                                    <VBox spacing="16" styleClass="work-tab-content">
+                                        <Label text="Matched by specialty and valid credentials, within your saved travel radius. Closest requests appear first. Distances here are straight-line estimates; open the trip map for driving directions." wrapText="true" styleClass="body-small" />
+                                        <VBox fx:id="recommendedRequests" spacing="12" />
+                                    </VBox>
+                                </content>
+                            </Tab>
+                            <Tab text="All Open Requests">
+                                <content>
+                                    <VBox fx:id="openRequests" spacing="12" styleClass="work-tab-content" />
+                                </content>
+                            </Tab>
+                            <Tab text="Assignment History">
+                                <content>
+                                    <VBox fx:id="assignmentHistory" spacing="12" styleClass="work-tab-content" />
+                                </content>
+                            </Tab>
+                        </tabs>
+                    </TabPane>
+                    <Label text="In a life-threatening emergency, call 911. Do not enter an unsafe area; use your assignment's safety message to ask for help." wrapText="true" styleClass="work-advisory" />
+                    <fx:include source="footer.fxml" />
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

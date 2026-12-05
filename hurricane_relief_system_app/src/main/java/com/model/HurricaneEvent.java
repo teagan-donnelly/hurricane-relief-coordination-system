@@ -97,6 +97,9 @@ public class HurricaneEvent {
 
     public void notifyUsers(String message) {
         ArrayList<User> users = DataLoader.getAllUsers();
+        if (message != null && !message.trim().isEmpty()) {
+            CommunicationManager.getInstance().notifyUsers(users, "Hurricane safety update", message);
+        }
 
         for (User user : users) {
             NotificationType notification = user.getNotificationPreference();

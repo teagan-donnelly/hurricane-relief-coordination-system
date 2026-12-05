@@ -74,6 +74,7 @@
         onAction="#navigate"
         styleClass="nav-link" />
       <Button
+        fx:id="requestsButton"
         text="My Requests"
         userData="my-requests"
         onAction="#navigate"
@@ -81,6 +82,12 @@
       <Button
         text="Resources"
         userData="resources"
+        onAction="#navigate"
+        styleClass="nav-link" />
+      <Button
+        fx:id="inboxButton"
+        text="Inbox"
+        userData="notifications"
         onAction="#navigate"
         styleClass="nav-link" />
     </HBox>

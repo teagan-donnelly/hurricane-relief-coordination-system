@@ -108,6 +108,15 @@ public class RequestDetailsController {
         screens.navigate(String.valueOf(((Node) event.getSource()).getUserData()));
     }
     @FXML private void editRequest() { screens.edit(request); }
+    /** Opens the conversation shared with the assigned volunteer and coordinators. */
+    @FXML
+    private void openMessages() {
+        try {
+            com.hurricane_relief_system.App.showNotifications(request.modelRequest());
+        } catch (java.io.IOException exception) {
+            new Alert(Alert.AlertType.ERROR, "Could not open request messages. " + exception.getMessage()).showAndWait();
+        }
+    }
     @FXML private void cancelRequest() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION,
             "Cancel request " + request.id() + "?", ButtonType.CANCEL, ButtonType.OK);

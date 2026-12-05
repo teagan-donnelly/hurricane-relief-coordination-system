@@ -2,6 +2,8 @@ package com.controllers;
 
 import com.hurricane_relief_system.App;
 import com.model.HurricaneReliefApplication;
+import com.model.CommunicationManager;
+import com.model.Volunteer;
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,12 +27,28 @@ public class SharedNavigationController {
     @FXML private Label brandTitle;
     @FXML private Label brandSubtitle;
     @FXML private Button accountButton;
+    @FXML private Button inboxButton;
+    @FXML private Button requestsButton;
 
     @FXML
     private void initialize() {
         App.configureAccountButton(accountButton);
+        refreshInbox();
+        if (HurricaneReliefApplication.getInstance().getCurrentUser() instanceof Volunteer) {
+            requestsButton.setText("Dashboard");
+        }
         navBar.widthProperty().addListener((observable, oldWidth, width) -> layoutFor(width.doubleValue()));
         layoutFor(1440);
+    }
+
+    /**
+     * Updates the unread count whenever an alert or message changes.
+     */
+    public void refreshInbox() {
+        com.model.User user = HurricaneReliefApplication.getInstance().getCurrentUser();
+        inboxButton.setVisible(user != null);
+        inboxButton.setManaged(user != null);
+        inboxButton.setText("Inbox (" + CommunicationManager.getInstance().getUnreadCount(user) + ")");
     }
 
     public void setActivePage(String page) {
@@ -85,14 +103,14 @@ public class SharedNavigationController {
         navBar.setMinHeight(Region.USE_PREF_SIZE);
         navBar.setMaxHeight(Region.USE_PREF_SIZE);
         navBar.getColumnConstraints().clear();
-        double[] widths = compact ? new double[] {68, 32} : new double[] {32, 36, 32};
+        double[] widths = compact ? new double[] {68, 32} : new double[] {28, 48, 24};
         for (double columnWidth : widths) {
             ColumnConstraints column = new ColumnConstraints();
             column.setPercentWidth(columnWidth);
             navBar.getColumnConstraints().add(column);
         }
 
-        double spacing = compact ? 20 : 32;
+        double spacing = 20;
         String buttonStyle = compact ? "-fx-min-height: 44px; -fx-pref-height: 44px;" : "";
         if (width < 420) {
             spacing = 10;
@@ -129,6 +147,9 @@ public class SharedNavigationController {
                     break;
                 case "resources":
                     App.showResources();
+                    break;
+                case "notifications":
+                    App.showNotifications(null);
                     break;
                 case "account":
                     if (HurricaneReliefApplication.getInstance().getCurrentUser() == null) {

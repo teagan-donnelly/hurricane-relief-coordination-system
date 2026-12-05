@@ -69,7 +69,7 @@ public class LoginController {
             return;
         }
 
-        App.setRoot("home");
+        App.showSignedInHome();
     }
 
     /**

@@ -607,6 +607,9 @@ public class RequestFormController {
             original.getPetNames().clear();
             original.getPetNames().addAll(request.getPetNames());
             original.setMedicalNote(request.getMedicalNote());
+            com.model.CommunicationManager.getInstance().notifyRequest(original,
+                    "Request details updated", "The requester updated the location or assistance details. "
+                    + "Review the request before continuing your trip.");
         }
         dirty = false;
         Alert confirmation = dialog(Alert.AlertType.INFORMATION, "Request Saved");

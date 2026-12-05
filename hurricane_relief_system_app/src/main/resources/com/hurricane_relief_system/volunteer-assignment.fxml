@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.controllers.VolunteerAssignmentController"
+    prefWidth="1440" prefHeight="900" styleClass="resources-page,volunteer-page">
+    <stylesheets>
+        <URL value="@resources.css" />
+        <URL value="@volunteer.css" />
+    </stylesheets>
+    <top>
+        <fx:include fx:id="navigation" source="navigation.fxml" />
+    </top>
+    <center>
+        <ScrollPane fx:id="pageScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="resources-scroll">
+            <content>
+                <VBox spacing="24" minWidth="0" styleClass="work-page-content">
+                    <Hyperlink text="Back to Volunteer Dashboard" onAction="#backToDashboard" />
+                    <VBox spacing="10">
+                        <Label fx:id="title" styleClass="h1" wrapText="true" />
+                        <Label fx:id="status" styleClass="h3" />
+                        <Label fx:id="qualification" wrapText="true" styleClass="match-reason" />
+                    </VBox>
+                    <Label fx:id="feedback" wrapText="true" styleClass="work-feedback" />
+                    <VBox spacing="14" styleClass="work-panel">
+                        <Label text="Request Information" styleClass="h2" />
+                        <Label fx:id="requestInformation" wrapText="true" />
+                        <Label fx:id="householdInformation" wrapText="true" />
+                    </VBox>
+                    <VBox spacing="14" styleClass="work-panel">
+                        <Label text="Contact Information" styleClass="h2" />
+                        <Label fx:id="contactInformation" wrapText="true" />
+                        <Button fx:id="messagesButton" text="Request Messages" onAction="#openMessages" styleClass="work-outline" />
+                    </VBox>
+                    <VBox spacing="14" styleClass="work-panel">
+                        <Label text="Assignment Steps" styleClass="h2" />
+                        <Label text="Accept, travel to pickup, record your arrival, then start assisting. Final completion requires an authorized coordinator." wrapText="true" />
+                        <FlowPane hgap="12" vgap="12">
+                            <Button fx:id="acceptButton" text="Accept Request" onAction="#acceptRequest" styleClass="work-primary" />
+                            <Button fx:id="nextButton" text="Start Travel" onAction="#nextStep" styleClass="work-primary" />
+                            <Button fx:id="releaseButton" text="Release Assignment" onAction="#releaseRequest" styleClass="work-outline" />
+                            <Button fx:id="completeButton" text="Complete Request" onAction="#completeRequest" styleClass="work-outline" />
+                        </FlowPane>
+                    </VBox>
+                    <VBox spacing="14" styleClass="work-panel">
+                        <Label text="Shelter and Trip Information" styleClass="h2" />
+                        <Label fx:id="shelterInformation" wrapText="true" />
+                        <FlowPane hgap="12" vgap="12">
+                            <Button fx:id="shelterButton" text="Choose / Change Shelter" onAction="#chooseShelter" styleClass="work-outline" />
+                            <Button fx:id="pickupButton" text="Directions to Pickup" onAction="#pickupDirections" styleClass="work-outline" />
+                            <Button fx:id="shelterDirectionsButton" text="Directions to Shelter" onAction="#shelterDirections" styleClass="work-outline" />
+                            <Button fx:id="exportButton" text="Export Trip (.txt)" onAction="#exportTrip" styleClass="work-outline" />
+                        </FlowPane>
+                    </VBox>
+                    <VBox spacing="14" styleClass="work-panel">
+                        <Label text="Safety / Additional Help" styleClass="h2" />
+                        <Label text="Describe unsafe conditions or the help you need. Your message is shared with the requester and coordinators. In a life-threatening emergency, call 911." wrapText="true" />
+                        <TextArea fx:id="helpText" promptText="What happened, where are you, and what help is needed?" wrapText="true" prefRowCount="3" accessibleText="Safety or additional help message" />
+                        <Button fx:id="helpButton" text="Send Safety / Help Message" onAction="#requestHelp" styleClass="work-primary" />
+                    </VBox>
+                    <fx:include source="footer.fxml" />
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
