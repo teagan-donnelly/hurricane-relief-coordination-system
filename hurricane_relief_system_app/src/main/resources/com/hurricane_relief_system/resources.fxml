@@ -31,7 +31,7 @@
   prefHeight="900.0"
   prefWidth="1440.0"
   styleClass="resources-page"
-  stylesheets="@resources.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+  stylesheets="@resources.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="com.controllers.ResourcesController">
   <top>
     <fx:include

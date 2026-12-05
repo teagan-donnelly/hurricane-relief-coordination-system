@@ -33,7 +33,7 @@
   Sample rows/cards are design-time only; DonationsController fills the
   real data at runtime.
 -->
-<BorderPane fx:id="root" prefHeight="900.0" prefWidth="1440.0" styleClass="resources-page,donations-page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.DonationsController">
+<BorderPane fx:id="root" prefHeight="900.0" prefWidth="1440.0" styleClass="resources-page,donations-page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.DonationsController">
    <fx:define>
       <ToggleGroup fx:id="donationKind" />
       <ToggleGroup fx:id="ownershipGroup" />

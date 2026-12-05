@@ -221,6 +221,9 @@ public class App extends Application {
         }
     }
 
+    /** Holds the off-screen Resources screen while it loads; see showResources. */
+    private static Parent pendingResourcesScreen;
+
     /** Shows the splash while the Resources screen and its shelter map initialize. */
     public static void showResources() throws IOException {
         setRoot("splash");
@@ -228,12 +231,29 @@ public class App extends Application {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("resources.fxml"));
         Parent resourcesScreen = loader.load();
         ResourcesController controller = loader.getController();
-        controller.whenShelterMapReady(() -> Platform.runLater(() -> {
+        // Nothing on screen references the Resources screen until its map is ready, so keep a
+        // strong reference here. Otherwise the screen and its WebView can be garbage collected
+        // mid-load, the ready callback never fires, and the user is stuck on the splash.
+        pendingResourcesScreen = resourcesScreen;
+
+        Runnable reveal = () -> {
+            if (pendingResourcesScreen == resourcesScreen) {
+                pendingResourcesScreen = null;
+            }
             // Leave the user's current screen alone if they navigated elsewhere
             // while the map was loading.
             if (scene.getRoot() == loadingScreen) {
                 scene.setRoot(resourcesScreen);
             }
+        };
+        // Never trap the user on the splash if the map is slow or offline; the map keeps
+        // loading in place after the screen is shown.
+        PauseTransition fallback = new PauseTransition(Duration.seconds(10));
+        fallback.setOnFinished(event -> reveal.run());
+        fallback.play();
+        controller.whenShelterMapReady(() -> Platform.runLater(() -> {
+            fallback.stop();
+            reveal.run();
         }));
     }
 
