@@ -270,4 +270,269 @@ public class HurricaneReliefApplication {
         return accountManager.getCurrentUser();
     }
 
+    /**
+     * Saves changes to a user's account in the file for that account type and keeps
+     * the other copies of the account held in memory up to date.
+     * @param user the changed user
+     * @return true if the account was saved, false otherwise
+     */
+    public boolean saveUserChanges(User user) {
+        if (user == null || user.getUserId() == null) {
+            return false;
+        }
+        accountManager.updateUser(user);
+        return persistUser(syncAccountCopies(user));
+    }
+
+    /**
+     * Updates and saves the details a user can edit from My Account.
+     * If saving fails, the account keeps its previous details.
+     * @param user the user to update
+     * @param firstName the new first name
+     * @param lastName the new last name
+     * @param email the new email address
+     * @param phone the new phone number
+     * @param location the new location, or null if no address was given
+     * @param notificationPreference how the user wants to be notified
+     * @param emergencyContacts the user's emergency contacts
+     * @return true if the changes were saved, false otherwise
+     */
+    public boolean updateProfile(User user, String firstName, String lastName, String email, String phone,
+            Location location, NotificationType notificationPreference, ArrayList<String> emergencyContacts) {
+        if (user == null) {
+            return false;
+        }
+        String oldFirstName = user.getFirstName();
+        String oldLastName = user.getLastName();
+        String oldEmail = user.getEmail();
+        String oldPhone = user.getPhone();
+        Location oldLocation = user.getLocation();
+        NotificationType oldPreference = user.getNotificationPreference();
+        ArrayList<String> oldContacts = user.getEmergencyContacts() == null
+                ? new ArrayList<String>()
+                : new ArrayList<String>(user.getEmergencyContacts());
+
+        user.updateProfile(firstName, lastName, email, phone, location, notificationPreference, emergencyContacts);
+        if (saveUserChanges(user)) {
+            return true;
+        }
+        user.updateProfile(oldFirstName, oldLastName, oldEmail, oldPhone, oldLocation, oldPreference, oldContacts);
+        syncAccountCopies(user);
+        return false;
+    }
+
+    /**
+     * Changes and saves a user's password. If saving fails, the old password stays in place.
+     * @param user the user changing their password
+     * @param currentPassword the password the user has now
+     * @param newPassword the password to use from now on
+     * @return true if the new password was saved, false if the current password
+     *         is wrong or saving failed
+     */
+    public boolean changePassword(User user, String currentPassword, String newPassword) {
+        if (user == null || !user.changePassword(currentPassword, newPassword)) {
+            return false;
+        }
+        if (saveUserChanges(user)) {
+            return true;
+        }
+        user.changePassword(newPassword, currentPassword);
+        syncAccountCopies(user);
+        return false;
+    }
+
+    /**
+     * Checks whether a user still has requests that are not completed, canceled, or denied.
+     * @param user the user to check
+     * @return true if at least one of the user's requests is still open
+     */
+    public boolean hasOpenRequests(User user) {
+        if (user == null || user.getUserId() == null) {
+            return false;
+        }
+        for (HelpRequest request : requestManager.getRequests()) {
+            if (request.getUser() != null && user.getUserId().equals(request.getUser().getUserId())
+                    && !volunteerManager.isClosed(request)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Turns the signed-in aid requester into a volunteer that keeps the same ID, sign-in,
+     * and contact details. The volunteer starts unverified, so a coordinator must approve
+     * the account before it can accept requests.
+     * @param requester the signed-in aid requester
+     * @param skills the volunteer's skills
+     * @param travelDistance how many miles the volunteer is willing to travel
+     * @param supplies supplies or vehicles the volunteer can bring
+     * @param availability true if the volunteer is available now
+     * @return the new volunteer, or null if the account could not be saved and nothing changed
+     * @throws IllegalStateException if the requester cannot become a volunteer right now
+     */
+    public Volunteer becomeVolunteer(AidRequester requester, ArrayList<String> skills, double travelDistance,
+            ArrayList<String> supplies, boolean availability) {
+        if (requester == null || accountManager.getCurrentUser() != requester) {
+            throw new IllegalStateException("Sign in to your account again before registering as a volunteer.");
+        }
+        if (hasOpenRequests(requester)) {
+            throw new IllegalStateException("You still have open help requests. Wait until they are completed, "
+                    + "or cancel them from My Requests, before registering as a volunteer.");
+        }
+        if (requester.getLocation() == null) {
+            throw new IllegalStateException("Add your home address with Edit Profile first. "
+                    + "Volunteers are matched to nearby requests by distance.");
+        }
+        if (!Double.isFinite(travelDistance) || travelDistance <= 0) {
+            throw new IllegalArgumentException("Enter how many miles you are willing to travel.");
+        }
+
+        Volunteer volunteer = new Volunteer(requester.getFirstName(), requester.getLastName(),
+                requester.getUserId(), requester.getEmail(), requester.getPhone(), requester.getLocation(),
+                requester.getBirthDate(), requester.getUserName(), requester.getPassword(),
+                requester.getNotificationPreference(), copyList(requester.getEmergencyContacts()),
+                availability, travelDistance, copyList(skills), new ArrayList<Credential>(),
+                copyList(supplies), false, false, 0);
+
+        if (!DataWriter.saveVolunteer(volunteer)) {
+            return null;
+        }
+        if (!DataWriter.removeRequester(requester.getUserId())) {
+            if (!DataWriter.removeVolunteer(volunteer.getUserId())) {
+                throw new IllegalStateException("Saving failed and the new volunteer record could not be undone. "
+                        + "Restart the app and check your account before trying again.");
+            }
+            return null;
+        }
+        accountManager.updateUser(volunteer);
+        VolunteerManager.addVolunteer(volunteer);
+        return volunteer;
+    }
+
+    /** Title of the inbox alert coordinators receive for a coordinator application. */
+    private static final String COORDINATOR_APPLICATION_TITLE = "Coordinator application";
+
+    /**
+     * Checks whether a user has already sent an application for a coordinator role.
+     * @param applicant the user applying
+     * @param role the coordinator role applied for
+     * @return true if the coordinators already received this application
+     */
+    public boolean hasCoordinatorApplication(User applicant, CoordinatorRole role) {
+        if (applicant == null || applicant.getUserId() == null || role == null) {
+            return false;
+        }
+        CommunicationManager communications = CommunicationManager.getInstance();
+        for (Coordinator coordinator : DataLoader.getCoordinators()) {
+            for (Notification notification : communications.getNotifications(coordinator)) {
+                String message = notification.getMessage();
+                if (COORDINATOR_APPLICATION_TITLE.equals(notification.getTitle()) && message != null
+                        && message.contains(applicationAccountLine(applicant))
+                        && message.contains(applicationRoleLine(role))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Sends a coordinator application to the inbox of every coordinator account.
+     * @param applicant the signed-in user applying
+     * @param role the coordinator role applied for
+     * @param reason why the user wants the role
+     * @return true if the application was saved, false if it could not be saved
+     * @throws IllegalStateException if the user cannot apply or already applied for this role
+     * @throws IllegalArgumentException if the role or reason is missing
+     */
+    public boolean applyForCoordinator(User applicant, CoordinatorRole role, String reason) {
+        if (applicant == null || applicant.getUserId() == null
+                || applicant instanceof Coordinator || applicant instanceof GuestUser) {
+            throw new IllegalStateException("Only requester and volunteer accounts can apply to be a coordinator.");
+        }
+        if (role == null) {
+            throw new IllegalArgumentException("Choose the coordinator role you are applying for.");
+        }
+        if (reason == null || reason.trim().isEmpty()) {
+            throw new IllegalArgumentException("Tell the coordinators why you want this role.");
+        }
+        if (hasCoordinatorApplication(applicant, role)) {
+            throw new IllegalStateException("You already applied for this role. A coordinator will review it.");
+        }
+        ArrayList<User> coordinators = new ArrayList<User>(DataLoader.getCoordinators());
+        if (coordinators.isEmpty()) {
+            throw new IllegalStateException("No coordinators are available to review applications right now.");
+        }
+        String text = applicant.getFirstName() + " " + applicant.getLastName()
+                + " (username " + applicant.getUserName() + ") applied to become a coordinator.\n"
+                + applicationRoleLine(role) + "\n"
+                + applicationAccountLine(applicant) + "\n"
+                + "Email: " + providedText(applicant.getEmail())
+                + " | Phone: " + providedText(applicant.getPhone()) + "\n"
+                + "Reason: " + reason.trim();
+        return CommunicationManager.getInstance().notifyUsers(coordinators, COORDINATOR_APPLICATION_TITLE, text);
+    }
+
+    private String applicationRoleLine(CoordinatorRole role) {
+        return "Requested role: " + role.name();
+    }
+
+    private String applicationAccountLine(User applicant) {
+        return "Account ID: " + applicant.getUserId();
+    }
+
+    /**
+     * Copies a user's details into the other in-memory copies of the same account.
+     * Volunteers are also held by the volunteer manager, which tracks their assignments,
+     * so that copy is the one written to the file.
+     * @param user the copy holding the latest details
+     * @return the copy of the account that should be saved
+     */
+    private User syncAccountCopies(User user) {
+        User record = user;
+        if (user instanceof Volunteer) {
+            for (Volunteer volunteer : volunteerManager.getVolunteers()) {
+                if (volunteer != user && user.getUserId().equals(volunteer.getUserId())) {
+                    volunteer.copyAccountDetails(user);
+                    record = volunteer;
+                }
+            }
+        }
+        for (HelpRequest request : requestManager.getRequests()) {
+            User owner = request.getUser();
+            if (owner != null && owner != user && !(owner instanceof GuestUser)
+                    && user.getUserId().equals(owner.getUserId())) {
+                owner.copyAccountDetails(user);
+            }
+        }
+        return record;
+    }
+
+    /**
+     * Writes a user to the JSON file for that account type.
+     * @param user the user to save
+     * @return true if the user was saved, false otherwise
+     */
+    private boolean persistUser(User user) {
+        if (user instanceof Volunteer) {
+            return DataWriter.saveVolunteer((Volunteer) user);
+        }
+        if (user instanceof AidRequester) {
+            return DataWriter.saveRequester((AidRequester) user);
+        }
+        if (user instanceof Coordinator) {
+            return DataWriter.saveCoordinator((Coordinator) user);
+        }
+        return false;
+    }
+
+    private static String providedText(String value) {
+        return value == null || value.trim().isEmpty() ? "Not provided" : value.trim();
+    }
+
+    private static ArrayList<String> copyList(ArrayList<String> values) {
+        return values == null ? new ArrayList<String>() : new ArrayList<String>(values);
+    }
+
 }

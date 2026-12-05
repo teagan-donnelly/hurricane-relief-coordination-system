@@ -308,6 +308,28 @@
     -fx-text-fill: -hr-neutral-0;
 }
 
+/* ---------- Ways to help (Donations & Equipment entry point) ---------- */
+
+.donate-card {
+    -fx-background-color: -hr-blue-50;
+}
+.donate-card .icon-tile {
+    -fx-background-color: -hr-neutral-0;
+}
+.resources-page .donate-button {
+    -fx-background-color: -hr-navy-900;
+    -fx-background-radius: 8;
+    -fx-padding: 12 22 12 22;
+    -fx-font-family: "Public Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-text-fill: -hr-neutral-0;
+    -fx-cursor: hand;
+}
+.resources-page .donate-button:hover,
+.resources-page .donate-button:focused {
+    -fx-background-color: -hr-blue-700;
+}
+
 /* ---------- FAQ ---------- */
 
 .faq-item {

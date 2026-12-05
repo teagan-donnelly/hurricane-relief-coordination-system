@@ -52,6 +52,8 @@ public class DonationManager {
     private final List<SupplyDonation> supplies = new ArrayList<>();
     private final List<EquipmentDonation> equipment = new ArrayList<>();
     private final List<DistributionRecord> distributions = new ArrayList<>();
+    /** Set when the saved donation data could not be read, so it is never overwritten. */
+    private boolean loadFailed;
 
     /**
      * Creates a manager backed by a specific JSON file (used by tests).
@@ -243,11 +245,13 @@ public class DonationManager {
     // ---------- Persistence ----------
 
     /**
-     * Saves all donation data.
+     * Saves all donation data. Refuses to save if the file could not be loaded,
+     * so partly loaded data never replaces the stored records.
      * @return true if the file was written
      */
     @SuppressWarnings("unchecked")
     public boolean save() {
+        if (loadFailed) return false;
         JSONObject root = new JSONObject();
         JSONArray siteArray = new JSONArray();
         for (StagingSite site : sites) {
@@ -375,7 +379,9 @@ public class DonationManager {
                     enumValue(DistributionRecord.Status.class, str(o, "status")), dateTime(o, "deliveredAt"),
                     str(o, "notes"), bool(o, "equipment", false)));
             }
-        } catch (IOException | ParseException | ClassCastException | IllegalArgumentException exception) {
+        } catch (IOException | ParseException | RuntimeException exception) {
+            // RuntimeException also covers bad dates (DateTimeParseException) and missing fields.
+            loadFailed = true;
             System.out.println("Could not load donations: " + exception.getMessage());
         }
     }

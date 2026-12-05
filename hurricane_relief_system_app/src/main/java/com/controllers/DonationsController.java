@@ -1,10 +1,12 @@
 package com.controllers;
 
 import com.model.AssistanceType;
+import com.model.Coordinator;
 import com.model.DistributionRecord;
 import com.model.DonationManager;
 import com.model.EquipmentDonation;
 import com.model.HelpRequest;
+import com.model.HurricaneReliefApplication;
 import com.model.RequestManager;
 import com.model.RequestStatus;
 import com.model.StagingSite;
@@ -34,6 +36,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -53,6 +56,9 @@ import javafx.util.StringConverter;
  * Controller for the Donations &amp; Equipment screen: registering supply and
  * equipment donations, viewing staging-site inventory, recording
  * distributions to help requests, and listing drop-off locations.
+ * Anyone can register donations, browse inventory and see drop-off sites;
+ * the distribution tab and equipment status changes are for coordinators,
+ * because they show requesters' names and addresses and donors' contact details.
  */
 public class DonationsController {
     private static final String ALL_SITES = "All sites";
@@ -66,6 +72,7 @@ public class DonationsController {
     @FXML private javafx.scene.layout.BorderPane root;
     @FXML private Label supplyUnitsStat, equipmentStat, sitesStat, pendingStat;
     @FXML private TabPane sectionTabs;
+    @FXML private Tab distributionTab;
 
     // Register tab
     @FXML private ToggleGroup donationKind, ownershipGroup;
@@ -109,12 +116,18 @@ public class DonationsController {
     @FXML private FlowPane siteCards;
 
     private final DonationManager donations = DonationManager.getInstance();
+    /** True when a coordinator is signed in; guests and other users get the public view. */
+    private boolean canManageInventory;
 
     @FXML
     private void initialize() {
         if ("aid-coordinator".equals(root.getUserData()) && !isAidCoordinator())
             throw new SecurityException("Sign in as an aid coordinator.");
         navigationController.setActivePage("resources");
+        canManageInventory = HurricaneReliefApplication.getInstance().getCurrentUser() instanceof Coordinator;
+        if (!canManageInventory) {
+            hideCoordinatorTools();
+        }
         setUpRegisterTab();
         setUpInventoryTab();
         setUpDistributionTab();
@@ -146,6 +159,15 @@ public class DonationsController {
         alert.setHeaderText("Aid coordinator access required");
         alert.showAndWait();
         return false;
+    }
+
+    /** Removes the distribution tab and equipment status buttons from the public view. */
+    private void hideCoordinatorTools() {
+        sectionTabs.getTabs().remove(distributionTab);
+        for (Button button : List.of(markReadyButton, needsMaintenanceButton, returnEquipmentButton)) {
+            button.setVisible(false);
+            button.setManaged(false);
+        }
     }
 
     // =====================================================================
@@ -360,7 +382,7 @@ public class DonationsController {
         }
         StringBuilder detail = new StringBuilder(item.getDisplayName());
         detail.append("  ·  ").append(item.getOwnership()).append(" by ").append(value(item.getOwnerName(), "unknown"));
-        if (item.getOwnerContact() != null && !item.getOwnerContact().isBlank()) {
+        if (canManageInventory && item.getOwnerContact() != null && !item.getOwnerContact().isBlank()) {
             detail.append(" (").append(item.getOwnerContact()).append(')');
         }
         if (item.getAssignedRequestId() != null) {
@@ -374,7 +396,7 @@ public class DonationsController {
     private void markEquipmentReady() {
         if (!requireAidCoordinator()) return;
         EquipmentDonation item = equipmentTable.getSelectionModel().getSelectedItem();
-        if (item == null) return;
+        if (item == null || !canManageInventory) return;
         item.updateCondition(EquipmentDonation.Condition.READY, null);
         saveAndRefresh();
     }
@@ -383,7 +405,7 @@ public class DonationsController {
     private void markEquipmentNeedsMaintenance() {
         if (!requireAidCoordinator()) return;
         EquipmentDonation item = equipmentTable.getSelectionModel().getSelectedItem();
-        if (item == null) return;
+        if (item == null || !canManageInventory) return;
         TextInputDialog dialog = new TextInputDialog(value(item.getMaintenanceNotes(), ""));
         dialog.initOwner(equipmentTable.getScene().getWindow());
         dialog.setHeaderText("What maintenance does " + item.getDisplayName() + " need?");
@@ -398,7 +420,7 @@ public class DonationsController {
     private void returnEquipment() {
         if (!requireAidCoordinator()) return;
         EquipmentDonation item = equipmentTable.getSelectionModel().getSelectedItem();
-        if (item == null) return;
+        if (item == null || !canManageInventory) return;
         item.returnToSite();
         saveAndRefresh();
     }
@@ -496,6 +518,7 @@ public class DonationsController {
         HelpRequest request = distRequest.getValue();
         InventoryChoice choice = distItem.getValue();
         try {
+            if (!canManageInventory) throw new IllegalStateException("Only coordinators can record distributions.");
             if (request == null) throw new IllegalArgumentException("Choose a help request.");
             HelpRequest liveRequest = RequestManager.getInstance().getRequest(request.getRequestID());
             if (liveRequest == null || CLOSED_REQUESTS.contains(liveRequest.getRequestStatus())
@@ -525,7 +548,7 @@ public class DonationsController {
     private void markDelivered() {
         if (!requireAidCoordinator()) return;
         DistributionRecord record = distTable.getSelectionModel().getSelectedItem();
-        if (record == null || record.getStatus() == DistributionRecord.Status.DELIVERED) return;
+        if (record == null || !canManageInventory || record.getStatus() == DistributionRecord.Status.DELIVERED) return;
         record.markDelivered();
         saveAndRefresh();
     }
@@ -611,7 +634,9 @@ public class DonationsController {
 
         refreshNeededList();
         refreshInventory();
-        refreshDistribution();
+        if (canManageInventory) {
+            refreshDistribution();
+        }
         refreshSiteCards();
     }
 

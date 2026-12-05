@@ -687,6 +687,19 @@ public class ResourcesController {
         App.setRoot("login");
     }
 
+    /** Opens the Donations and Equipment screen, where anyone can give or lend supplies and equipment. */
+    @FXML
+    private void goDonations() {
+        try {
+            App.setRoot("donations");
+        } catch (IOException exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR,
+                    "Could not open Donations and Equipment.\n" + exception.getMessage());
+            alert.setHeaderText("Navigation error");
+            alert.showAndWait();
+        }
+    }
+
     // ------------------------------------------------------------------
     // Guide content
     // ------------------------------------------------------------------
