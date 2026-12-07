@@ -33,3 +33,7 @@ The `json` folder contains the JSON files used to store project data. Each file 
 Here is the dev mode figma link to our proto type 
 
 https://www.figma.com/design/2voE9yGqCE5efyL8GJL36Z/jnaranjo-s-team-library?node-id=3417-229&m=dev&t=Yj0ksjbCEwuXIAf5-1
+
+#GUI walkthrough Youtube Video 
+https://youtu.be/tfrvZAAbryc
+
