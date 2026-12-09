@@ -28,6 +28,7 @@ The `json` folder contains the JSON files used to store project data. Each file 
 - [Aid Requesters](json/aid-requestors.json)
 - [Hurricane Events](json/hurricane-event.json)
 - [Volunteers](json/volunteer.json)
+- [Shelters](json/shelter.json)
 
 ## Prototype 
 Here is the dev mode figma link to our proto type 
