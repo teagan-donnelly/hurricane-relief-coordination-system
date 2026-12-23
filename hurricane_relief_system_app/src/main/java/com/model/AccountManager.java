@@ -47,6 +47,13 @@ public class AccountManager {
 
         int householdSize, AssistanceType assistanceType, ArrayList<String> pastRequests) {
 
+        for (User existing : users) {
+            if (type.getUserName() != null && type.getUserName().equalsIgnoreCase(existing.getUserName())) {
+                System.out.println("That username is already taken.");
+                return;
+            }
+        }
+
         UUID userID = UUID.randomUUID();
         User user = User.makeAccount(type, firstName, lastName, userID, email, type.getPhone(), location, birthDate,
             availability, travelDistance, skills, credentials, supplies, isVerified, isDispached, volunteerHours,

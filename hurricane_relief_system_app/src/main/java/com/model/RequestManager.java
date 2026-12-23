@@ -178,6 +178,11 @@ public class RequestManager {
             return false;
         }
 
+        if (!validateRequest(existing) || existing.getUser().getUserId() == null
+            || existing.getLocation().getStreetAddress() == null) {
+            return false;
+        }
+
         boolean sameUser = existing.getUser().getUserId().equals(newRequest.getUser().getUserId());
         boolean sameType = existing.getAssistanceType() == newRequest.getAssistanceType();
         boolean sameAddress = existing.getLocation().getStreetAddress()
@@ -193,7 +198,12 @@ public class RequestManager {
      */
     public void mergeRequest(HelpRequest existing, HelpRequest duplicate) {
         // combine the comments
-        String comment = existing.getComment() + " | " + duplicate.getComment();
+        String comment = existing.getComment();
+        if (comment == null || comment.isEmpty()) {
+            comment = duplicate.getComment();
+        } else if (duplicate.getComment() != null && !duplicate.getComment().isEmpty()) {
+            comment += " | " + duplicate.getComment();
+        }
 
         // keep the old photo unless there isn't one
         String photo = existing.getPhoto();
@@ -211,10 +221,11 @@ public class RequestManager {
 
     /**
      * Flags a request so an aid coordinator reviews it again.
+     * A completed request stays completed.
      * @param request Help request to flag
      */
     public void flagRequest(HelpRequest request) {
-        if (request != null) {
+        if (request != null && request.getRequestStatus() != RequestStatus.COMPLETED) {
             request.setRequestStatus(RequestStatus.PENDING_REVIEW);
         }
     }

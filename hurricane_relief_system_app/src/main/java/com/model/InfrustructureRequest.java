@@ -15,6 +15,7 @@ public class InfrustructureRequest extends HelpRequest {
 
     /**
      * Constructor for the InfrustructureRequest class.
+     * The request type is always stored as INFRASTRUCTURE.
      * @param requestID the unique identifier for the infrastructure request
      * @param requestType the type of the help request
      * @param user the user who submitted the request
@@ -31,8 +32,16 @@ public class InfrustructureRequest extends HelpRequest {
         AssistanceType assistanceType, Urgency urgency, RequestStatus requestStatus, 
         Location location, String photo, HazardType hazardType, LocalDateTime reportTime) {
 
-        super(requestID, requestType, user, comment, assistanceType, urgency, requestStatus, location, photo);
-        
+        super(requestID, RequestType.INFRASTRUCTURE, user, comment, assistanceType, urgency, requestStatus,
+            location, photo);
+
+        if (hazardType == null) {
+            throw new IllegalArgumentException("A hazard type is required.");
+        }
+        // Report times have no time zone, so a day of leeway keeps saved reports loading after travel.
+        if (reportTime != null && reportTime.isAfter(LocalDateTime.now().plusDays(1))) {
+            throw new IllegalArgumentException("A hazard cannot be reported in the future.");
+        }
         this.hazardType = hazardType;
         this.reportTime = reportTime;
     }
@@ -51,10 +60,8 @@ public class InfrustructureRequest extends HelpRequest {
     public InfrustructureRequest(UUID requestID, User user, AssistanceType assistanceType, Urgency urgency, 
         RequestStatus requestStatus, Location location, HazardType hazardType, LocalDateTime reportTime) {
 
-        super(requestID, user, assistanceType, urgency, requestStatus, location);
-
-        this.hazardType = hazardType;
-        this.reportTime = reportTime;
+        this(requestID, RequestType.INFRASTRUCTURE, user, null, assistanceType, urgency, requestStatus,
+            location, null, hazardType, reportTime);
     }
 
     /**

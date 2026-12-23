@@ -45,20 +45,35 @@ public class HurricaneEvent {
 
     /**
      * Ends the hurricane event by setting the end date and time.
+     * An end date before the start date is not accepted.
      * @param endDate the end date and time of the hurricane event
      */
     
     public void endHurricantEvent(LocalDateTime endDate) {
+        if (startDate != null && endDate != null && endDate.isBefore(startDate)) {
+            System.out.println("A hurricane cannot end before it starts.");
+            return;
+        }
         this.endDate = endDate;
     }
 
     /**
      * Adds a zip code to the list of affected zip codes for the hurricane event.
+     * The zip code must be five digits, and each one is only stored once.
      * @param zipCode the zip code to be added to the list of affected zip codes
      */
 
     public void addAffectedZipCode(String zipCode) {
-        affectedZipCodes.add(zipCode);
+        if (zipCode == null || !zipCode.matches("[0-9]{5}")) {
+            System.out.println("A zip code must be five digits.");
+            return;
+        }
+        if (affectedZipCodes == null) {
+            affectedZipCodes = new ArrayList<String>();
+        }
+        if (!affectedZipCodes.contains(zipCode)) {
+            affectedZipCodes.add(zipCode);
+        }
     }
 
     /**
@@ -67,15 +82,21 @@ public class HurricaneEvent {
      */
 
     public void removeAffectedZipCode(String zipCode) {
-        affectedZipCodes.remove(zipCode);
+        if (affectedZipCodes != null) {
+            affectedZipCodes.remove(zipCode);
+        }
     }
 
     /**
      * Updates the category of the hurricane event and notifies users of the change.
-     * @param newCategory the new category for the hurricane event
+     * @param newCategory the new category for the hurricane event, from 1 to 5
      */
 
     public void updateCategory(int newCategory) {
+        if (newCategory < 1 || newCategory > 5) {
+            System.out.println("A hurricane category must be from 1 to 5.");
+            return;
+        }
         notifyUsers("The Category of the Hurricane has changed from " + this.category + " to " + newCategory);
         this.category = newCategory;
     }
@@ -86,6 +107,10 @@ public class HurricaneEvent {
      */
 
     public void updateStatus(HurricaneStatus newStatus) {
+        if (newStatus == null) {
+            System.out.println("A hurricane status is required.");
+            return;
+        }
         notifyUsers("The Status of the Hurricane has changed from " + this.status + " to " + newStatus);
         this.status = newStatus;
     }
@@ -99,6 +124,7 @@ public class HurricaneEvent {
         ArrayList<User> users = DataLoader.getAllUsers();
         if (message != null && !message.trim().isEmpty()) {
             CommunicationManager.getInstance().notifyUsers(users, "Hurricane safety update", message);
+            System.out.println("Hurricane safety update: " + message);
         }
 
         for (User user : users) {

@@ -71,7 +71,7 @@ public class HurricaneReliefApplication {
         ArrayList<Volunteer> volunteers = DataLoader.getVolunteers();
         ArrayList<Volunteer> availableVolunteers = new ArrayList<>();
         for (Volunteer volunteer : volunteers) {
-            if (volunteer.isAvailability()) {
+            if (volunteer.isAvailability() && !volunteer.isDispatched()) {
                 availableVolunteers.add(volunteer);
             }
         }
@@ -258,7 +258,7 @@ public class HurricaneReliefApplication {
         if(user instanceof Coordinator) {
             Coordinator coordinator = (Coordinator) user;
             if(coordinator.getRole() == CoordinatorRole.SHELTER){
-                ShelterManager.viewShelter(id);
+                System.out.println(ShelterManager.viewShelter(id));
             } else {
                 System.out.println("Current user does not have access to register a shelter");
             }
@@ -298,6 +298,12 @@ public class HurricaneReliefApplication {
      * @return the status of the help request, or null if not found
      */
     public RequestStatus getRequestStatus(UUID requestID) {
+        // Requests submitted since the app started may not be in the file yet.
+        HelpRequest submitted = requestManager.getRequest(requestID);
+        if (submitted != null) {
+            return submitted.getRequestStatus();
+        }
+
         ArrayList<HelpRequest> requests = DataLoader.getRequests();
 
         for (HelpRequest request : requests) {

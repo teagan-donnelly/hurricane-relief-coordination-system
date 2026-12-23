@@ -40,7 +40,7 @@ import org.junit.Test;
  */
 public class HurricaneEventTest {
 
-    private static final int NUMBER_OF_TEST_USERS = 15;
+    private static final int NUMBER_OF_TEST_USERS = 14;
 
     private HurricaneEvent hurricane;
     private ArrayList<String> zipCodes;
@@ -220,7 +220,7 @@ public class HurricaneEventTest {
     @Test
     public void notifyingUsersTextsSmsUsers() {
         hurricane.notifyUsers("Evacuate zone A now");
-        assertTrue(output.toString().contains("A SMS message was sent to: freed87"));
+        assertTrue(output.toString().contains("A SMS message was sent to: nbennett92"));
     }
 
     /**
@@ -229,7 +229,7 @@ public class HurricaneEventTest {
     @Test
     public void notifyingUsersEmailsEmailUsers() {
         hurricane.notifyUsers("Evacuate zone A now");
-        assertTrue(output.toString().contains("An EMAIL message was sent to: etorres93"));
+        assertTrue(output.toString().contains("An EMAIL message was sent to: ohassan84"));
     }
 
     /**

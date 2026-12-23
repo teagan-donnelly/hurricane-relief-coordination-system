@@ -226,7 +226,7 @@ public class HurricaneReliefApplicationTest {
      */
     @Test
     public void findingVolunteersReturnsOnlyAvailableVolunteers() {
-        assertEquals(3, app.findAvailableVolunteers().size());
+        assertEquals(2, app.findAvailableVolunteers().size());
     }
 
     /**
@@ -292,8 +292,8 @@ public class HurricaneReliefApplicationTest {
      */
     @Test
     public void registeringDuplicateUsernameIsRejected() {
-        register(volunteerType("freed87", "stolenpass1"));
-        assertFalse(app.login("freed87", "stolenpass1"));
+        register(volunteerType("nbennett92", "stolenpass1"));
+        assertFalse(app.login("nbennett92", "stolenpass1"));
     }
 
     /**
@@ -301,7 +301,7 @@ public class HurricaneReliefApplicationTest {
      */
     @Test
     public void registeringShelterWithNegativeCapacityIsRejected() {
-        app.login("freed87", "password");
+        assertTrue(app.login("felixmoreno", "FelixDemo123"));
         registerHamptonPark(-10);
         assertEquals(2, new ShelterManager().getShelters().size());
     }
@@ -311,7 +311,7 @@ public class HurricaneReliefApplicationTest {
      */
     @Test
     public void viewingShelterShowsShelterInformation() {
-        app.login("freed87", "password");
+        assertTrue(app.login("felixmoreno", "FelixDemo123"));
         app.viewShelter(BURKE_ID);
         assertTrue(output.toString().contains("Burke High School"));
     }
@@ -321,7 +321,7 @@ public class HurricaneReliefApplicationTest {
      */
     @Test
     public void editingShelterBelowZeroOccupancyIsRejected() {
-        app.login("freed87", "password");
+        assertTrue(app.login("felixmoreno", "FelixDemo123"));
         app.editShelter(BURKE_ID, -50, true, 0, true, ShelterStatus.OPEN, true);
         assertEquals(10, occupancyOf(BURKE_ID));
     }
@@ -331,7 +331,7 @@ public class HurricaneReliefApplicationTest {
      */
     @Test
     public void editingUnknownShelterChangesNothing() {
-        app.login("freed87", "password");
+        assertTrue(app.login("felixmoreno", "FelixDemo123"));
         app.editShelter(UUID.fromString("99999999-9999-4999-8999-999999999999"), 5, true, 0, true,
             ShelterStatus.OPEN, true);
         assertEquals(10, occupancyOf(BURKE_ID));

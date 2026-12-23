@@ -62,6 +62,11 @@ public class ShelterManager{
         boolean petFriendly, ArrayList<String> accessibilityInfo, boolean hasPower, ShelterStatus status,
         boolean hasMedicalStaff, UUID admin) {
 
+        if (capacity < 0 || currentOccupancy < 0) {
+            System.out.println("A shelter cannot have a negative capacity or occupancy.");
+            return;
+        }
+
         ShelterManager manager = new ShelterManager();
         ArrayList<Shelter> shelters = manager.getShelters();
         UUID id = UUID.randomUUID(); 
@@ -119,6 +124,10 @@ public class ShelterManager{
             if (shelter.getId().equals(id)) {
                 int currentoccupancy = shelter.getCurrentOccupancy();
                 int currentPetOccupancy = shelter.getCurrentPetOccupancy();
+                if (currentoccupancy + occupancyChange < 0 || currentPetOccupancy + PetOccupancyChange < 0) {
+                    System.out.println("A shelter cannot have fewer than zero people or pets.");
+                    return;
+                }
                 shelter.setCurrentoccupancy(currentoccupancy + occupancyChange);
                 shelter.setPetFriendly(petFriendly);
                 shelter.setCurrentPetOccupancy(currentPetOccupancy + PetOccupancyChange);

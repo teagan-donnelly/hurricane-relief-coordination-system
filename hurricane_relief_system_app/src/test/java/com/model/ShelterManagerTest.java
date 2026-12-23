@@ -77,6 +77,8 @@ public class ShelterManagerTest {
                 return end.getLongitude() == -79.931 ? 6000 : 3000;
             }
         };
+        manager.getShelters().clear();
+        manager.getShelters().addAll(shelters);
         assertSame(shorterRoad, manager.findClosestSuitableShelter(request(), true));
     }
 
@@ -92,6 +94,8 @@ public class ShelterManagerTest {
                 throw new IOException("Unavailable");
             }
         };
+        manager.getShelters().clear();
+        manager.getShelters().addAll(shelters);
         manager.findClosestSuitableShelter(request(), true);
     }
 }
